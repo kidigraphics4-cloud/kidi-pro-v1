@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { BEEF_PACKAGES, RANCH_INFO, findProductById, MERCHANT_WALLETS } from "../data";
-import { Transak } from "@transak/transak-sdk";
+import { Transak } from "@transak/ui-js-sdk";
 import { User, CartItem, Invoice } from "../types";
 import { 
   ShoppingCart, ShieldCheck, CreditCard, Lock, Copy, Check, 
@@ -112,6 +112,7 @@ export default function ReservationSystem({
 
   // Checkout loading animation steps
   const [processingState, setProcessingState] = useState<string | null>(null);
+  const [validationPopup, setValidationPopup] = useState("");
   const [invoice, setInvoice] = useState<Invoice | null>(null);
 
   // Cart Calculations
@@ -334,7 +335,7 @@ export default function ReservationSystem({
     e.preventDefault();
 
     if (!isValidHomeAddress(shippingAddress)) {
-      alert("Please enter a valid, complete delivery home address (including street number, street name, city, state, and ZIP) so our refrigerated cold-freight carrier can correctly route your sub-zero container.");
+      setValidationPopup("Please enter a valid, complete delivery home address (including street number, street name, city, state, and ZIP) so our refrigerated cold-freight carrier can correctly route your sub-zero container.");
       return;
     }
     
@@ -353,12 +354,12 @@ export default function ReservationSystem({
 
       transak.init();
 
-      Transak.on(Transak.EVENTS.TRANSAK_ORDER_SUCCESSFUL, async (orderData: any) => {
+      transak.on(transak.EVENTS.TRANSAK_ORDER_SUCCESSFUL, async (orderData: any) => {
         transak.close();
         await finalizeCheckout();
       });
 
-      Transak.on(Transak.EVENTS.TRANSAK_WIDGET_CLOSE, () => {
+      transak.on(transak.EVENTS.TRANSAK_WIDGET_CLOSE, () => {
         // User closed widget
       });
       return;
@@ -1388,6 +1389,23 @@ export default function ReservationSystem({
         )}
 
       </div>
+
+      
+      {validationPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in" onClick={() => setValidationPopup("")}>
+          <div className="bg-white dark:bg-[#141414] border border-[#8B4513]/20 max-w-sm w-full p-6 text-center flex flex-col items-center shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <button type="button" className="absolute top-2 right-3 text-2xl text-gray-400 hover:text-black dark:hover:text-white cursor-pointer" onClick={() => setValidationPopup("")}>&times;</button>
+            <AlertCircle className="w-12 h-12 text-[#8B4513] dark:text-[#D4A373] mb-4" />
+            <h3 className="font-serif text-xl mb-2 dark:text-white">Shipping Details Required</h3>
+            <p className="text-xs font-sans text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+              {validationPopup}
+            </p>
+            <button type="button" onClick={() => setValidationPopup("")} className="bg-[#8B4513] hover:bg-[#6F350A] text-white px-8 py-2.5 font-mono text-[10px] tracking-widest uppercase font-bold w-full transition-colors cursor-pointer">
+              Acknowledge
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Secure payment processing transition overlay */}
       {processingState && (
