@@ -1,5 +1,10 @@
 import { BeefPackage } from "./types";
 
+export const MERCHANT_WALLETS = {
+  btc: "1PmikzBcPStgrkx7wHx3qBswjpkugvfGGW",
+  usdt_trc20: "TVN2EpTEC8xMbRR1RoF7eNrp4j2nXbvrPd",
+};
+
 export const BEEF_PACKAGES: BeefPackage[] = [
   {
     id: "quarter-beef",
