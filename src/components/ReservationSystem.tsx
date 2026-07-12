@@ -273,17 +273,26 @@ export default function ReservationSystem({
         };
       });
 
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cartItems,
-          shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress },
-          paymentMethod
-        })
-      }).catch(() => ({ ok: true, json: async () => ({ invoiceId: `GFS-TRACK-${Math.floor(100000 + Math.random() * 900000)}` }) }));
-
-      const resData = await response.json();
+      let resData = { invoiceId: `GFS-TRACK-${Math.floor(100000 + Math.random() * 900000)}`, date: new Date().toLocaleDateString() };
+      try {
+        const response = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cartItems,
+            shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress },
+            paymentMethod
+          })
+        });
+        if (response.ok) {
+          const contentType = response.headers.get("content-type");
+          if (contentType && contentType.indexOf("application/json") !== -1) {
+            resData = await response.json();
+          }
+        }
+      } catch (e) {
+        console.warn("Backend checkout API unavailable, proceeding with local invoice.");
+      }
 
       let cryptoSymbol = "USD";
       let cryptoPaidAmount = total;
@@ -306,7 +315,7 @@ export default function ReservationSystem({
         paymentMethod,
         cryptoPaidAmount,
         cryptoSymbol,
-        status: "paid",
+        status: paymentMethod === "card" ? "paid" : "pending",
         date: resData.date || new Date().toLocaleDateString(),
         shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress }
       };
@@ -342,7 +351,7 @@ export default function ReservationSystem({
     if (paymentMethod === "card") {
       const transak = new Transak({
         apiKey: "b567c945-817c-4735-a131-4a57f864cf4c", // public placeholder staging
-        environment: Transak.ENVIRONMENTS.STAGING,
+        environment: "STAGING",
         fiatAmount: total,
         fiatCurrency: "USD",
         defaultCryptoCurrency: "USDT",
@@ -426,12 +435,25 @@ export default function ReservationSystem({
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#8B4513]"></div>
 
             <div className="flex flex-col items-center text-center border-b border-[#1A1A1A]/10 pb-8 mb-8">
-              <div className="bg-[#8B4513] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
-                <CheckCircle className="w-8 h-8" />
-              </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
-                Order Settled Successfully
-              </h3>
+              {invoice.status === "paid" ? (
+                <>
+                  <div className="bg-[#8B4513] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
+                    <CheckCircle className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
+                    Order Settled Successfully
+                  </h3>
+                </>
+              ) : (
+                <>
+                  <div className="bg-[#D4A373] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
+                    <AlertCircle className="w-8 h-8" />
+                  </div>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
+                    Awaiting Crypto Deposit
+                  </h3>
+                </>
+              )}
               <p className="font-mono text-xs text-[#8B4513] mt-2 tracking-widest uppercase font-bold">
                 INVOICE ID: {invoice.id} · STATUS: {invoice.status.toUpperCase()}
               </p>
@@ -439,6 +461,23 @@ export default function ReservationSystem({
                 A formal shipment dispatch log was recorded on {invoice.date}.
               </p>
             </div>
+
+            {invoice.status === "pending" && (
+              <div className="mb-8 p-6 bg-[#F8F7F4] dark:bg-white/5 border border-[#8B4513]/20 text-left">
+                <h4 className="font-serif text-lg font-bold mb-3 text-[#8B4513] dark:text-[#D4A373]">Complete Your Payment</h4>
+                <p className="text-xs text-[#1A1A1A]/70 dark:text-white/70 mb-4 leading-relaxed">
+                  Please send exactly <strong className="font-mono">{invoice.cryptoPaidAmount} {invoice.cryptoSymbol}</strong> to the following address. Your order will be processed once the transaction is verified on the blockchain.
+                </p>
+                <div className="flex items-center justify-between bg-white dark:bg-[#141414] border border-[#1A1A1A]/10 p-4 mb-4">
+                  <code className="text-xs font-bold text-[#8B4513] dark:text-[#D4A373] tracking-wider break-all">
+                    {invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20}
+                  </code>
+                  <button type="button" onClick={() => handleCopyAddress(invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20)} className="ml-4 p-2 bg-[#8B4513]/10 hover:bg-[#8B4513]/20 text-[#8B4513] transition-colors rounded cursor-pointer">
+                    {copiedAddress ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Receipt Summary Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
