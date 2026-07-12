@@ -1,0 +1,6 @@
+{
+  "name": "Grassfedbeefsupply",
+  "description": "Grassfedbeefsupply is your premier source for high-quality, sustainably raised 100% grass-fed and finished beef. Browse bulk shares (1/8, 1/4, 1/2, or Whole cow packages), calculate freezer space, consult Hendrick the Rancher AI, and checkout securely via credit card, Bitcoin, Dogecoin, or USDT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
