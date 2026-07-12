@@ -472,7 +472,14 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           return dateB - dateA;
         });
         setOrders(invoices);
-        if (invoices.length > 0 && !selectedOrderId) {
+        
+        // CHECK if there is a preset active tracking ID from checkout success!
+        const activeTrackingId = localStorage.getItem("ranch_active_tracking_id");
+        if (activeTrackingId && invoices.some(inv => inv.id === activeTrackingId)) {
+          setSelectedOrderId(activeTrackingId);
+          // Clean it up so it doesn't lock future selections unless intentionally loaded
+          localStorage.removeItem("ranch_active_tracking_id");
+        } else if (invoices.length > 0 && !selectedOrderId) {
           setSelectedOrderId(invoices[0].id);
         }
       } catch (err) {

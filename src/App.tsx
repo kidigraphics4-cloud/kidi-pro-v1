@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Hero from "./components/Hero";
+import { BEEF_PACKAGES } from "./data";
 import CellarVisualizer from "./components/CellarVisualizer";
 import CutEstimator from "./components/CutEstimator";
 import RestaurantMenu from "./components/RestaurantMenu";
@@ -8,10 +9,11 @@ import ReservationSystem from "./components/ReservationSystem";
 import Heritage from "./components/Heritage";
 import ShippingTracker from "./components/ShippingTracker";
 import { CartItem, User } from "./types";
+import BrandLogo from "./components/BrandLogo";
 import { 
   ShoppingCart, Menu, X, Landmark, Compass, Calculator, 
   Sparkles, ShieldCheck, Sun, Moon, LogOut, User as UserIcon,
-  Clock, MapPin, ChevronRight
+  Clock, MapPin, ChevronRight, Beef
 } from "lucide-react";
 
 export default function App() {
@@ -35,6 +37,17 @@ export default function App() {
     const saved = localStorage.getItem("ranch_logged_user");
     return saved ? JSON.parse(saved) : null;
   });
+
+  // State for Toast Notifications
+  const [toast, setToast] = useState<{ message: string; show: boolean } | null>(null);
+
+  const showToast = (message: string) => {
+    setToast({ message, show: true });
+    // Auto-hide toast
+    setTimeout(() => {
+      setToast((prev) => prev ? { ...prev, show: false } : null);
+    }, 3000);
+  };
 
   // Persist Theme Preference
   useEffect(() => {
@@ -70,8 +83,11 @@ export default function App() {
       return [...prev, { packageId, quantity: 1 }];
     });
     
-    // Automatically navigate to checkout so user can review/pay
-    handleNavigate("checkout");
+    // Smoothly toast confirmation, and do NOT navigate out of screen!
+    const pkg = BEEF_PACKAGES.find(p => p.id === packageId);
+    if (pkg) {
+      showToast(`Added ${pkg.name.split(" (")[0]} to your cart!`);
+    }
   };
 
   const handleUpdateCartQty = (packageId: string, quantity: number) => {
@@ -108,6 +124,7 @@ export default function App() {
   const navItems = [
     { id: "items", label: "Premium Shares", icon: Compass, subLabel: "Steaks, Roasts & Cuts" },
     { id: "calculator", label: "Space Calculator", icon: Calculator, subLabel: "Freezer Space Planner" },
+    { id: "checkout", label: "Grassfield Order Portal", icon: ShoppingCart, subLabel: "Review & Checkout" },
     { id: "education", label: "Butcher Advice", icon: Sparkles, subLabel: "Anatomy & AI Consult" },
     { id: "tracking", label: "Order Tracking", icon: ShieldCheck, subLabel: "Refrigerated Transit" },
     { id: "history", label: "Ranch Heritage", icon: Landmark, subLabel: "5th Generation Story" }
@@ -124,10 +141,7 @@ export default function App() {
       <div className={`md:hidden sticky top-0 z-40 px-5 py-4 border-b flex items-center justify-between backdrop-blur-md transition-colors ${
         darkMode ? "bg-[#0A0A0A]/95 border-white/10" : "bg-[#F8F7F4]/95 border-[#1A1A1A]/10"
       }`}>
-        <div className="flex flex-col text-left">
-          <span className="font-serif text-lg italic font-semibold leading-none">Grassfedbeefsupply</span>
-          <span className="font-mono text-[7px] uppercase tracking-wider text-gray-500 mt-1">5th Gen legacy · Sulphur Rock, AR</span>
-        </div>
+        <BrandLogo darkMode={darkMode} variant="header" className="w-48 max-w-[190px]" />
         <div className="flex items-center gap-3">
           {/* Cart Trigger button */}
           <button
@@ -138,7 +152,7 @@ export default function App() {
           >
             <ShoppingCart className="w-4 h-4" />
             {totalCartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#6b705c] text-white text-[8px] font-mono font-bold flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#6b705c] text-white text-[10px] font-mono font-bold flex items-center justify-center">
                 {totalCartCount}
               </span>
             )}
@@ -166,19 +180,14 @@ export default function App() {
         
         <div className="space-y-8 text-left">
           {/* Header Branding */}
-          <div className="flex justify-between items-center">
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl italic font-bold tracking-tight">Grassfedbeefsupply</span>
-              <span className={`font-mono text-[8px] uppercase tracking-[0.2em] mt-1 font-bold ${
-                darkMode ? "text-[#D4A373]" : "text-[#6b705c]"
-              }`}>
-                5TH GENERATION LEGACY
-              </span>
+          <div className="flex justify-between items-start">
+            <div className="w-full flex justify-center">
+              <BrandLogo darkMode={darkMode} variant="sidebar" className="w-full max-w-[210px]" />
             </div>
             {/* Mobile close button inside drawer */}
             <button 
               onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden p-1 opacity-60 hover:opacity-100"
+              className="md:hidden p-1 opacity-60 hover:opacity-100 shrink-0 ml-2"
             >
               <X className="w-5 h-5" />
             </button>
@@ -191,10 +200,10 @@ export default function App() {
             {user ? (
               <div className="flex items-center gap-3 w-full justify-between">
                 <div className="flex items-center gap-2">
-                  <UserIcon className="w-3.5 h-3.5 opacity-60" />
+                  <UserIcon className="w-4 h-4 opacity-60" />
                   <div className="flex flex-col">
-                    <span className="text-xs font-serif font-bold leading-none">{user.name}</span>
-                    <span className="text-[7px] font-mono tracking-wider opacity-50 uppercase mt-0.5">Member Account</span>
+                    <span className="text-sm font-serif font-bold leading-none">{user.name}</span>
+                    <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Member Account</span>
                   </div>
                 </div>
                 <button 
@@ -202,7 +211,7 @@ export default function App() {
                   className="p-1 opacity-50 hover:opacity-100 hover:text-red-500 transition-colors"
                   title="Log Out"
                 >
-                  <LogOut className="w-3 h-3" />
+                  <LogOut className="w-3.5 h-3.5" />
                 </button>
               </div>
             ) : (
@@ -211,19 +220,19 @@ export default function App() {
                 className="flex items-center justify-between w-full text-left"
               >
                 <div className="flex items-center gap-2">
-                  <UserIcon className="w-3.5 h-3.5 opacity-60" />
+                  <UserIcon className="w-4 h-4 opacity-60" />
                   <div className="flex flex-col">
-                    <span className="text-xs font-serif font-bold leading-none">Guest User</span>
-                    <span className="text-[7px] font-mono tracking-wider opacity-50 uppercase mt-0.5">Sign in to save progress</span>
+                    <span className="text-sm font-serif font-bold leading-none">Guest User</span>
+                    <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Sign in to save progress</span>
                   </div>
                 </div>
-                <ChevronRight className="w-3 h-3 opacity-60" />
+                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
               </button>
             )}
           </div>
 
           {/* Dynamic Screen Toggles */}
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const isActive = activeScreen === item.id;
               const IconComp = item.icon;
@@ -231,7 +240,7 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => handleNavigate(item.id)}
-                  className={`px-3 py-2.5 font-sans flex items-center gap-3 border transition-all duration-300 text-left cursor-pointer group relative ${
+                  className={`px-3 py-3 font-sans flex items-center gap-3.5 border transition-all duration-300 text-left cursor-pointer group relative ${
                     isActive
                       ? darkMode
                         ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
@@ -241,10 +250,10 @@ export default function App() {
                         : "border-transparent text-[#1c1c1a]/75 hover:bg-black/5 hover:text-[#1c1c1a]"
                   }`}
                 >
-                  <IconComp className="w-4 h-4 shrink-0 opacity-80" />
+                  <IconComp className="w-4.5 h-4.5 shrink-0 opacity-85" />
                   <div className="flex flex-col">
-                    <span className="text-xs font-serif font-semibold leading-none">{item.label}</span>
-                    <span className="text-[8px] font-mono uppercase tracking-wider opacity-45 mt-0.5">{item.subLabel}</span>
+                    <span className="text-sm font-serif font-bold leading-none">{item.label}</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider opacity-60 mt-1">{item.subLabel}</span>
                   </div>
                   
                   {/* Subtle selection line */}
@@ -263,13 +272,13 @@ export default function App() {
         <div className="space-y-4 pt-6 border-t border-gray-500/10 text-left">
           
           {/* Address details */}
-          <div className="space-y-1 font-mono text-[8px] uppercase tracking-wider opacity-50">
+          <div className="space-y-1.5 font-mono text-[10px] uppercase tracking-wider opacity-60">
             <div className="flex items-center gap-1.5">
-              <MapPin className="w-2.5 h-2.5 shrink-0" />
+              <MapPin className="w-3 h-3 shrink-0" />
               <span>Sulphur Rock, Arkansas</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Clock className="w-2.5 h-2.5 shrink-0" />
+              <Clock className="w-3 h-3 shrink-0" />
               <span>Mon - Sat: 9 AM - 5 PM</span>
             </div>
           </div>
@@ -286,13 +295,13 @@ export default function App() {
                   : "bg-black/5 border-black/10 hover:bg-black/10 text-[#6b705c]"
               }`}
             >
-              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
             {/* Cart Button */}
             <button
               onClick={() => handleNavigate("checkout")}
-              className={`px-4 py-2.5 border font-mono text-[9px] uppercase tracking-wider font-bold flex items-center justify-between gap-3 cursor-pointer flex-4 ${
+              className={`px-4 py-2.5 border font-mono text-[11px] uppercase tracking-wider font-bold flex items-center justify-between gap-3 cursor-pointer flex-4 ${
                 activeScreen === "checkout"
                   ? "bg-emerald-500/10 text-emerald-500 border-emerald-500"
                   : darkMode 
@@ -301,7 +310,7 @@ export default function App() {
               }`}
             >
               <span className="flex items-center gap-2">
-                <ShoppingCart className="w-3.5 h-3.5" />
+                <ShoppingCart className="w-4 h-4" />
                 <span>Cart</span>
               </span>
               <span className={`font-mono text-[10px] px-1.5 py-0.5 ${
@@ -314,7 +323,7 @@ export default function App() {
           </div>
 
           {/* Disclaimer details */}
-          <div className="font-mono text-[8px] uppercase tracking-widest text-center opacity-30">
+          <div className="font-mono text-[10px] uppercase tracking-widest text-center opacity-40">
             5th Gen Family Led
           </div>
 
@@ -383,10 +392,10 @@ export default function App() {
                 onLogin={handleLogin}
                 darkMode={darkMode}
                 onShopRedirect={() => handleNavigate("items")}
+                onNavigate={handleNavigate}
                 onCheckoutComplete={() => {
-                  // Checkout is complete, clear the cart and navigate to tracking
+                  // Checkout is complete, clear the cart to finalize but let the user view their receipt
                   handleClearCart();
-                  handleNavigate("tracking");
                 }}
               />
             </div>
@@ -416,6 +425,20 @@ export default function App() {
           onClick={() => setMobileMenuOpen(false)}
           className="fixed inset-0 z-45 bg-black/50 backdrop-blur-xs md:hidden"
         ></div>
+      )}
+
+      {/* Floating Elegant Toast Feedback */}
+      {toast && toast.show && (
+        <div className={`fixed bottom-6 right-6 z-[100] px-5 py-3.5 border shadow-xl flex items-center gap-3 animate-fade-in transition-all duration-300 ${
+          darkMode 
+            ? "bg-[#141414] border-[#D4A373]/30 text-[#D4A373]" 
+            : "bg-white border-[#8B4513]/30 text-[#8B4513]"
+        }`}>
+          <div className={`w-2 h-2 rounded-full animate-ping ${darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"}`} />
+          <span className="font-mono text-xs uppercase tracking-wider font-bold">
+            {toast.message}
+          </span>
+        </div>
       )}
 
     </div>

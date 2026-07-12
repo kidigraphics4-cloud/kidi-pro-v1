@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { BEEF_PACKAGES } from "../data";
 import { Scale, ShieldAlert, Coins, HelpCircle, Flame, Plus, Minus, Check } from "lucide-react";
 
@@ -12,6 +12,28 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
   const [selectedPkgId, setSelectedPkgId] = useState<string>("quarter-beef");
   const [familySize, setFamilySize] = useState<number>(3);
   const [mealsPerWeek, setMealsPerWeek] = useState<number>(3);
+
+  const didYouKnowQuotes = [
+    "A typical Rule of Thumb is 1 cubic foot of freezer space for every 35-40 lbs of cut and packaged beef. Purchasing in bulk cuts out middlemen, saving up to 60% vs. retail.",
+    "Vacuum-sealed beef stored at 0°F or lower remains perfectly fresh, retaining all flavor, moisture, and high-quality nutrients for up to 12 to 24 months.",
+    "A chest freezer holds temperature better than an upright model because cold air doesn't escape when the top-opening door is opened.",
+    "Buying a whole beef share saves you over 30 trips to the supermarket, saving time, gas, and avoiding impulse grocery buying.",
+    "The average American eats about 55 lbs of beef per year. A Quarter Beef share easily keeps a family of two stocked for nearly a whole year.",
+    "Supermarket beef is often aged for just days, but our grass-fed, grain-finished beef is custom dry-aged for 14-21 days for maximum tenderness.",
+    "When packing your freezer, place new, unfrozen packages directly against the freezer walls first. This helps freeze them much faster to lock in freshness.",
+    "Each cut of beef in our custom shares is individually vacuum-sealed in heavy-duty, BPA-free double barrier film to completely eliminate freezer burn.",
+    "Chest freezers are incredibly energy-efficient. Running a small 5 cubic foot chest freezer typically costs less than $30 a year in electricity.",
+    "A full freezer operates much more efficiently than an empty one! The frozen mass of meat retains cold, requiring less compressor cycles."
+  ];
+
+  const [quoteIndex, setQuoteIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setQuoteIndex((prev) => (prev + 1) % didYouKnowQuotes.length);
+    }, 10000); // 10 seconds wait time
+    return () => clearInterval(interval);
+  }, [didYouKnowQuotes.length]);
 
   const activePkg = BEEF_PACKAGES.find((p) => p.id === selectedPkgId) || BEEF_PACKAGES[0];
 
@@ -83,7 +105,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
+          <span className={`font-mono text-xs sm:text-sm uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
             darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
           }`}>
             INTERACTIVE CALCULATOR & CONFIGURATOR
@@ -94,8 +116,8 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
             darkMode ? "bg-white/20" : "bg-[#1A1A1A]/20"
           }`}></div>
-          <p className={`font-sans leading-relaxed text-xs sm:text-sm font-light transition-colors ${
-            darkMode ? "text-[#F5F5F0]/70" : "text-[#1A1A1A]/70"
+          <p className={`font-sans leading-relaxed text-sm sm:text-base font-normal transition-colors ${
+            darkMode ? "text-[#F5F5F0]/80" : "text-[#1A1A1A]/80"
           }`}>
             Planning to stock up on bulk beef? Use our interactive planner to find the perfect package size based on your family size, calculate estimated freezer space, and see how much you save over supermarket retail pricing.
           </p>
@@ -111,8 +133,8 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
             
             {/* Step 1: Select Package */}
             <div>
-              <span className={`font-mono text-[9px] uppercase tracking-[0.2em] mb-4 block font-bold ${
-                darkMode ? "text-[#F5F5F0]/40" : "text-[#1A1A1A]/40"
+              <span className={`font-mono text-xs uppercase tracking-widest mb-4 block font-bold ${
+                darkMode ? "text-[#F5F5F0]/60" : "text-[#1A1A1A]/60"
               }`}>
                 1. Select Share Size
               </span>
@@ -123,7 +145,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                     <button
                       key={pkg.id}
                       onClick={() => setSelectedPkgId(pkg.id)}
-                      className={`p-3.5 border font-serif text-xs text-center transition-all duration-300 cursor-pointer ${
+                      className={`p-3.5 border font-serif text-sm text-center transition-all duration-300 cursor-pointer ${
                         isSelected
                           ? darkMode
                             ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373] font-bold"
@@ -133,12 +155,12 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                             : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A]/50 hover:border-[#1A1A1A]/20"
                       }`}
                     >
-                      <span className={`block text-[11px] uppercase font-mono tracking-wider mb-1 ${
-                        darkMode ? "text-[#F5F5F0]/40" : "text-[#1A1A1A]/40"
+                      <span className={`block text-xs uppercase font-mono tracking-wider mb-1 ${
+                        darkMode ? "text-[#F5F5F0]/50" : "text-[#1A1A1A]/50"
                       }`}>
                         {pkg.id.replace("-beef", "")}
                       </span>
-                      <span className={`block font-serif text-xs truncate ${
+                      <span className={`block font-serif text-sm font-semibold truncate ${
                         isSelected 
                           ? darkMode ? "text-[#D4A373]" : "text-[#8B4513]" 
                           : darkMode ? "text-white/80" : "text-[#1A1A1A]"
@@ -158,13 +180,13 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 darkMode ? "bg-[#0A0A0A] border-white/10" : "bg-[#F8F7F4] border-[#1A1A1A]/10"
               }`}>
                 <div>
-                  <label className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block mb-1 ${
-                    darkMode ? "text-white/40" : "text-[#1A1A1A]/40"
+                  <label className={`font-mono text-xs uppercase tracking-widest font-bold block mb-1.5 ${
+                    darkMode ? "text-white/50" : "text-[#1A1A1A]/50"
                   }`}>
                     Family Size
                   </label>
-                  <span className={`text-[11px] leading-tight block mb-4 ${
-                    darkMode ? "text-white/60" : "text-[#1A1A1A]/60"
+                  <span className={`text-xs sm:text-sm font-medium leading-tight block mb-4 ${
+                    darkMode ? "text-white/70" : "text-[#1A1A1A]/70"
                   }`}>
                     Number of people eating in your household
                   </span>
@@ -174,22 +196,22 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 }`}>
                   <button
                     onClick={() => setFamilySize(Math.max(1, familySize - 1))}
-                    className={`p-2 transition-colors cursor-pointer ${
+                    className={`p-2.5 transition-colors cursor-pointer ${
                       darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
                     }`}
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-4 h-4" />
                   </button>
-                  <span className="font-mono text-sm font-bold">
+                  <span className="font-mono text-base font-bold">
                     {familySize} {familySize === 1 ? "Person" : "People"}
                   </span>
                   <button
                     onClick={() => setFamilySize(Math.min(10, familySize + 1))}
-                    className={`p-2 transition-colors cursor-pointer ${
+                    className={`p-2.5 transition-colors cursor-pointer ${
                       darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
                     }`}
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -198,13 +220,13 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 darkMode ? "bg-[#0A0A0A] border-white/10" : "bg-[#F8F7F4] border-[#1A1A1A]/10"
               }`}>
                 <div>
-                  <label className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block mb-1 ${
-                    darkMode ? "text-white/40" : "text-[#1A1A1A]/40"
+                  <label className={`font-mono text-xs uppercase tracking-widest font-bold block mb-1.5 ${
+                    darkMode ? "text-white/50" : "text-[#1A1A1A]/50"
                   }`}>
                     Beef Meals Per Week
                   </label>
-                  <span className={`text-[11px] leading-tight block mb-4 ${
-                    darkMode ? "text-white/60" : "text-[#1A1A1A]/60"
+                  <span className={`text-xs sm:text-sm font-medium leading-tight block mb-4 ${
+                    darkMode ? "text-white/70" : "text-[#1A1A1A]/70"
                   }`}>
                     Estimated beef dishes cooked weekly
                   </span>
@@ -214,22 +236,22 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 }`}>
                   <button
                     onClick={() => setMealsPerWeek(Math.max(1, mealsPerWeek - 1))}
-                    className={`p-2 transition-colors cursor-pointer ${
+                    className={`p-2.5 transition-colors cursor-pointer ${
                       darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
                     }`}
                   >
-                    <Minus className="w-3 h-3" />
+                    <Minus className="w-4 h-4" />
                   </button>
-                  <span className="font-mono text-sm font-bold">
+                  <span className="font-mono text-base font-bold">
                     {mealsPerWeek} {mealsPerWeek === 1 ? "Meal" : "Meals"}
                   </span>
                   <button
                     onClick={() => setMealsPerWeek(Math.min(7, mealsPerWeek + 1))}
-                    className={`p-2 transition-colors cursor-pointer ${
+                    className={`p-2.5 transition-colors cursor-pointer ${
                       darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
                     }`}
                   >
-                    <Plus className="w-3 h-3" />
+                    <Plus className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -237,18 +259,28 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
             </div>
 
             {/* Calculations Explanation Card */}
-            <div className={`border p-4 flex gap-4 items-start transition-colors ${
+            <div className={`border p-4 flex gap-4 items-start transition-colors min-h-[120px] ${
               darkMode 
                 ? "bg-[#D4A373]/5 border-[#D4A373]/20" 
                 : "bg-[#8B4513]/5 border-[#8B4513]/20"
             }`}>
-              <Scale className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
-              <div>
-                <h4 className="font-serif text-sm font-bold mb-1">
-                  Did you know?
-                </h4>
-                <p className={`text-xs leading-relaxed font-light ${darkMode ? "text-[#F5F5F0]/80" : "text-[#1A1A1A]/80"}`}>
-                  A typical Rule of Thumb is 1 cubic foot of freezer space for every 35-40 lbs of cut and packaged beef. Purchasing in bulk cuts out middlemen and corporate shipping hubs, giving you <strong>Choice & Prime grade meat</strong> for up to 60% less than supermarket retail pricing.
+              <Scale className={`w-5.5 h-5.5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+              <div className="flex-1">
+                <div className="flex justify-between items-center mb-1">
+                  <h4 className="font-serif text-base font-bold">
+                    Did you know?
+                  </h4>
+                  <span className={`font-mono text-xs font-bold ${darkMode ? "text-white/40" : "text-black/40"}`}>
+                    {(quoteIndex + 1).toString().padStart(2, "0")} / 10
+                  </span>
+                </div>
+                <p 
+                  key={quoteIndex}
+                  className={`text-sm leading-relaxed font-normal transition-all duration-500 animate-fade-in ${
+                    darkMode ? "text-[#F5F5F0]/90" : "text-[#1A1A1A]/90"
+                  }`}
+                >
+                  {didYouKnowQuotes[quoteIndex]}
                 </p>
               </div>
             </div>
@@ -256,7 +288,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
           </div>
 
           {/* Right Panel: Planners Ticket & Space Visualizer */}
-          <div className={`p-6 sm:p-8 rounded-none border shadow-md relative flex flex-col justify-between min-h-[500px] transition-colors text-left ${
+          <div className={`lg:col-span-5 p-6 sm:p-8 rounded-none border shadow-md relative flex flex-col justify-between min-h-[560px] transition-colors text-left ${
             darkMode 
               ? "bg-[#141414] border-white/10" 
               : "bg-[#F5F4F0] border-[#1A1A1A]/15"
@@ -267,19 +299,19 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
               <div className={`text-center border-b-2 border-dashed pb-4 mb-6 transition-colors ${
                 darkMode ? "border-white/10" : "border-[#1A1A1A]/20"
               }`}>
-                <span className={`font-mono text-[9px] tracking-[0.2em] block font-bold uppercase transition-colors ${
+                <span className={`font-mono text-xs tracking-widest block font-bold uppercase transition-colors ${
                   darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
                 }`}>
                   PLANNER OUTPUT
                 </span>
-                <h3 className="font-serif text-xl font-bold tracking-tight mt-1">
+                <h3 className="font-serif text-2xl font-bold tracking-tight mt-1.5">
                   {activePkg.name.split(" (")[0]}
                 </h3>
               </div>
 
               {/* Freezer Fill Visualization */}
               <div className="mb-6">
-                <div className={`flex justify-between items-center mb-2 font-mono text-[10px] font-bold transition-colors ${
+                <div className={`flex justify-between items-center mb-2 font-mono text-xs font-bold transition-colors ${
                   darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
                 }`}>
                   <span>FREEZER UTILIZATION ESTIMATE</span>
@@ -287,10 +319,10 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 </div>
                 
                 {/* 2D Styled Fridge block */}
-                <div className={`border p-3 flex flex-col gap-1 relative transition-colors ${
+                <div className={`border p-3.5 flex flex-col gap-1 relative transition-colors ${
                   darkMode ? "bg-[#0A0A0A] border-white/10" : "bg-white border-[#1A1A1A]/15"
                 }`}>
-                  <span className={`font-mono text-[8px] absolute top-1 right-2 ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>
+                  <span className={`font-mono text-[10px] uppercase font-bold absolute top-1.5 right-2 ${darkMode ? "text-white/50" : "text-[#1A1A1A]/60"}`}>
                     {stats.freezerType}
                   </span>
                   
@@ -300,7 +332,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   }`}>
                     {/* Color-filled layer representing beef portion */}
                     <div 
-                      className={`w-full transition-all duration-500 flex items-center justify-center font-mono text-[10px] text-white font-bold opacity-95 ${
+                      className={`w-full transition-all duration-500 flex items-center justify-center font-mono text-xs text-white font-bold opacity-95 ${
                         darkMode ? "bg-[#D4A373] text-black" : "bg-[#8B4513]"
                       }`}
                       style={{ height: `${stats.percentOfStandardUpright}%` }}
@@ -308,8 +340,8 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                       {stats.percentOfStandardUpright}% FULL (BEEF STOCK)
                     </div>
                   </div>
-                  <div className={`text-center font-mono text-[9px] mt-1.5 font-light ${
-                    darkMode ? "text-white/40" : "text-[#1A1A1A]/60"
+                  <div className={`text-center font-sans text-xs mt-2 font-normal ${
+                    darkMode ? "text-[#F5F5F0]/65" : "text-[#1A1A1A]/75"
                   }`}>
                     Shelf occupancy: roughly {stats.shelfCount} {stats.shelfCount === 1 ? "shelf" : "shelves"} filled with labeled, vacuum-sealed blocks.
                   </div>
@@ -323,15 +355,15 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 <div className={`border p-3 transition-colors ${
                   darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-white border-[#1A1A1A]/10"
                 }`}>
-                  <span className={`font-mono text-[9px] uppercase block font-bold ${
+                  <span className={`font-mono text-[11px] uppercase block font-bold ${
                     darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
                   }`}>
                     Est. Nutrition Supply
                   </span>
                   <span className="font-serif text-xl sm:text-2xl font-bold block mt-1">
-                    {estimatedMonthsSupply} <span className="text-xs font-sans text-gray-500 font-normal">Months</span>
+                    {estimatedMonthsSupply} <span className="text-sm font-sans text-gray-500 font-normal">Months</span>
                   </span>
-                  <span className="font-mono text-[9px] text-gray-500 block leading-tight mt-1">
+                  <span className="font-mono text-[11px] text-gray-500 block leading-tight mt-1.5">
                     Provides {totalServings} portions ({estimatedWeeksSupply} weeks)
                   </span>
                 </div>
@@ -339,13 +371,13 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 <div className={`border p-3 transition-colors ${
                   darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-white border-[#1A1A1A]/10"
                 }`}>
-                  <span className="font-mono text-[9px] uppercase block font-bold text-emerald-600">
+                  <span className="font-mono text-[11px] uppercase block font-bold text-emerald-600">
                     Your Savings
                   </span>
                   <span className="font-serif text-xl sm:text-2xl font-bold text-emerald-600 block mt-1">
-                    ${totalSavings.toFixed(0)} <span className="text-xs font-sans text-gray-500 font-normal">USD</span>
+                    ${totalSavings.toFixed(0)} <span className="text-sm font-sans text-gray-500 font-normal">USD</span>
                   </span>
-                  <span className="font-mono text-[9px] text-emerald-500 block leading-tight mt-1">
+                  <span className="font-mono text-[11px] text-emerald-500 block leading-tight mt-1.5">
                     Saves approx. {( (totalSavings / stats.retailValue) * 100 ).toFixed(0)}% vs retail cuts
                   </span>
                 </div>
@@ -357,12 +389,12 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
               <div className={`p-4 text-center mb-4 transition-colors ${
                 darkMode ? "bg-[#0A0A0A] text-white" : "bg-[#1A1A1A] text-white"
               }`}>
-                <div className="flex justify-between items-center text-left font-mono text-[9px] uppercase tracking-wider mb-1">
+                <div className="flex justify-between items-center text-left font-mono text-xs uppercase tracking-wider mb-1.5">
                   <span className={darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}>Package Price</span>
-                  <span className="text-white/40">Free Insulated Shipping</span>
+                  <span className="text-white/45">Free Insulated Shipping</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="font-serif text-lg font-bold text-white">
+                  <span className="font-serif text-xl font-bold text-white">
                     {activePkg.name.split(" (")[0]}
                   </span>
                   <span className={`font-serif text-3xl font-black ${
@@ -374,14 +406,14 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
               </div>
 
               {isAlreadyInCart ? (
-                <div className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 py-3.5 text-center font-mono text-xs uppercase tracking-widest font-bold flex items-center justify-center gap-2">
+                <div className="w-full bg-emerald-50 border border-emerald-200 text-emerald-800 py-3.5 text-center font-mono text-sm uppercase tracking-widest font-bold flex items-center justify-center gap-2">
                   <Check className="w-4 h-4" />
                   <span>Package Added to Cart</span>
                 </div>
               ) : (
                 <button
                   onClick={() => onAddToCart(activePkg.id)}
-                  className={`w-full py-4 font-serif font-bold uppercase tracking-widest text-xs transition-all duration-300 shadow-md cursor-pointer text-center block ${
+                  className={`w-full py-4 font-serif font-bold uppercase tracking-widest text-sm transition-all duration-300 shadow-md cursor-pointer text-center block ${
                     darkMode
                       ? "bg-[#D4A373] text-black hover:bg-white"
                       : "bg-[#8B4513] text-white hover:bg-[#6F350A]"

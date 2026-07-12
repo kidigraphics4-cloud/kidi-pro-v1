@@ -49,6 +49,7 @@ export interface Invoice {
   }[];
   subtotal: number;
   shipping: number;
+  trackingFee?: number;
   total: number;
   paymentMethod: "card" | "btc" | "doge" | "usdt";
   cryptoPaidAmount?: number;

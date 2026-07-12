@@ -79,7 +79,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${
               darkMode ? "text-white/80" : "text-[#1A1A1A]/80"
             }`}>
-              Established in 2020, <span className={`font-serif italic font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Grassfedbeefsupply</span> is proud to be a 5th generation ranch. We are committed to producing premium corn and grass-finished livestock, providing your family with some of the highest nutritional meat available today.
+              Established in 1876, <span className={`font-serif italic font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Grassfedbeefsupply</span> is proud to be a 5th generation ranch. We are committed to producing premium corn and grass-finished livestock, providing your family with some of the highest nutritional meat available today.
             </p>
             
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${

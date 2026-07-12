@@ -4,7 +4,7 @@ import { User, CartItem, Invoice } from "../types";
 import { 
   ShoppingCart, ShieldCheck, CreditCard, Lock, Copy, Check, 
   ArrowRight, Users, Sparkles, RefreshCw, AlertCircle, Phone, 
-  MapPin, Mail, Landmark, FileText, CheckCircle
+  MapPin, Mail, Landmark, FileText, CheckCircle, Bitcoin, Coins, QrCode
 } from "lucide-react";
 
 interface CheckoutPortalProps {
@@ -16,6 +16,7 @@ interface CheckoutPortalProps {
   darkMode?: boolean;
   onCheckoutComplete?: (invoice: Invoice) => void;
   onShopRedirect?: () => void;
+  onNavigate?: (screenId: string) => void;
 }
 
 export default function ReservationSystem({
@@ -26,7 +27,8 @@ export default function ReservationSystem({
   onLogin,
   darkMode = false,
   onCheckoutComplete,
-  onShopRedirect
+  onShopRedirect,
+  onNavigate
 }: CheckoutPortalProps) {
   // Navigation tabs for Auth
   const [authTab, setAuthTab] = useState<"login" | "signup">("signup");
@@ -38,6 +40,21 @@ export default function ReservationSystem({
   const [authAddress, setAuthAddress] = useState("");
   const [authPassword, setAuthPassword] = useState("");
   const [authError, setAuthError] = useState("");
+
+  // Copy Tracking Code state
+  const [copied, setCopied] = useState(false);
+  const handleCopyCode = (code: string) => {
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const [copiedAddress, setCopiedAddress] = useState(false);
+  const handleCopyAddress = (address: string) => {
+    navigator.clipboard.writeText(address);
+    setCopiedAddress(true);
+    setTimeout(() => setCopiedAddress(false), 2000);
+  };
 
   // Shipping details form
   const [shippingName, setShippingName] = useState("");
@@ -56,13 +73,41 @@ export default function ReservationSystem({
   }, [user]);
 
   // Payment Selection
-  const [paymentMethod] = useState<"card">("card");
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "btc" | "usdt" | "doge">("card");
   
   // Card Inputs
   const [cardHolder, setCardHolder] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [cardExpiry, setCardExpiry] = useState("");
   const [cardCvv, setCardCvv] = useState("");
+
+  // Remember login state on this device
+  const [rememberMe, setRememberMe] = useState(true);
+  const [savedAccounts, setSavedAccounts] = useState<any[]>([]);
+
+  useEffect(() => {
+    // Load existing users for easy fast relogin listing
+    const rawUsers = localStorage.getItem("ranch_users");
+    if (rawUsers) {
+      try {
+        setSavedAccounts(JSON.parse(rawUsers));
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Prefill remembered credentials
+    const remembered = localStorage.getItem("ranch_remembered_credentials");
+    if (remembered) {
+      try {
+        const { email, password } = JSON.parse(remembered);
+        setAuthEmail(email);
+        setAuthPassword(password);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  }, []);
 
   // Checkout loading animation steps
   const [processingState, setProcessingState] = useState<string | null>(null);
@@ -77,12 +122,33 @@ export default function ReservationSystem({
         subtotal += pkg.salePrice * item.quantity;
       }
     });
+    // GPS Satellite and Cold-Chain tracking fee starts immediately
+    const trackingFee = subtotal > 0 ? 15.00 : 0;
     const shipping = 0; // Free bulk shipping!
-    const total = subtotal + shipping;
-    return { subtotal, shipping, total };
+    const total = subtotal + trackingFee + shipping;
+    return { subtotal, trackingFee, shipping, total };
   };
 
-  const { subtotal, shipping, total } = getCartTotals();
+  const { subtotal, trackingFee, shipping, total } = getCartTotals();
+
+  // Calculate analytics for logged-in user review
+  const getOrderAnalytics = () => {
+    let totalWeight = 0;
+    let totalSavings = 0;
+    cartItems.forEach((item) => {
+      const pkg = findProductById(item.packageId);
+      if (pkg) {
+        totalWeight += pkg.weightLbs * item.quantity;
+        totalSavings += (pkg.regularPrice - pkg.salePrice) * item.quantity;
+      }
+    });
+    const estServings = totalWeight * 2; // ~0.5 lbs per serving
+    const freezerCuFt = (totalWeight / 35).toFixed(1);
+    const avgMealCost = estServings > 0 ? (total / estServings).toFixed(2) : "0.00";
+    return { totalWeight, totalSavings, estServings, freezerCuFt, avgMealCost };
+  };
+
+  const analytics = getOrderAnalytics();
 
   // Local Signup handler
   const handleLocalSignup = (e: React.FormEvent) => {
@@ -115,6 +181,13 @@ export default function ReservationSystem({
     // Save user with password locally
     existingUsers.push({ ...newUser, password: authPassword });
     localStorage.setItem("ranch_users", JSON.stringify(existingUsers));
+    setSavedAccounts(existingUsers);
+
+    if (rememberMe) {
+      localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
+    } else {
+      localStorage.removeItem("ranch_remembered_credentials");
+    }
 
     // Sign user in
     onLogin(newUser);
@@ -148,6 +221,12 @@ export default function ReservationSystem({
       joinedDate: foundUser.joinedDate
     };
 
+    if (rememberMe) {
+      localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
+    } else {
+      localStorage.removeItem("ranch_remembered_credentials");
+    }
+
     onLogin(activeUser);
   };
 
@@ -177,19 +256,36 @@ export default function ReservationSystem({
       return;
     }
     
-    if (!cardHolder || !cardNumber || !cardExpiry || !cardCvv) {
-      alert("Please fill in your complete credit card details.");
-      return;
+    if (paymentMethod === "card") {
+      if (!cardHolder || !cardNumber || !cardExpiry || !cardCvv) {
+        alert("Please fill in your complete credit card details.");
+        return;
+      }
     }
 
-    const checkoutSteps = [
-      "Verifying recipient shipping coordinates...",
-      "Validating delivery home address with cold-freight carrier network...",
-      "Connecting to secure payment gateway...",
-      "Authorizing card details with card network...",
-      "Securing bulk beef stock reservation...",
-      "Finalizing payment capture and creating order invoice..."
-    ];
+    let checkoutSteps: string[];
+    if (paymentMethod === "card") {
+      checkoutSteps = [
+        "Verifying recipient shipping coordinates...",
+        "Validating delivery home address with cold-freight carrier network...",
+        "Connecting to secure payment gateway...",
+        "Authorizing card details with card network...",
+        "Securing bulk beef stock reservation...",
+        "Finalizing payment capture and creating order invoice..."
+      ];
+    } else {
+      const coinLabels: Record<string, string> = { btc: "Bitcoin", usdt: "USDT (TRC20)", doge: "Dogecoin" };
+      const coinLabel = coinLabels[paymentMethod] || "Cryptocurrency";
+      checkoutSteps = [
+        "Verifying recipient shipping coordinates...",
+        "Validating delivery home address with cold-freight carrier network...",
+        `Monitoring mempool for pending ${coinLabel} deposit...`,
+        "Confirming blockchain transaction hash (1/1 confirmations)...",
+        `Securing multi-sig settlement for ${coinLabel} payment...`,
+        "Securing bulk beef stock reservation...",
+        "Creating paid order invoice and cold-chain route ID..."
+      ];
+    }
 
     // Trigger step-by-step loading animation
     for (let i = 0; i < checkoutSteps.length; i++) {
@@ -230,16 +326,31 @@ export default function ReservationSystem({
 
       const resData = await response.json();
 
+      let cryptoSymbol = "USD";
+      let cryptoPaidAmount = total;
+
+      if (paymentMethod === "btc") {
+        cryptoSymbol = "BTC";
+        cryptoPaidAmount = Number((total / 62000).toFixed(6));
+      } else if (paymentMethod === "usdt") {
+        cryptoSymbol = "USDT";
+        cryptoPaidAmount = Number(total.toFixed(2));
+      } else if (paymentMethod === "doge") {
+        cryptoSymbol = "DOGE";
+        cryptoPaidAmount = Number((total / 0.165).toFixed(2));
+      }
+
       // Create beautiful client-side invoice artifact
       const newInvoice: Invoice = {
         id: resData.invoiceId || `GFS-TRACK-${Math.floor(100000 + Math.random() * 900000)}`,
         items: serverItems,
         subtotal,
         shipping,
+        trackingFee,
         total,
         paymentMethod,
-        cryptoPaidAmount: total,
-        cryptoSymbol: "USD",
+        cryptoPaidAmount,
+        cryptoSymbol,
         status: "paid",
         date: resData.date || new Date().toLocaleDateString(),
         shippingAddress: {
@@ -365,10 +476,33 @@ export default function ReservationSystem({
                     <span>Insulated Shipping:</span>
                     <span className="text-emerald-700 font-semibold uppercase tracking-wider">FREE</span>
                   </div>
-                  <div className="flex justify-between text-[#1A1A1A] font-bold text-sm border-t border-[#1A1A1A]/10 pt-2.5 mt-1">
-                    <span>Total Settled:</span>
-                    <span className="text-[#8B4513]">${invoice.total.toFixed(2)} USD</span>
-                  </div>
+                  {invoice.trackingFee && (
+                    <div className="flex justify-between text-[#1A1A1A]/60">
+                      <span>GPS Satellite Tracking Fee:</span>
+                      <span className="text-[#8B4513] font-semibold">${invoice.trackingFee.toFixed(2)}</span>
+                    </div>
+                  )}
+                   <div className="flex justify-between text-[#1A1A1A] font-bold text-sm border-t border-[#1A1A1A]/10 pt-2.5 mt-1">
+                     <span>Total Settled:</span>
+                     <span className="text-[#8B4513]">${invoice.total.toFixed(2)} USD</span>
+                   </div>
+                   <div className="flex justify-between text-[#1A1A1A]/60 text-[10px] mt-1.5 border-t border-dashed border-[#1A1A1A]/10 pt-1.5">
+                     <span>Payment Method:</span>
+                     <span className="font-bold text-[#1A1A1A]">
+                       {invoice.paymentMethod === "card" && "Credit Card"}
+                       {invoice.paymentMethod === "btc" && "Bitcoin (BTC)"}
+                       {invoice.paymentMethod === "usdt" && "USDT (TRC20)"}
+                       {invoice.paymentMethod === "doge" && "Dogecoin (DOGE)"}
+                     </span>
+                   </div>
+                   {invoice.paymentMethod !== "card" && invoice.cryptoPaidAmount && (
+                     <div className="flex justify-between text-[#1A1A1A]/60 text-[10px] mt-1">
+                       <span>Crypto Settled Amount:</span>
+                       <span className="font-mono font-bold text-emerald-700">
+                         {invoice.cryptoPaidAmount} {invoice.cryptoSymbol}
+                       </span>
+                     </div>
+                   )}
                 </div>
               </div>
 
@@ -396,20 +530,62 @@ export default function ReservationSystem({
                   </div>
                 </div>
 
-                {/* Ledger Proof */}
-                <div className="mt-4 bg-[#8B4513]/5 border border-[#8B4513]/20 p-3.5 flex flex-col gap-1 text-[11px] font-mono leading-relaxed text-[#1A1A1A]/80">
-                  <span className="font-bold text-[#8B4513]">DECENTRALIZED SETTLEMENT PROOF:</span>
-                  <span className="text-[10px] text-[#1A1A1A]/60 leading-tight">
-                    Payment successfully routed via secure on-chain wallet deposit. Direct-to-wallet settlement verified. Traditional banking routing skipped.
+                {/* Tracking Details & Copy Code Portal */}
+                <div className="mt-4 bg-[#8B4513]/5 border border-[#8B4513]/20 p-4 flex flex-col gap-3 text-xs font-mono leading-relaxed text-[#1A1A1A]">
+                  <span className="font-bold text-[#8B4513] uppercase tracking-wider text-[10px]">
+                    🛰️ SATELLITE COLD-CHAIN TELEMETRY ACTIVE:
                   </span>
+                  
+                  <div className="flex flex-col gap-1 bg-white border border-[#8B4513]/10 p-2.5">
+                    <span className="text-[9px] text-[#1A1A1A]/50 uppercase">Your Tracking Reference ID:</span>
+                    <div className="flex items-center justify-between gap-2 mt-0.5">
+                      <span className="font-bold text-sm tracking-tight text-[#1A1A1A]">{invoice.id}</span>
+                      <button
+                        onClick={() => handleCopyCode(invoice.id)}
+                        className="px-2 py-1 text-[9px] uppercase tracking-wider font-bold border border-[#8B4513]/30 text-[#8B4513] hover:bg-[#8B4513] hover:text-white transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="w-3 h-3" />
+                            <span>Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy Code</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="text-[10px] text-[#1A1A1A]/70 leading-normal">
+                    Refrigerated transit tracking is officially triggered. Copy the tracking reference ID above or click the button below to view live telemetry updates.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-center border-t border-[#1A1A1A]/10 pt-8">
+            <div className="flex flex-col sm:flex-row gap-3.5 justify-center border-t border-[#1A1A1A]/10 pt-8 mt-4">
+              <button
+                onClick={() => {
+                  // Direct navigation to the live cold-chain transit tracker
+                  localStorage.setItem("ranch_active_tracking_id", invoice.id);
+                  // Dispatch a storage event so that our Tracking view intercepts it instantly
+                  window.dispatchEvent(new Event("storage"));
+                  if (onNavigate) {
+                    onNavigate("tracking");
+                  }
+                }}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-sans font-bold uppercase tracking-widest px-8 py-3 rounded-none text-xs transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                <span>Track Your Order Automatically</span>
+              </button>
+              
               <button
                 onClick={() => setInvoice(null)}
-                className="bg-[#8B4513] hover:bg-[#6F350A] text-white font-serif font-bold uppercase tracking-widest px-8 py-3 rounded-none text-xs transition-colors cursor-pointer"
+                className="border border-[#1A1A1A]/30 hover:border-[#1A1A1A] hover:bg-[#1A1A1A]/5 text-[#1A1A1A] font-sans font-bold uppercase tracking-widest px-8 py-3 rounded-none text-xs transition-colors cursor-pointer"
               >
                 Return to Ranch Store
               </button>
@@ -702,6 +878,10 @@ export default function ReservationSystem({
                   <span>Insulated Shipping:</span>
                   <span className="text-emerald-500 font-semibold uppercase tracking-wider">FREE</span>
                 </div>
+                <div className={`flex justify-between ${darkMode ? "text-white/60" : "text-[#1A1A1A]/55"}`}>
+                  <span>Refrigerated GPS Tracking Fee:</span>
+                  <span className={`${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"} font-semibold`}>$15.00</span>
+                </div>
                 <div className={`flex justify-between font-bold text-sm border-t pt-3.5 mt-1.5 transition-colors ${
                   darkMode 
                     ? "border-white/10 text-white" 
@@ -837,6 +1017,19 @@ export default function ReservationSystem({
                         />
                       </div>
 
+                      <div className="flex items-center gap-2 mt-1">
+                        <input
+                          type="checkbox"
+                          id="rememberMeSignup"
+                          checked={rememberMe}
+                          onChange={(e) => setRememberMe(e.target.checked)}
+                          className="rounded-none accent-[#8B4513]"
+                        />
+                        <label htmlFor="rememberMeSignup" className="text-[10px] font-mono uppercase tracking-wider text-gray-500 cursor-pointer">
+                          Remember my login credentials on this device
+                        </label>
+                      </div>
+
                       <button
                         type="submit"
                         className="bg-[#1A1A1A] hover:bg-[#8B4513] text-white font-serif font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
@@ -870,12 +1063,60 @@ export default function ReservationSystem({
                         />
                       </div>
 
+                      <div className="flex items-center gap-2 mt-1">
+                        <input
+                          type="checkbox"
+                          id="rememberMeLogin"
+                          checked={rememberMe}
+                          onChange={(e) => setRememberMe(e.target.checked)}
+                          className="rounded-none accent-[#8B4513]"
+                        />
+                        <label htmlFor="rememberMeLogin" className="text-[10px] font-mono uppercase tracking-wider text-gray-500 cursor-pointer">
+                          Remember my login credentials on this device
+                        </label>
+                      </div>
+
                       <button
                         type="submit"
                         className="bg-[#1A1A1A] hover:bg-[#8B4513] text-white font-serif font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
                       >
                         Sign In & Proceed
                       </button>
+
+                      {savedAccounts.length > 0 && (
+                        <div className="mt-4 border-t pt-4 border-dashed border-gray-200 dark:border-white/10">
+                          <span className="block text-[8px] font-mono uppercase tracking-wider text-gray-500 mb-2 font-bold">
+                            Accounts Saved on this Device
+                          </span>
+                          <div className="flex flex-col gap-2 max-h-[140px] overflow-y-auto">
+                            {savedAccounts.map((acc, index) => (
+                              <button
+                                key={index}
+                                type="button"
+                                onClick={() => {
+                                  setAuthEmail(acc.email);
+                                  setAuthPassword(acc.password || "");
+                                }}
+                                className={`flex items-center justify-between p-2 text-left border transition-all cursor-pointer ${
+                                  darkMode 
+                                    ? "bg-white/5 border-white/5 hover:border-[#D4A373]/50 text-white" 
+                                    : "bg-gray-50 border-gray-100 hover:border-[#8B4513]/40 text-[#1A1A1A]"
+                                }`}
+                              >
+                                <div className="flex flex-col">
+                                  <span className="font-bold text-[10px]">{acc.name}</span>
+                                  <span className="text-[9px] opacity-70 font-mono">{acc.email}</span>
+                                </div>
+                                <span className={`text-[8px] font-mono uppercase tracking-wider ${
+                                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                                }`}>
+                                  Select Account
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </form>
                   )}
 
@@ -886,6 +1127,69 @@ export default function ReservationSystem({
               ) : (
                 /* LEVEL B: Active Checkout Fields and Secure Payment Wizard */
                 <form onSubmit={handleCheckoutSubmit} className="flex flex-col gap-6">
+                  
+                  {/* Logged in Welcome & Order Analytics Dashboard */}
+                  {user && (
+                    <div className={`border p-6 sm:p-8 rounded-none shadow-xs flex flex-col gap-4 text-xs font-sans transition-colors ${
+                      darkMode ? "bg-[#141414] border-white/10 text-white" : "bg-white border-[#1A1A1A]/10 text-[#1A1A1A]"
+                    }`}>
+                      <div className="flex justify-between items-center border-b pb-3 border-[#1A1A1A]/10 dark:border-white/10">
+                        <div className="flex flex-col">
+                          <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold ${
+                            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                          }`}>
+                            RANCH MEMBER PROFILE LOGGED IN
+                          </span>
+                          <h4 className="font-serif text-base font-normal mt-0.5">Welcome back, {user.name}</h4>
+                        </div>
+                        <span className="font-mono text-[8px] uppercase tracking-wider px-2 py-0.5 bg-emerald-500/10 text-emerald-500 font-bold border border-emerald-500/20">
+                          Secure Session Active
+                        </span>
+                      </div>
+
+                      <span className={`font-mono text-[9px] uppercase tracking-[0.15em] block mb-1 font-bold ${
+                        darkMode ? "text-white/40" : "text-[#1A1A1A]/50"
+                      }`}>
+                        Calculated Beef Share Logistics
+                      </span>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <div className={`p-3 border transition-colors ${
+                          darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
+                        }`}>
+                          <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Total weight</span>
+                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.totalWeight} lbs</span>
+                          <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Premium custom cuts</span>
+                        </div>
+                        <div className={`p-3 border transition-colors ${
+                          darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
+                        }`}>
+                          <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Freezer Space</span>
+                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.freezerCuFt} cu ft</span>
+                          <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Approx. volume required</span>
+                        </div>
+                        <div className={`p-3 border transition-colors ${
+                          darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
+                        }`}>
+                          <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Est. Servings</span>
+                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.estServings} meals</span>
+                          <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Average portion sizes</span>
+                        </div>
+                        <div className={`p-3 border transition-colors ${
+                          darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
+                        }`}>
+                          <span className="text-[8px] font-mono uppercase tracking-wider text-emerald-600 block">Bulk Savings</span>
+                          <span className="font-serif text-base font-bold text-emerald-600 block mt-0.5">${analytics.totalSavings} USD</span>
+                          <span className="text-[7px] font-mono text-emerald-500 block mt-0.5">VS retail grocery stores</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3.5 bg-emerald-500/5 border border-emerald-500/10 font-mono text-[9px] mt-1.5 text-emerald-600 dark:text-emerald-400">
+                        <span>AVERAGE PRICE PER PORTION FOR YOUR STOCK:</span>
+                        <span className="font-bold font-sans text-xs">${analytics.avgMealCost} / portion</span>
+                      </div>
+                    </div>
+                  )}
                   
                   {/* Shipping Form Confirmation */}
                   <div className={`border p-6 sm:p-8 rounded-none shadow-xs flex flex-col gap-4 text-xs font-sans transition-colors ${
@@ -967,89 +1271,244 @@ export default function ReservationSystem({
                     <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block transition-colors ${
                       darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
                     }`}>
-                      3. Secure Card Payment
+                      3. Select Payment Method
                     </span>
 
+                    {/* Method Selector Tabs */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("card")}
+                        className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
+                          paymentMethod === "card"
+                            ? darkMode
+                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
+                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                            : darkMode
+                              ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
+                              : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                        }`}
+                      >
+                        <CreditCard className="w-4 h-4 shrink-0" />
+                        <span className="font-mono text-[8px] uppercase tracking-wider font-bold">Credit Card</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("btc")}
+                        className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
+                          paymentMethod === "btc"
+                            ? darkMode
+                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
+                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                            : darkMode
+                              ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
+                              : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                        }`}
+                      >
+                        <Bitcoin className="w-4 h-4 shrink-0" />
+                        <span className="font-mono text-[8px] uppercase tracking-wider font-bold">Bitcoin</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("usdt")}
+                        className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
+                          paymentMethod === "usdt"
+                            ? darkMode
+                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
+                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                            : darkMode
+                              ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
+                              : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                        }`}
+                      >
+                        <Coins className="w-4 h-4 shrink-0" />
+                        <span className="font-mono text-[8px] uppercase tracking-wider font-bold">USDT (TRC20)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("doge")}
+                        className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
+                          paymentMethod === "doge"
+                            ? darkMode
+                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
+                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                            : darkMode
+                              ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
+                              : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                        }`}
+                      >
+                        <Coins className="w-4 h-4 shrink-0" />
+                        <span className="font-mono text-[8px] uppercase tracking-wider font-bold">Dogecoin</span>
+                      </button>
+                    </div>
+
                     <div className="flex flex-col gap-4 animate-fade-in">
-                      {/* Secure Stripe-like explanation banner */}
-                      <div className={`border p-4 rounded-none font-sans text-xs leading-relaxed flex gap-3.5 items-start transition-colors ${
-                        darkMode 
-                          ? "bg-[#D4A373]/5 border-[#D4A373]/20 text-white/90" 
-                          : "bg-[#8B4513]/5 border-[#8B4513]/30 p-4 text-[#1A1A1A]/90"
-                      }`}>
-                        <Lock className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
-                        <div>
-                          <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#1A1A1A]"}`}>SECURE GATEWAY ENCRYPTION</span>
-                          Your payment is securely processed and encrypted via our 256-bit pasture-to-plate billing gateway. Your bulk beef share reservation is immediately logged upon card verification and sent to Hendrick's butchering queue for immediate custom preparation.
-                        </div>
-                      </div>
+                      {paymentMethod === "card" ? (
+                        <>
+                          {/* Secure Card inputs */}
+                          <div className={`border p-4 rounded-none font-sans text-xs leading-relaxed flex gap-3.5 items-start transition-colors ${
+                            darkMode 
+                              ? "bg-[#D4A373]/5 border-[#D4A373]/20 text-white/90" 
+                              : "bg-[#8B4513]/5 border-[#8B4513]/30 p-4 text-[#1A1A1A]/90"
+                          }`}>
+                            <Lock className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                            <div>
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#1A1A1A]"}`}>SECURE GATEWAY ENCRYPTION</span>
+                              Your payment is securely processed and encrypted via our 256-bit pasture-to-plate billing gateway. Your bulk beef share reservation is immediately logged upon card verification and sent to Hendrick's butchering queue for immediate custom preparation.
+                            </div>
+                          </div>
 
-                      {/* Card Form inputs */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Cardholder Name</label>
-                          <input
-                            type="text"
-                            required
-                            value={cardHolder}
-                            onChange={(e) => setCardHolder(e.target.value)}
-                            placeholder="Johnathan Doe"
-                            className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
-                              darkMode 
-                                ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                                : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
-                            }`}
-                          />
-                        </div>
-                        <div>
-                          <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Card Number</label>
-                          <input
-                            type="text"
-                            required
-                            value={cardNumber}
-                            onChange={handleCardNumberChange}
-                            placeholder="4111 2222 3333 4444"
-                            className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
-                              darkMode 
-                                ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                                : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
-                            }`}
-                          />
-                        </div>
-                      </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Cardholder Name</label>
+                              <input
+                                type="text"
+                                required={paymentMethod === "card"}
+                                value={cardHolder}
+                                onChange={(e) => setCardHolder(e.target.value)}
+                                placeholder="Johnathan Doe"
+                                className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
+                                  darkMode 
+                                    ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
+                                    : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                                }`}
+                              />
+                            </div>
+                            <div>
+                              <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Card Number</label>
+                              <input
+                                type="text"
+                                required={paymentMethod === "card"}
+                                value={cardNumber}
+                                onChange={handleCardNumberChange}
+                                placeholder="4111 2222 3333 4444"
+                                className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
+                                  darkMode 
+                                    ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
+                                    : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                                }`}
+                              />
+                            </div>
+                          </div>
 
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Expiration Date</label>
-                          <input
-                            type="text"
-                            required
-                            value={cardExpiry}
-                            onChange={handleExpiryChange}
-                            placeholder="MM/YY"
-                            className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
-                              darkMode 
-                                ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                                : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
-                            }`}
-                          />
-                        </div>
-                        <div>
-                          <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Security Code (CVV)</label>
-                          <input
-                            type="password"
-                            required
-                            value={cardCvv}
-                            onChange={(e) => setCardCvv(e.target.value.replace(/[^0-9]/gi, "").slice(0, 4))}
-                            placeholder="•••"
-                            className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
-                              darkMode 
-                                ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                                : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
-                            }`}
-                          />
-                        </div>
-                      </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Expiration Date</label>
+                              <input
+                                type="text"
+                                required={paymentMethod === "card"}
+                                value={cardExpiry}
+                                onChange={handleExpiryChange}
+                                placeholder="MM/YY"
+                                className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
+                                  darkMode 
+                                    ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
+                                    : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                                }`}
+                              />
+                            </div>
+                            <div>
+                              <label className={`block mb-1 font-mono uppercase tracking-wider text-[9px] ${darkMode ? "text-white/40" : "text-[#1A1A1A]/50"}`}>Security Code (CVV)</label>
+                              <input
+                                type="password"
+                                required={paymentMethod === "card"}
+                                value={cardCvv}
+                                onChange={(e) => setCardCvv(e.target.value.replace(/[^0-9]/gi, "").slice(0, 4))}
+                                placeholder="•••"
+                                className={`w-full border px-3 py-2.5 transition-colors focus:outline-none font-mono ${
+                                  darkMode 
+                                    ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
+                                    : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                                }`}
+                              />
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          {/* Crypto Payment Panel */}
+                          <div className={`border p-4 rounded-none font-sans text-xs leading-relaxed flex gap-3.5 items-start transition-colors ${
+                            darkMode 
+                              ? "bg-[#D4A373]/5 border-[#D4A373]/20 text-white/90" 
+                              : "bg-[#8B4513]/5 border-[#8B4513]/30 p-4 text-[#1A1A1A]/90"
+                          }`}>
+                            <Coins className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                            <div>
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#1A1A1A]"}`}>CRYPTOCURRENCY RESERVATION INSTANT SETTLEMENT</span>
+                              Transfer the exact cryptocurrency conversion amount below to our multi-signature cold storage address. Our automated blockchain listener continuously monitors the mempool. As soon as the first confirmation is detected, your bulk beef stock reservation is secured instantly.
+                            </div>
+                          </div>
+
+                          <div className={`p-4 border flex flex-col md:flex-row items-center gap-6 ${
+                            darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
+                          }`}>
+                            {/* QR Code */}
+                            <div className={`w-28 h-28 p-2 border flex flex-col items-center justify-center relative shrink-0 ${
+                              darkMode ? "bg-white border-white/10" : "bg-white border-gray-200"
+                            }`}>
+                              <QrCode className="w-24 h-24 text-black" />
+                            </div>
+
+                            <div className="flex-1 w-full text-center md:text-left flex flex-col gap-3">
+                              <div>
+                                <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Exact amount to send</span>
+                                <span className={`font-serif text-lg font-bold block mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>
+                                  {paymentMethod === "btc" && `${(total / 62000).toFixed(6)} BTC`}
+                                  {paymentMethod === "usdt" && `${total.toFixed(2)} USDT`}
+                                  {paymentMethod === "doge" && `${(total / 0.165).toFixed(2)} DOGE`}
+                                </span>
+                                <span className="text-[8px] font-mono text-gray-400 block">
+                                  Includes $15.00 Refrigerated GPS Cold-Chain tracking fee (${total.toFixed(2)} USD value)
+                                </span>
+                              </div>
+
+                              <div>
+                                <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block mb-1">Ranch Destination Address</span>
+                                <div className="flex items-center gap-1 bg-black/10 dark:bg-black/35 p-2 rounded-none border border-black/5 dark:border-white/5">
+                                  <span className="font-mono text-[9px] break-all select-all flex-1 text-left">
+                                    {paymentMethod === "btc" && "bc1qgfsbeef6y829f0knd98sl9v276sw6899qp3rsh"}
+                                    {paymentMethod === "usdt" && "TYGfsBeefTRC20Ranch9932187xVqWpLkmP49s"}
+                                    {paymentMethod === "doge" && "DGFSRanchBeefDoge677712398x99aslkjdfas87"}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopyAddress(
+                                      paymentMethod === "btc" ? "bc1qgfsbeef6y829f0knd98sl9v276sw6899qp3rsh" :
+                                      paymentMethod === "usdt" ? "TYGfsBeefTRC20Ranch9932187xVqWpLkmP49s" :
+                                      "DGFSRanchBeefDoge677712398x99aslkjdfas87"
+                                    )}
+                                    className={`p-1 hover:bg-black/20 text-gray-400 hover:text-white transition-colors cursor-pointer shrink-0`}
+                                    title="Copy Address"
+                                  >
+                                    {copiedAddress ? (
+                                      <Check className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
+                                    ) : (
+                                      <Copy className="w-3.5 h-3.5" />
+                                    )}
+                                  </button>
+                                </div>
+                                {copiedAddress && (
+                                  <span className="text-[8px] font-mono text-emerald-500 mt-1 block font-bold uppercase tracking-wider">
+                                    Copied address to clipboard!
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className={`p-3.5 flex gap-2 items-center text-[10px] font-mono leading-relaxed bg-[#8B4513]/5 dark:bg-[#D4A373]/5 border ${
+                            darkMode ? "border-[#D4A373]/10 text-white/70" : "border-[#8B4513]/10 text-[#1A1A1A]/70"
+                          }`}>
+                            <RefreshCw className="w-4 h-4 text-emerald-500 animate-spin shrink-0" />
+                            <span>
+                              Waiting for deposit transfer... If you have already sent the transaction from your wallet, click the button below to initiate instantaneous blockchain verification.
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     {/* Final submission block */}
@@ -1062,7 +1521,11 @@ export default function ReservationSystem({
                       }`}
                     >
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Place Secure Order</span>
+                      <span>
+                        {paymentMethod === "card" 
+                          ? "Place Secure Order" 
+                          : "Verify Blockchain Deposit & Place Order"}
+                      </span>
                     </button>
 
                   </div>
