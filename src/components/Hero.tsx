@@ -20,7 +20,7 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
       {/* Absolute Background Image with Premium Warm/Light/Dark Gradient Overlay */}
       <div className={`absolute inset-0 z-0 transition-opacity duration-300 ${darkMode ? "opacity-10" : "opacity-15"}`}>
         <img 
-          src="/src/assets/images/grassfed_pasture_1783822102077.jpg" 
+          src="/images/grassfed_pasture_1783822102077.jpg" 
           alt="Grassfed Cattle Pasture"
           className={`w-full h-full object-cover object-center filter ${darkMode ? "brightness-50 grayscale" : "sepia-[0.3]"}`}
           referrerPolicy="no-referrer"

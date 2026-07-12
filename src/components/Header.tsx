@@ -55,7 +55,7 @@ export default function Header({
             <span className={`font-mono text-[9px] uppercase tracking-[0.2em] mt-0.5 font-bold transition-colors ${
               darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
             }`}>
-              5TH GENERATION RANCH · EST. 1876
+              5TH GENERATION RANCH · EST. 2021
             </span>
           </div>
 
