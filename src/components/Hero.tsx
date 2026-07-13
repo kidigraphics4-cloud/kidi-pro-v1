@@ -18,31 +18,21 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
       }`}
     >
       {/* Absolute Background Image with Premium Warm/Light/Dark Gradient Overlay */}
-      <div className={`absolute inset-0 z-0 transition-opacity duration-300 ${darkMode ? "opacity-10" : "opacity-15"}`}>
+      <div className="absolute inset-0 z-0">
         <img 
-          src="/images/grassfed_pasture_1783822102077.jpg" 
+          src="/images/new_cow_banner.jpg" 
           alt="Grassfed Cattle Pasture"
-          className={`w-full h-full object-cover object-center filter ${darkMode ? "brightness-50 grayscale" : "sepia-[0.3]"}`}
+          className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
         />
-        <div className={`absolute inset-0 bg-gradient-to-t ${
-          darkMode ? "from-[#0A0A0A] via-[#0A0A0A]/80" : "from-[#F8F7F4] via-[#F8F7F4]/80"
-        } to-transparent`}></div>
-        <div className={`absolute inset-0 bg-gradient-to-r ${
-          darkMode ? "from-[#0A0A0A] via-transparent to-[#0A0A0A]" : "from-[#F8F7F4] via-transparent to-[#F8F7F4]"
+        <div className={`absolute inset-0 transition-colors duration-300 ${
+          darkMode 
+            ? "bg-gradient-to-b from-[#0A0A0A]/70 via-[#0A0A0A]/80 to-[#0A0A0A]" 
+            : "bg-gradient-to-b from-[#F8F7F4]/80 via-[#F8F7F4]/90 to-[#F8F7F4]"
         }`}></div>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        
-        {/* Premium Banner */}
-        <div className="w-full max-w-4xl mx-auto mb-8 border border-white/10 shadow-2xl overflow-hidden">
-          <img 
-            src="/images/beef_banner.png" 
-            alt="Premium Beef Banner" 
-            className="w-full h-auto object-cover max-h-[250px]"
-          />
-        </div>
 
         {/* Top Badge */}
         <div className={`inline-flex items-center gap-2 px-4 py-2 border mb-8 rounded-none transition-colors ${
