@@ -314,7 +314,7 @@ export default function ReservationSystem({
         paymentMethod,
         cryptoPaidAmount,
         cryptoSymbol,
-        status: paymentMethod === "card" ? "paid" : "pending",
+        status: "pending",
         date: resData.date || new Date().toLocaleDateString(),
         shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress }
       };
@@ -351,7 +351,6 @@ export default function ReservationSystem({
       try {
         // Build the MoonPay widget URL
         const params = new URLSearchParams({
-          apiKey: "pk_test_1234567890", // Public placeholder staging key
           currencyCode: "USDT_TRX",
           baseCurrencyCode: "USD",
           baseCurrencyAmount: String(Math.round(total)),
@@ -360,7 +359,8 @@ export default function ReservationSystem({
           colorCode: "%238B4513",
         });
 
-        const widgetUrl = `https://buy-sandbox.moonpay.com?${params.toString()}`;
+        // Use standard buy.moonpay.com to avoid sandbox errors
+        const widgetUrl = `https://buy.moonpay.com?${params.toString()}`;
         
         // Open MoonPay in a new window/tab
         window.open(widgetUrl, "_blank", "width=480,height=650");
@@ -370,9 +370,10 @@ export default function ReservationSystem({
           "Awaiting confirmation of card payment and USDT transfer...",
           "Validating blockchain transaction...",
         ];
+        // Make the simulated steps fast so the user can see the pending screen
         for (let i = 0; i < checkoutSteps.length; i++) {
           setProcessingState(checkoutSteps[i]);
-          await new Promise((resolve) => setTimeout(resolve, 1500));
+          await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 400));
         }
         await finalizeCheckout();
       } catch (err) {
@@ -474,7 +475,11 @@ export default function ReservationSystem({
               <div className="mb-8 p-6 bg-[#F8F7F4] dark:bg-white/5 border border-[#8B4513]/20 text-left">
                 <h4 className="font-serif text-lg font-bold mb-3 text-[#8B4513] dark:text-[#D4A373]">Complete Your Payment</h4>
                 <p className="text-xs text-[#1A1A1A]/70 dark:text-white/70 mb-4 leading-relaxed">
-                  Please send exactly <strong className="font-mono">{invoice.cryptoPaidAmount} {invoice.cryptoSymbol}</strong> to the following address. Your order will be processed once the transaction is verified on the blockchain.
+                  {invoice.paymentMethod === "card" ? (
+                    <>Please complete your transaction in the secure MoonPay window that just opened. Your order will be processed once the <strong className="font-mono">{invoice.cryptoPaidAmount} USDT</strong> arrives in our wallet. If the window did not open or you closed it, please manually transfer the funds to the address below.</>
+                  ) : (
+                    <>Please send exactly <strong className="font-mono">{invoice.cryptoPaidAmount} {invoice.cryptoSymbol}</strong> to the following address. Your order will be processed once the transaction is verified on the blockchain.</>
+                  )}
                 </p>
                 <div className="flex items-center justify-between bg-white dark:bg-[#141414] border border-[#1A1A1A]/10 p-4 mb-4">
                   <code className="text-xs font-bold text-[#8B4513] dark:text-[#D4A373] tracking-wider break-all">
