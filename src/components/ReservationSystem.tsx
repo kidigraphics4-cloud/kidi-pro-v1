@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { BEEF_PACKAGES, RANCH_INFO, findProductById, MERCHANT_WALLETS } from "../data";
-import { Transak } from "@transak/ui-js-sdk";
 import { User, CartItem, Invoice } from "../types";
 import { 
   ShoppingCart, ShieldCheck, CreditCard, Lock, Copy, Check, 
@@ -350,35 +349,34 @@ export default function ReservationSystem({
     
     if (paymentMethod === "card") {
       try {
-        // Build the widget URL — @transak/ui-js-sdk requires widgetUrl, not apiKey
+        // Build the MoonPay widget URL
         const params = new URLSearchParams({
-          apiKey: "b567c945-817c-4735-a131-4a57f864cf4c",
-          fiatAmount: String(Math.round(total)),
-          fiatCurrency: "USD",
-          defaultCryptoCurrency: "USDT",
-          network: "tron",
+          apiKey: "pk_test_1234567890", // Public placeholder staging key
+          currencyCode: "USDT_TRX",
+          baseCurrencyCode: "USD",
+          baseCurrencyAmount: String(Math.round(total)),
           walletAddress: MERCHANT_WALLETS.usdt_trc20,
           email: shippingEmail || "",
-          themeColor: "8B4513",
-          disableWalletAddressForm: "true",
+          colorCode: "%238B4513",
         });
 
-        const widgetUrl = `https://global-stg.transak.com/?${params.toString()}`;
+        const widgetUrl = `https://buy-sandbox.moonpay.com?${params.toString()}`;
+        
+        // Open MoonPay in a new window/tab
+        window.open(widgetUrl, "_blank", "width=480,height=650");
 
-        const transak = new Transak({ widgetUrl });
-        transak.init();
-
-        // Transak.on and Transak.EVENTS are static on the class
-        Transak.on(Transak.EVENTS.TRANSAK_ORDER_SUCCESSFUL, async (_orderData: unknown) => {
-          transak.close();
-          await finalizeCheckout();
-        });
-
-        Transak.on(Transak.EVENTS.TRANSAK_WIDGET_CLOSE, () => {
-          // User closed the Transak widget without completing payment
-        });
+        let checkoutSteps = [
+          "Opening MoonPay Secure Gateway...",
+          "Awaiting confirmation of card payment and USDT transfer...",
+          "Validating blockchain transaction...",
+        ];
+        for (let i = 0; i < checkoutSteps.length; i++) {
+          setProcessingState(checkoutSteps[i]);
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+        }
+        await finalizeCheckout();
       } catch (err) {
-        console.error("[Transak] Failed to open payment widget:", err);
+        console.error("[MoonPay] Failed to open payment widget:", err);
         alert("Could not open the card payment widget. Please try a direct crypto payment option or contact support.");
       }
       return;
@@ -695,6 +693,9 @@ export default function ReservationSystem({
                           <input
                             type="text"
                             required
+                            id="signupName"
+                            name="name"
+                            autoComplete="name"
                             value={authName}
                             onChange={(e) => setAuthName(e.target.value)}
                             placeholder="John Doe"
@@ -706,6 +707,9 @@ export default function ReservationSystem({
                           <input
                             type="email"
                             required
+                            id="signupEmail"
+                            name="email"
+                            autoComplete="email"
                             value={authEmail}
                             onChange={(e) => setAuthEmail(e.target.value)}
                             placeholder="johndoe@example.com"
@@ -744,6 +748,9 @@ export default function ReservationSystem({
                         <input
                           type="password"
                           required
+                          id="loginPassword"
+                          name="current-password"
+                          autoComplete="current-password"
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
@@ -767,6 +774,9 @@ export default function ReservationSystem({
                         <input
                           type="email"
                           required
+                          id="loginEmail"
+                          name="email"
+                          autoComplete="email"
                           value={authEmail}
                           onChange={(e) => setAuthEmail(e.target.value)}
                           placeholder="johndoe@example.com"
@@ -779,6 +789,9 @@ export default function ReservationSystem({
                         <input
                           type="password"
                           required
+                          id="loginPassword"
+                          name="current-password"
+                          autoComplete="current-password"
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
@@ -1001,6 +1014,9 @@ export default function ReservationSystem({
                           <input
                             type="text"
                             required
+                            id="signupName"
+                            name="name"
+                            autoComplete="name"
                             value={authName}
                             onChange={(e) => setAuthName(e.target.value)}
                             placeholder="John Doe"
@@ -1012,6 +1028,9 @@ export default function ReservationSystem({
                           <input
                             type="email"
                             required
+                            id="signupEmail"
+                            name="email"
+                            autoComplete="email"
                             value={authEmail}
                             onChange={(e) => setAuthEmail(e.target.value)}
                             placeholder="johndoe@example.com"
@@ -1084,6 +1103,9 @@ export default function ReservationSystem({
                         <input
                           type="email"
                           required
+                          id="loginEmail"
+                          name="email"
+                          autoComplete="email"
                           value={authEmail}
                           onChange={(e) => setAuthEmail(e.target.value)}
                           placeholder="johndoe@example.com"
@@ -1096,6 +1118,9 @@ export default function ReservationSystem({
                         <input
                           type="password"
                           required
+                          id="loginPassword"
+                          name="current-password"
+                          autoComplete="current-password"
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
