@@ -11,11 +11,7 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
   return (
     <section 
       id="hero" 
-      className={`relative min-h-[50vh] md:min-h-[85vh] flex items-center justify-center overflow-hidden py-16 sm:py-24 border-b transition-colors duration-300 ${
-        darkMode 
-          ? "bg-[#0A0A0A] text-[#F5F5F0] border-white/10" 
-          : "bg-[#F8F7F4] text-[#1A1A1A] border-[#1A1A1A]/10"
-      }`}
+      className="relative min-h-[50vh] md:min-h-[85vh] flex items-center justify-center overflow-hidden py-16 sm:py-24 border-b border-white/10 bg-[#0A0A0A] text-[#F5F5F0]"
     >
       {/* Absolute Background Image with Premium Warm/Light/Dark Gradient Overlay */}
       <div className="absolute inset-0 z-0">
@@ -56,21 +52,13 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 w-full max-w-md">
           <button
             onClick={onShopNow}
-            className={`w-full sm:w-auto font-sans font-bold uppercase tracking-widest px-8 py-4 rounded-none text-xs transition-all duration-300 shadow-sm cursor-pointer ${
-              darkMode
-                ? "bg-[#FF6347] text-black hover:bg-white"
-                : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
-            }`}
+            className="w-full sm:w-auto font-sans font-bold uppercase tracking-widest px-8 py-4 rounded-none text-xs transition-all duration-300 shadow-sm cursor-pointer bg-white text-[#1A1A1A] hover:bg-white/90"
           >
             Browse Bulk Shares
           </button>
           <button
             onClick={onFreezerCalc}
-            className={`w-full sm:w-auto bg-transparent border font-sans font-bold uppercase tracking-widest px-8 py-4 rounded-none text-xs transition-all duration-300 cursor-pointer ${
-              darkMode
-                ? "text-[#FF6347] border-[#FF6347]/30 hover:border-[#FF6347] hover:bg-white/5"
-                : "text-[#800020] border-[#800020]/30 hover:border-[#800020] hover:bg-[#1A1A1A]/5"
-            }`}
+            className="w-full sm:w-auto bg-transparent border font-sans font-bold uppercase tracking-widest px-8 py-4 rounded-none text-xs transition-all duration-300 cursor-pointer text-white border-white/30 hover:border-white hover:bg-white/10"
           >
             Freezer Space Calculator
           </button>
