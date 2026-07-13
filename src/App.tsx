@@ -170,7 +170,7 @@ export default function App() {
       </div>
 
       {/* --- SIDEBAR CONTAINER (DESKTOP PERSISTENT & MOBILE DRAWER) --- */}
-      <aside className={`fixed md:sticky top-0 left-0 h-screen w-72 shrink-0 z-50 flex flex-col justify-between border-r p-6 transition-all duration-300 transform md:transform-none ${
+      <aside className={`fixed md:sticky top-0 left-0 h-screen w-72 shrink-0 z-50 flex flex-col justify-between border-r p-6 overflow-y-auto transition-all duration-300 transform md:transform-none ${
         mobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
       } ${
         darkMode 
