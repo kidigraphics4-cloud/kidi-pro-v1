@@ -13,7 +13,7 @@ import BrandLogo from "./components/BrandLogo";
 import { 
   ShoppingCart, Menu, X, Landmark, Compass, Calculator, 
   Sparkles, ShieldCheck, Sun, Moon, LogOut, User as UserIcon,
-  Clock, MapPin, ChevronRight, Beef
+  Clock, MapPin, ChevronRight, Beef, ArrowLeft
 } from "lucide-react";
 
 export default function App() {
@@ -64,11 +64,56 @@ export default function App() {
     localStorage.setItem("ranch_cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
+  // History Popstate
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      if (event.state && event.state.screenId) {
+        setActiveScreen(event.state.screenId);
+      } else {
+        setActiveScreen("items");
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    
+    if (!window.history.state) {
+      window.history.replaceState({ screenId: "items" }, "", "#items");
+    }
+
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
   // Screen navigation helper
   const handleNavigate = (screenId: string) => {
     setActiveScreen(screenId);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.history.state?.screenId !== screenId) {
+      window.history.pushState({ screenId }, "", `#${screenId}`);
+    }
+  };
+  
+  // Render back button helper
+  const renderBackButton = () => {
+    if (activeScreen === "items") return null;
+    return (
+      <button 
+        onClick={() => {
+          if (window.history.state) {
+            window.history.back();
+          } else {
+            handleNavigate("items");
+          }
+        }}
+        className={`flex items-center gap-2 px-4 py-2 mb-6 font-sans text-xs font-bold uppercase tracking-widest border transition-all duration-300 ${
+          darkMode 
+            ? "border-white/20 text-white hover:bg-white/10" 
+            : "border-[#800020]/20 text-[#800020] hover:bg-[#800020]/10"
+        }`}
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back
+      </button>
+    );
   };
 
   // Cart quantity handlers
@@ -364,6 +409,7 @@ export default function App() {
           {/* Freezer Calculator */}
           {activeScreen === "calculator" && (
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
               <CutEstimator 
                 onAddToCart={handleAddToCart}
                 cartItems={cartItems}
@@ -375,6 +421,7 @@ export default function App() {
           {/* Anatomy Education & Butcher AI Consultation Hotline */}
           {activeScreen === "education" && (
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-12 text-left">
+              {renderBackButton()}
               <CellarVisualizer 
                 onShopRedirect={() => handleNavigate("items")}
                 darkMode={darkMode}
@@ -386,6 +433,7 @@ export default function App() {
           {/* Checkout, Cart Review, and Secure Direct Payment Screen */}
           {activeScreen === "checkout" && (
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
               <ReservationSystem 
                 cartItems={cartItems}
                 onUpdateCartQty={handleUpdateCartQty}
@@ -406,6 +454,7 @@ export default function App() {
           {/* Shipping Tracker Screen */}
           {activeScreen === "tracking" && (
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
               <ShippingTracker darkMode={darkMode} />
             </div>
           )}
@@ -413,6 +462,7 @@ export default function App() {
           {/* Historic Heritage legacy story */}
           {activeScreen === "history" && (
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
               <Heritage darkMode={darkMode} onNavigate={handleNavigate} />
             </div>
           )}
