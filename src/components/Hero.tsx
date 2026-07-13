@@ -25,15 +25,15 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
           className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
         />
-        <div className={`absolute inset-0 transition-colors duration-300 ${darkMode ? "bg-black/70 backdrop-blur-[2px]" : "bg-[#F8F7F4]/80 backdrop-blur-[2px]"}`}></div>
+        <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
 
         {/* Top Badge */}
-        <div className={`inline-flex items-center gap-2 px-4 py-2 border mb-8 rounded-none transition-colors ${darkMode ? "bg-white/5 border-white/10" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10"}`}>
-          <Sparkles className={`w-3.5 h-3.5 animate-pulse ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
-          <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
+        <div className="inline-flex items-center gap-2 px-4 py-2 border mb-8 rounded-none transition-colors bg-white/5 border-white/10">
+          <Sparkles className="w-3.5 h-3.5 animate-pulse text-[#FF6347]" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold text-[#FF6347]">
             100% Traceable Pasture to Plate
           </span>
         </div>
@@ -41,13 +41,13 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
         {/* Breathtaking Heading */}
         <h1 className="font-sans text-5xl sm:text-7xl lg:text-8xl font-normal leading-[0.95] tracking-tighter mb-6 select-none">
           Sustainably Raised <br />
-          <span className={`italic font-normal transition-colors ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
+          <span className="italic font-normal transition-colors text-[#FF6347]">
             Premium Grass-Fed Beef
           </span>
         </h1>
 
         {/* Elegant Rustic Paragraph */}
-        <p className={`max-w-3xl text-xs sm:text-sm md:text-base font-light tracking-wide leading-relaxed mb-12 transition-colors ${darkMode ? "text-[#F5F5F0]/70" : "text-[#1A1A1A]/70"}`}>
+        <p className="max-w-3xl text-xs sm:text-sm md:text-base font-light tracking-wide leading-relaxed mb-12 transition-colors text-[#F5F5F0]/80">
           Welcome to <span className="font-sans italic">Grassfedbeef supply</span>. 
           Our cattle are pastured on lush, green fields in Sulphur Rock, Arkansas, ensuring they are grass-fed and hormone-free. We produce premium bulk beef shares—1/8, 1/4, 1/2, or Whole cow options—delivered fresh, providing your family with the highest nutritional beef available today.
         </p>
@@ -77,38 +77,38 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
         </div>
 
         {/* Three Columns Key Features */}
-        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl border-t pt-12 text-left transition-colors ${darkMode ? "border-white/10" : "border-[#1A1A1A]/10"}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl border-t pt-12 text-left transition-colors border-white/20">
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"}`}>
+            <div className="p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]">
               <Award className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-sans text-sm font-bold mb-1">5th Gen Heritage</h3>
-              <p className={`text-xs leading-relaxed font-light ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
+              <p className="text-xs leading-relaxed font-light text-white/70">
                 Established family ranch committed to sustainable, hormone-free livestock.
               </p>
             </div>
           </div>
 
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"}`}>
+            <div className="p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]">
               <Compass className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-sans text-sm font-bold mb-1">Hormone-Free & Grass Fed</h3>
-              <p className={`text-xs leading-relaxed font-light ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
+              <p className="text-xs leading-relaxed font-light text-white/70">
                 Cattle raised on rich local pastures, providing flavorful, nutrient-dense beef.
               </p>
             </div>
           </div>
 
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"}`}>
+            <div className="p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-sans text-sm font-bold mb-1">Supporting Independence</h3>
-              <p className={`text-xs leading-relaxed font-light ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
+              <p className="text-xs leading-relaxed font-light text-white/70">
                 We stand firm against industrial corporate farms, protecting local agriculture.
               </p>
             </div>
