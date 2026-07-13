@@ -47,13 +47,13 @@ export default function Header({
             onClick={() => onNavigate("hero")} 
             className="flex flex-col cursor-pointer group text-left"
           >
-            <span className={`font-serif text-2xl sm:text-3xl italic tracking-tight font-semibold transition-colors duration-300 ${
-              darkMode ? "text-white group-hover:text-[#D4A373]" : "text-[#1A1A1A] group-hover:text-[#8B4513]"
+            <span className={`font-sans text-2xl sm:text-3xl italic tracking-tight font-semibold transition-colors duration-300 ${
+              darkMode ? "text-white group-hover:text-[#FF6347]" : "text-[#1A1A1A] group-hover:text-[#800020]"
             }`}>
               Grassfedbeefsupply
             </span>
             <span className={`font-mono text-[9px] uppercase tracking-[0.2em] mt-0.5 font-bold transition-colors ${
-              darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+              darkMode ? "text-[#FF6347]" : "text-[#800020]"
             }`}>
               5TH GENERATION RANCH · EST. 2021
             </span>
@@ -70,11 +70,11 @@ export default function Header({
                   className={`px-4 py-2 font-sans text-[10px] uppercase tracking-[0.2em] font-semibold transition-all duration-300 cursor-pointer border-b-2 ${
                     isActive
                       ? darkMode
-                        ? "text-[#D4A373] bg-white/5 border-[#D4A373]"
-                        : "text-[#8B4513] bg-[#1A1A1A]/5 border-[#8B4513]"
+                        ? "text-[#FF6347] bg-white/5 border-[#FF6347]"
+                        : "text-[#800020] bg-[#1A1A1A]/5 border-[#800020]"
                       : darkMode
-                        ? "text-[#F5F5F0]/70 border-transparent hover:text-[#D4A373]"
-                        : "text-[#1A1A1A]/70 border-transparent hover:text-[#8B4513]"
+                        ? "text-[#F5F5F0]/70 border-transparent hover:text-[#FF6347]"
+                        : "text-[#1A1A1A]/70 border-transparent hover:text-[#800020]"
                   }`}
                 >
                   {item.label}
@@ -92,12 +92,12 @@ export default function Header({
                 onClick={onToggleDarkMode}
                 className={`p-2.5 border transition-all duration-300 flex items-center justify-center cursor-pointer ${
                   darkMode
-                    ? "bg-white/5 border-white/10 text-[#D4A373] hover:bg-white/10"
-                    : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#8B4513] hover:bg-[#1A1A1A]/10"
+                    ? "bg-white/5 border-white/10 text-[#FF6347] hover:bg-white/10"
+                    : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020] hover:bg-[#1A1A1A]/10"
                 }`}
                 title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
-                {darkMode ? <Sun className="w-4 h-4 text-[#D4A373]" /> : <Moon className="w-4 h-4 text-[#8B4513]" />}
+                {darkMode ? <Sun className="w-4 h-4 text-[#FF6347]" /> : <Moon className="w-4 h-4 text-[#800020]" />}
               </button>
             )}
 
@@ -106,15 +106,15 @@ export default function Header({
               onClick={onOpenCart}
               className={`relative p-2.5 border transition-all duration-300 flex items-center justify-center cursor-pointer ${
                 darkMode
-                  ? "bg-white/5 border-white/10 text-[#F5F5F0] hover:text-[#D4A373]"
-                  : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#1A1A1A] hover:text-[#8B4513]"
+                  ? "bg-white/5 border-white/10 text-[#F5F5F0] hover:text-[#FF6347]"
+                  : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#1A1A1A] hover:text-[#800020]"
               }`}
               title="View Cart"
             >
               <ShoppingCart className="w-4 h-4" />
               {cartCount > 0 && (
                 <span className={`absolute -top-1.5 -right-1.5 text-white text-[9px] font-mono font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-md animate-pulse ${
-                  darkMode ? "bg-[#D4A373] text-black" : "bg-[#8B4513]"
+                  darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020]"
                 }`}>
                   {cartCount}
                 </span>
@@ -149,8 +149,8 @@ export default function Header({
                 onClick={onOpenAuth}
                 className={`flex items-center gap-2 bg-transparent border px-4 py-2 text-[10px] font-mono uppercase tracking-widest transition-all duration-300 cursor-pointer ${
                   darkMode
-                    ? "hover:bg-white/5 border-white/20 text-[#F5F5F0]/80 hover:text-[#D4A373]"
-                    : "hover:bg-[#1A1A1A]/5 border-[#1A1A1A]/20 text-[#1A1A1A]/80 hover:text-[#8B4513]"
+                    ? "hover:bg-white/5 border-white/20 text-[#F5F5F0]/80 hover:text-[#FF6347]"
+                    : "hover:bg-[#1A1A1A]/5 border-[#1A1A1A]/20 text-[#1A1A1A]/80 hover:text-[#800020]"
                 }`}
               >
                 <LogIn className="w-3.5 h-3.5" />

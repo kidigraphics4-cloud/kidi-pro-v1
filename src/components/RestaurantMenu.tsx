@@ -143,11 +143,11 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+            darkMode ? "text-[#FF6347]" : "text-[#800020]"
           }`}>
             BULK BEEF CATEGORIES AND DESCRIPTIONS
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
             Premium Ranch Packages
           </h2>
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
@@ -172,13 +172,13 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                 key={pkg.id} 
                 className={`border p-6 rounded-none transition-all duration-300 flex flex-col justify-between group relative shadow-xs ${
                   darkMode 
-                    ? "bg-[#141414] border-white/10 hover:border-[#D4A373]/40" 
-                    : "bg-white border-[#1A1A1A]/10 hover:border-[#8B4513]/40"
+                    ? "bg-[#141414] border-white/10 hover:border-[#FF6347]/40" 
+                    : "bg-white border-[#1A1A1A]/10 hover:border-[#800020]/40"
                 }`}
               >
                 {pkg.isPopular && (
                   <div className={`absolute -top-3 right-6 text-white font-mono text-[9px] uppercase tracking-widest font-bold px-3 py-1 shadow-md transition-colors ${
-                    darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"
+                    darkMode ? "bg-[#FF6347]" : "bg-[#800020]"
                   }`}>
                     BEST SELLER
                   </div>
@@ -205,16 +205,16 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                   {/* Header row */}
                   <div className="flex justify-between items-start gap-4 mb-3">
                     <div>
-                      <h3 className={`font-serif text-xl font-semibold transition-colors duration-300 ${
-                        darkMode ? "group-hover:text-[#D4A373]" : "group-hover:text-[#8B4513]"
+                      <h3 className={`font-sans text-xl font-semibold transition-colors duration-300 ${
+                        darkMode ? "group-hover:text-[#FF6347]" : "group-hover:text-[#800020]"
                       }`}>
                         {pkg.name}
                       </h3>
                       <div className="flex gap-2 items-center mt-1">
                         <span className={`font-mono text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 border transition-all ${
                           darkMode 
-                            ? "text-[#D4A373] bg-[#D4A373]/10 border-[#D4A373]/25" 
-                            : "text-[#8B4513] bg-[#8B4513]/10 border-[#8B4513]/25"
+                            ? "text-[#FF6347] bg-[#FF6347]/10 border-[#FF6347]/25" 
+                            : "text-[#800020] bg-[#800020]/10 border-[#800020]/25"
                         }`}>
                           {pkg.feedType}
                         </span>
@@ -230,8 +230,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                     <div className="text-right shrink-0">
                       {hasDiscount ? (
                         <>
-                          <span className={`font-serif text-2xl font-bold block ${
-                            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                          <span className={`font-sans text-2xl font-bold block ${
+                            darkMode ? "text-[#FF6347]" : "text-[#800020]"
                           }`}>
                             ${pkg.salePrice.toFixed(2)}
                           </span>
@@ -247,7 +247,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           </span>
                         </>
                       ) : (
-                        <span className="font-serif text-2xl font-bold block">
+                        <span className="font-sans text-2xl font-bold block">
                           ${pkg.salePrice.toFixed(2)}
                         </span>
                       )}
@@ -274,7 +274,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                       {pkg.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-[11px] font-light">
                           <Check className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                            darkMode ? "text-[#FF6347]" : "text-[#800020]"
                           }`} />
                           <span className={darkMode ? "text-[#F5F5F0]/80" : "text-[#1A1A1A]/80"}>{feature}</span>
                         </li>
@@ -296,11 +296,11 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                     }}
                     className={`flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest transition-colors cursor-pointer text-left ${
                       darkMode 
-                        ? "text-[#F5F5F0]/60 hover:text-[#D4A373]" 
-                        : "text-[#1A1A1A]/60 hover:text-[#8B4513]"
+                        ? "text-[#F5F5F0]/60 hover:text-[#FF6347]" 
+                        : "text-[#1A1A1A]/60 hover:text-[#800020]"
                     }`}
                   >
-                    <List className={`w-4 h-4 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                    <List className={`w-4 h-4 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                     <span>View Cut Details ({pkg.contents.length} types)</span>
                   </button>
 
@@ -308,7 +308,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                   <div>
                     {qty > 0 ? (
                       <div className={`flex items-center border ${
-                        darkMode ? "bg-white/5 border-[#D4A373]/30" : "bg-[#1A1A1A]/5 border-[#8B4513]/30"
+                        darkMode ? "bg-white/5 border-[#FF6347]/30" : "bg-[#1A1A1A]/5 border-[#800020]/30"
                       }`}>
                         <button
                           onClick={() => onUpdateCartQty(pkg.id, qty - 1)}
@@ -335,8 +335,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                         onClick={() => onAddToCart(pkg.id)}
                         className={`w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-none font-sans font-bold text-[11px] uppercase tracking-[0.1em] transition-all duration-300 cursor-pointer shadow-sm ${
                           darkMode
-                            ? "bg-[#D4A373] text-black hover:bg-white"
-                            : "bg-[#1A1A1A] text-white hover:bg-[#8B4513]"
+                            ? "bg-[#FF6347] text-black hover:bg-white"
+                            : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
                         }`}
                       >
                         <ShoppingCart className="w-3.5 h-3.5" />
@@ -370,11 +370,11 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
               
               <div>
                 <span className={`font-mono text-[9px] uppercase tracking-wider block mb-1 font-bold ${
-                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  darkMode ? "text-[#FF6347]" : "text-[#800020]"
                 }`}>
                   FULL HARVEST CUT DETAILS · ESTIMATED ALLOCATIONS
                 </span>
-                <h1 className="font-serif text-2xl sm:text-3xl font-semibold">
+                <h1 className="font-sans text-2xl sm:text-3xl font-semibold">
                   {selectedPkg.name} — Full Steak & Roast Gallery
                 </h1>
                 <p className={`text-xs font-light mt-0.5 ${darkMode ? "text-white/60" : "text-black/60"}`}>
@@ -390,8 +390,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                   }}
                   className={`px-5 py-2.5 font-sans font-bold text-xs uppercase tracking-widest transition-all cursor-pointer ${
                     darkMode 
-                      ? "bg-[#D4A373] text-black hover:bg-white" 
-                      : "bg-[#1A1A1A] text-white hover:bg-[#8B4513]"
+                      ? "bg-[#FF6347] text-black hover:bg-white" 
+                      : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
                   }`}
                 >
                   Add Package to Cart
@@ -421,22 +421,22 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-gray-500/20">
                   <div className="pt-4 md:pt-0">
                     <span className="font-mono text-[9px] text-gray-500 block uppercase font-bold">PACKAGE TOTAL WEIGHT</span>
-                    <span className="font-serif text-3xl font-bold block mt-1">~{selectedPkg.weightLbs} lbs</span>
+                    <span className="font-sans text-3xl font-bold block mt-1">~{selectedPkg.weightLbs} lbs</span>
                     <span className="font-mono text-[9px] text-gray-400 block mt-0.5">Retail-Ready Custom Cuts</span>
                   </div>
                   <div className="pt-4 md:pt-0 md:pl-6">
                     <span className="font-mono text-[9px] text-gray-500 block uppercase font-bold">TOTAL ITEM VARIETY</span>
-                    <span className="font-serif text-3xl font-bold block mt-1">{selectedPkg.contents.length} Distinct Cuts</span>
+                    <span className="font-sans text-3xl font-bold block mt-1">{selectedPkg.contents.length} Distinct Cuts</span>
                     <span className="font-mono text-[9px] text-gray-400 block mt-0.5">Fully labeled & ready to store</span>
                   </div>
                   <div className="pt-4 md:pt-0 md:pl-6">
                     <span className="font-mono text-[9px] text-gray-500 block uppercase font-bold">DRY AGING MINIMUM</span>
-                    <span className="font-serif text-3xl font-bold block mt-1">{selectedPkg.agingDays} Days Aged</span>
+                    <span className="font-sans text-3xl font-bold block mt-1">{selectedPkg.agingDays} Days Aged</span>
                     <span className="font-mono text-[9px] text-gray-400 block mt-0.5">Slow hung for maximum texture</span>
                   </div>
                   <div className="pt-4 md:pt-0 md:pl-6">
                     <span className="font-mono text-[9px] text-emerald-600 block uppercase font-bold">BULK SAVINGS RATIO</span>
-                    <span className="font-serif text-3xl font-bold text-emerald-600 block mt-1">Up to 38% Off</span>
+                    <span className="font-sans text-3xl font-bold text-emerald-600 block mt-1">Up to 38% Off</span>
                     <span className="font-mono text-[9px] text-emerald-500/80 block mt-0.5">Compared to grocery butcher counters</span>
                   </div>
                 </div>
@@ -455,8 +455,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className={`w-full pl-10 pr-4 py-2.5 text-xs rounded-none border focus:outline-none focus:ring-0 transition-colors ${
                       darkMode
-                        ? "bg-[#141414] border-white/10 focus:border-[#D4A373] text-white placeholder-white/30"
-                        : "bg-white border-[#1A1A1A]/10 focus:border-[#8B4513] text-[#1A1A1A] placeholder-[#1A1A1A]/30"
+                        ? "bg-[#141414] border-white/10 focus:border-[#FF6347] text-white placeholder-white/30"
+                        : "bg-white border-[#1A1A1A]/10 focus:border-[#800020] text-[#1A1A1A] placeholder-[#1A1A1A]/30"
                     }`}
                   />
                   {searchQuery && (
@@ -480,7 +480,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                         className={`px-3.5 py-2 font-mono text-[10px] uppercase tracking-wider font-bold border transition-all cursor-pointer ${
                           isActive
                             ? darkMode
-                              ? "bg-[#D4A373] text-black border-[#D4A373]"
+                              ? "bg-[#FF6347] text-black border-[#FF6347]"
                               : "bg-[#1A1A1A] text-white border-[#1A1A1A]"
                             : darkMode
                               ? "bg-white/5 border-white/5 text-[#F5F5F0]/60 hover:border-white/10"
@@ -514,8 +514,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           onClick={() => setSelectedCut({ name: cut.name, amount: cut.amount, category: visual.category })}
                           className={`border rounded-none overflow-hidden transition-all duration-300 flex flex-col group h-full shadow-sm relative cursor-pointer transform hover:-translate-y-1 ${
                             darkMode 
-                              ? "bg-[#141414] border-white/10 hover:border-[#D4A373]/40" 
-                              : "bg-white border-[#1A1A1A]/10 hover:border-[#8B4513]/40"
+                              ? "bg-[#141414] border-white/10 hover:border-[#FF6347]/40" 
+                              : "bg-white border-[#1A1A1A]/10 hover:border-[#800020]/40"
                           }`}
                         >
                           
@@ -545,7 +545,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                             {/* Category badge */}
                             <div className={`absolute bottom-4 right-4 text-[9px] font-mono uppercase tracking-widest font-bold px-2 py-0.5 border ${
                               darkMode 
-                                ? "bg-[#D4A373] text-black border-transparent" 
+                                ? "bg-[#FF6347] text-black border-transparent" 
                                 : "bg-white text-[#1A1A1A] border-[#1A1A1A]/10"
                             }`}>
                               {visual.category}
@@ -556,7 +556,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           <div className="p-5 flex flex-col justify-between flex-1 gap-4">
                             <div>
                               <div className="flex justify-between items-start gap-2 mb-1">
-                                <h3 className="font-serif text-lg sm:text-xl font-semibold leading-tight group-hover:text-[#D4A373] transition-colors">
+                                <h3 className="font-sans text-lg sm:text-xl font-semibold leading-tight group-hover:text-[#FF6347] transition-colors">
                                   {cut.name}
                                 </h3>
                                 <span className={`font-mono text-[10px] font-bold shrink-0 py-0.5 px-2 bg-emerald-500/10 text-emerald-600 border border-emerald-500/20`}>
@@ -564,7 +564,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                                 </span>
                               </div>
                               <span className={`font-mono text-[9px] uppercase tracking-wider ${
-                                darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                                darkMode ? "text-[#FF6347]" : "text-[#800020]"
                               }`}>
                                 {visual.price}
                               </span>
@@ -572,8 +572,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                               <div className="flex flex-wrap gap-2 items-center mt-2">
                                 <span className={`font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 border ${
                                   darkMode 
-                                    ? "bg-[#D4A373]/10 text-[#D4A373] border-[#D4A373]/25" 
-                                    : "bg-[#8B4513]/10 text-[#8B4513] border-[#8B4513]/25"
+                                    ? "bg-[#FF6347]/10 text-[#FF6347] border-[#FF6347]/25" 
+                                    : "bg-[#800020]/10 text-[#800020] border-[#800020]/25"
                                 }`}>
                                   🔥 {visual.calories} per 4 oz
                                 </span>
@@ -612,7 +612,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                                 const cutQty = cutItem ? cutItem.quantity : 0;
                                 return cutQty > 0 ? (
                                   <div className={`flex items-center border ${
-                                    darkMode ? "bg-white/5 border-[#D4A373]/30" : "bg-[#1A1A1A]/5 border-[#8B4513]/30"
+                                    darkMode ? "bg-white/5 border-[#FF6347]/30" : "bg-[#1A1A1A]/5 border-[#800020]/30"
                                   }`}>
                                     <button
                                       onClick={() => onUpdateCartQty(cutId, cutQty - 1)}
@@ -639,8 +639,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                                     onClick={() => onAddToCart(cutId)}
                                     className={`flex items-center gap-1 px-3 py-1.5 rounded-none font-sans font-bold text-[9px] uppercase tracking-[0.1em] transition-all duration-300 cursor-pointer shadow-xs ${
                                       darkMode
-                                        ? "bg-[#D4A373] text-black hover:bg-white"
-                                        : "bg-[#1A1A1A] text-white hover:bg-[#8B4513]"
+                                        ? "bg-[#FF6347] text-black hover:bg-white"
+                                        : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
                                     }`}
                                   >
                                     <ShoppingCart className="w-3 h-3" />
@@ -663,9 +663,9 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                 darkMode ? "bg-[#141414] border-white/10" : "bg-[#F5F4F0] border-[#1A1A1A]/10"
               }`}>
                 <div className="flex gap-4 items-start text-left">
-                  <Flame className={`w-8 h-8 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                  <Flame className={`w-8 h-8 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                   <div>
-                    <h4 className="font-serif text-base font-bold italic">Rancher's Processing Standard Guarantee</h4>
+                    <h4 className="font-sans text-base font-bold italic">Rancher's Processing Standard Guarantee</h4>
                     <p className={`text-xs font-light mt-1 max-w-2xl leading-relaxed ${darkMode ? "text-white/60" : "text-black/60"}`}>
                       All standard cutting specifications are prepared under strict state livestock inspector supervision. Steaks are cut to 1.25" thickness, individually wrapped in thick commercial vacuum seals, labeled, flash frozen, and stored under stable conditions.
                     </p>
@@ -677,10 +677,10 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                     onAddToCart(selectedPkg.id);
                     setSelectedPkg(null);
                   }}
-                  className={`w-full sm:w-auto px-6 py-3.5 font-serif font-bold text-xs uppercase tracking-widest cursor-pointer whitespace-nowrap ${
+                  className={`w-full sm:w-auto px-6 py-3.5 font-sans font-bold text-xs uppercase tracking-widest cursor-pointer whitespace-nowrap ${
                     darkMode
-                      ? "bg-[#D4A373] text-black hover:bg-white"
-                      : "bg-[#1A1A1A] text-white hover:bg-[#8B4513]"
+                      ? "bg-[#FF6347] text-black hover:bg-white"
+                      : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
                   }`}
                 >
                   Confirm & Add to Cart
@@ -718,7 +718,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                       {/* Category tag */}
                       <div className="relative z-10 m-4 flex justify-between items-start">
                         <span className={`font-mono text-[8px] uppercase tracking-widest px-2 py-0.5 border ${
-                          darkMode ? "bg-black text-[#D4A373] border-[#D4A373]/20" : "bg-white text-[#8B4513] border-[#8B4513]/20"
+                          darkMode ? "bg-black text-[#FF6347] border-[#FF6347]/20" : "bg-white text-[#800020] border-[#800020]/20"
                         }`}>
                           {selectedCut.category}
                         </span>
@@ -729,7 +729,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
 
                       {/* Brand name */}
                       <div className="relative z-10 p-4 bg-gradient-to-t from-black/90 via-black/40 to-transparent pt-20 text-left">
-                        <h2 className="font-serif text-2xl font-bold italic text-white leading-tight">
+                        <h2 className="font-sans text-2xl font-bold italic text-white leading-tight">
                           {selectedCut.name}
                         </h2>
                         <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-400 font-semibold block mt-1">
@@ -765,7 +765,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                                 <span className="text-gray-400 uppercase tracking-widest text-[7px]">
                                   {nut.split(" ").slice(1).join(" ") || "Nutrient"}
                                 </span>
-                                <strong className={`font-bold text-[10px] ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>
+                                <strong className={`font-bold text-[10px] ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
                                   {nut.split(" ")[0]}
                                 </strong>
                               </div>
@@ -779,7 +779,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           <ul className="space-y-1">
                             {details.cookingTips.map((tip, tIdx) => (
                               <li key={tIdx} className="text-[11px] font-light flex items-start gap-2 leading-relaxed">
-                                <span className={`font-bold ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>·</span>
+                                <span className={`font-bold ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>·</span>
                                 <span>{tip}</span>
                               </li>
                             ))}
@@ -813,7 +813,7 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           const cutQty = cutItem ? cutItem.quantity : 0;
                           return cutQty > 0 ? (
                             <div className={`flex items-center border shrink-0 transition-colors ${
-                              darkMode ? "bg-white/5 border-[#D4A373]/30" : "bg-[#1A1A1A]/5 border-[#8B4513]/30"
+                              darkMode ? "bg-white/5 border-[#FF6347]/30" : "bg-[#1A1A1A]/5 border-[#800020]/30"
                             }`}>
                               <button
                                 onClick={() => onUpdateCartQty(cutId, cutQty - 1)}
@@ -840,8 +840,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                               onClick={() => onAddToCart(cutId)}
                               className={`flex items-center gap-1.5 px-4 py-2 font-sans font-bold text-[9px] uppercase tracking-widest transition-all duration-300 cursor-pointer shadow-xs shrink-0 ${
                                 darkMode
-                                  ? "bg-[#D4A373] text-black hover:bg-white"
-                                  : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                                  ? "bg-[#FF6347] text-black hover:bg-white"
+                                  : "bg-[#800020] text-white hover:bg-[#6F350A]"
                               }`}
                             >
                               <ShoppingCart className="w-3.5 h-3.5" />
@@ -854,8 +854,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                           onClick={() => setSelectedCut(null)}
                           className={`px-5 py-2 font-mono text-[9px] uppercase tracking-widest font-bold border transition-colors cursor-pointer shrink-0 ${
                             darkMode 
-                              ? "bg-white text-black hover:bg-[#D4A373] border-transparent" 
-                              : "bg-[#1A1A1A] text-white hover:bg-[#8B4513] border-transparent"
+                              ? "bg-white text-black hover:bg-[#FF6347] border-transparent" 
+                              : "bg-[#1A1A1A] text-white hover:bg-[#800020] border-transparent"
                           }`}
                         >
                           Close Specs

@@ -58,7 +58,7 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       "100% traceable pasture-to-plate ranch quality",
       "Organs and bones included for free upon request"
     ],
-    imageUrl: "/images/half_beef_pkg_1783816554904.jpg",
+    imageUrl: "/images/half_beef_new.jpg",
     isPopular: true,
     contents: [
       { name: "Ribeye Steak", amount: "11 lbs" },

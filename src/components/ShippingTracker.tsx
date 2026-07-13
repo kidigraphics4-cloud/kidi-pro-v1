@@ -68,7 +68,7 @@ function RouteDisplay({
 
         // Render polylines with beautiful ranch style
         const newPolylines = routes[0].createPolylines({
-          strokeColor: "#8B4513", // Beautiful Ranch Amber
+          strokeColor: "#800020", // Beautiful Ranch Amber
           strokeWeight: 5,
           strokeOpacity: 0.8
         });
@@ -225,10 +225,10 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
       
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-4 mb-6 transition-colors border-[#1A1A1A]/10 dark:border-white/10">
         <div>
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#8B4513] dark:text-[#D4A373] font-bold block">
+          <span className="font-mono text-[9px] uppercase tracking-wider text-[#800020] dark:text-[#FF6347] font-bold block">
             Real Route Transit System
           </span>
-          <h3 className="font-serif text-lg font-normal">
+          <h3 className="font-sans text-lg font-normal">
             Cold-Freight Route Telemetry Simulator
           </h3>
         </div>
@@ -282,7 +282,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
                   if (!pos) return null;
                   return (
                     <AdvancedMarker position={pos}>
-                      <div className="bg-[#8B4513] text-white p-2 rounded-full shadow-lg border border-white animate-pulse">
+                      <div className="bg-[#800020] text-white p-2 rounded-full shadow-lg border border-white animate-pulse">
                         <Truck className="w-4.5 h-4.5" />
                       </div>
                     </AdvancedMarker>
@@ -349,7 +349,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
               <path
                 d={`M 310,180 Q ${(310 + svgTarget.x) / 2},${Math.min(180, svgTarget.y) - 50} ${svgTarget.x},${svgTarget.y}`}
                 fill="none"
-                stroke="#D4A373"
+                stroke="#FF6347"
                 strokeWidth="2.5"
                 strokeDasharray="500"
                 strokeDashoffset={500 - (500 * progress) / 100}
@@ -359,7 +359,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
               {/* MOVING TRUCK VECTOR GROUP */}
               {progress < 100 && (
                 <g transform={`translate(${currentSvgPoint.x - 10}, ${currentSvgPoint.y - 10})`}>
-                  <circle cx="10" cy="10" r="10" fill="#8B4513" stroke="#ffffff" strokeWidth="1" />
+                  <circle cx="10" cy="10" r="10" fill="#800020" stroke="#ffffff" strokeWidth="1" />
                   <g transform="translate(4,4) scale(0.6)">
                     <path d="M19 16c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm-12 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm14-5v3H3V6h10v7h8zm-1.5-1.5L14 9v4h3.5v-2.5z" fill="#ffffff" />
                   </g>
@@ -369,7 +369,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
 
             {/* Simulated Live Overlay Panel */}
             <div className="absolute top-4 left-4 bg-black/80 p-3 border border-white/10 text-[10px] font-mono text-white space-y-1 z-20">
-              <span className="text-[#D4A373] uppercase tracking-wider font-bold block text-[8px]">Carrier Network:</span>
+              <span className="text-[#FF6347] uppercase tracking-wider font-bold block text-[8px]">Carrier Network:</span>
               <p>Depot: Sulphur Rock, AR 72579</p>
               <p>Route: I-40 Cold Corridor</p>
               <p className="text-white/60">Using simulated US routes</p>
@@ -388,7 +388,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
               onClick={() => setIsPlaying(!isPlaying)}
               className={`px-4 py-2 cursor-pointer uppercase tracking-widest text-[9px] font-bold flex items-center gap-1.5 transition-colors ${
                 isPlaying 
-                  ? "bg-[#8B4513] text-white hover:bg-[#6F350A]" 
+                  ? "bg-[#800020] text-white hover:bg-[#6F350A]" 
                   : "bg-emerald-600 text-white hover:bg-emerald-700"
               }`}
             >
@@ -417,7 +417,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
               max="20"
               value={simSpeed}
               onChange={(e) => setSimSpeed(Number(e.target.value))}
-              className="w-full accent-[#8B4513] dark:accent-[#D4A373] cursor-pointer"
+              className="w-full accent-[#800020] dark:accent-[#FF6347] cursor-pointer"
             />
           </div>
         </div>
@@ -427,7 +427,7 @@ function TransitSimulator({ activeOrder, darkMode }: TransitSimulatorProps) {
           <div className={`p-4 border rounded-none space-y-1 ${
             darkMode ? "bg-white/5 border-white/10 text-white/90" : "bg-black/5 border-[#1A1A1A]/10 text-black/90"
           }`}>
-            <span className="text-[#8B4513] dark:text-[#D4A373] font-bold block uppercase text-[8px] tracking-wider mb-1">
+            <span className="text-[#800020] dark:text-[#FF6347] font-bold block uppercase text-[8px] tracking-wider mb-1">
               Live Logistics Ledger:
             </span>
             <p className="font-bold leading-relaxed">{getTelemetryLog()}</p>
@@ -584,11 +584,11 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
       {/* HEADER SECTION */}
       <div className={`border-b pb-8 transition-colors ${darkMode ? "border-white/10" : "border-[#1A1A1A]/10"}`}>
         <span className={`font-mono text-[9px] uppercase tracking-[0.2em] mb-2 block font-bold transition-colors ${
-          darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+          darkMode ? "text-[#FF6347]" : "text-[#800020]"
         }`}>
           Pasture-to-Plate Logistic Portal
         </span>
-        <h1 className="font-serif text-3xl sm:text-4xl font-normal italic tracking-tight">
+        <h1 className="font-sans text-3xl sm:text-4xl font-normal italic tracking-tight">
           Refrigerated Cold-Freight Tracker
         </h1>
         <p className={`font-sans text-xs max-w-2xl leading-relaxed mt-2 ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
@@ -606,7 +606,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           <div className={`border p-6 rounded-none shadow-sm transition-colors ${
             darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
           }`}>
-            <h3 className="font-serif text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
+            <h3 className="font-sans text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2">
               <Package className="w-4 h-4" />
               <span>Track Reference ID</span>
             </h3>
@@ -625,7 +625,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
               <button
                 type="submit"
                 className={`w-full py-2.5 font-bold uppercase tracking-widest text-[10px] cursor-pointer transition-colors shadow-xs ${
-                  darkMode ? "bg-white text-black hover:bg-[#D4A373]" : "bg-[#1A1A1A] text-white hover:bg-[#8B4513]"
+                  darkMode ? "bg-white text-black hover:bg-[#FF6347]" : "bg-[#1A1A1A] text-white hover:bg-[#800020]"
                 }`}
               >
                 Track Order
@@ -644,7 +644,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           <div className={`border p-6 rounded-none shadow-sm transition-colors ${
             darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
           }`}>
-            <h3 className="font-serif text-sm font-bold uppercase tracking-wider mb-3">
+            <h3 className="font-sans text-sm font-bold uppercase tracking-wider mb-3">
               Your Orders ({orders.length})
             </h3>
             <p className={`font-sans text-[11px] leading-relaxed mb-4 ${darkMode ? "text-white/40" : "text-[#1A1A1A]/40"}`}>
@@ -672,8 +672,8 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                       className={`w-full text-left p-3.5 border transition-all duration-300 flex items-center justify-between cursor-pointer group ${
                         isSelected
                           ? darkMode
-                            ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
-                            : "bg-[#8B4513]/10 border-[#8B4513] text-[#8B4513]"
+                            ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
+                            : "bg-[#800020]/10 border-[#800020] text-[#800020]"
                           : darkMode
                             ? "bg-transparent border-white/5 hover:border-white/20 text-white/80"
                             : "bg-transparent border-[#1A1A1A]/5 hover:border-[#1A1A1A]/20 text-[#1A1A1A]"
@@ -710,8 +710,8 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           <div className={`border p-6 rounded-none transition-colors ${
             darkMode ? "bg-[#141414]/50 border-white/10" : "bg-[#F0EFEA] border-[#1A1A1A]/10"
           }`}>
-            <h4 className="font-serif text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <Shield className={`w-4 h-4 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+            <h4 className="font-sans text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-1.5">
+              <Shield className={`w-4 h-4 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
               <span>US Beef Delivery Standards</span>
             </h4>
             <div className={`font-sans text-[11px] leading-relaxed space-y-2.5 ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
@@ -751,11 +751,11 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b pb-6 mb-8 transition-colors border-[#1A1A1A]/10 dark:border-white/10">
                       <div>
                         <span className="font-mono text-[9px] uppercase tracking-wider opacity-45 block font-bold">Currently Tracking</span>
-                        <h2 className="font-serif text-2xl font-bold tracking-tight mt-0.5">{activeOrder.id}</h2>
+                        <h2 className="font-sans text-2xl font-bold tracking-tight mt-0.5">{activeOrder.id}</h2>
                       </div>
                       <div className="flex flex-col sm:items-end font-mono">
                         <span className="text-xs uppercase tracking-wider opacity-45">Estimated Delivery</span>
-                        <span className={`text-sm font-bold mt-1 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>
+                        <span className={`text-sm font-bold mt-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
                           {stats.currentStatus === "Delivered" ? "Completed & Delivered" : `By ${stats.deliveryEtaDate}`}
                         </span>
                       </div>
@@ -771,7 +771,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                       {/* Active green progress bar */}
                       <div 
                         className={`absolute top-4 left-4 h-1 transition-all duration-1000 ${
-                          darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"
+                          darkMode ? "bg-[#FF6347]" : "bg-[#800020]"
                         }`}
                         style={{ width: `calc(${stats.progressPercent}% - 32px)` }}
                       />
@@ -784,15 +784,15 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                           <div className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
                             stats.currentStatus === "Processing" || stats.currentStatus === "On transit" || stats.currentStatus === "Delivered"
                               ? darkMode
-                                ? "bg-[#D4A373] border-[#D4A373] text-black"
-                                : "bg-[#8B4513] border-[#8B4513] text-white"
+                                ? "bg-[#FF6347] border-[#FF6347] text-black"
+                                : "bg-[#800020] border-[#800020] text-white"
                               : darkMode
                                 ? "bg-black border-white/20 text-white/40"
                                 : "bg-white border-[#1A1A1A]/20 text-[#1A1A1A]/40"
                           }`}>
                             <Clock className="w-4 h-4" />
                           </div>
-                          <span className="font-serif text-xs font-bold mt-3 block">Processing</span>
+                          <span className="font-sans text-xs font-bold mt-3 block">Processing</span>
                           <span className={`font-mono text-[8px] uppercase mt-0.5 opacity-40 block`}>Days 1-2</span>
                         </div>
 
@@ -801,15 +801,15 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                           <div className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
                             stats.currentStatus === "On transit" || stats.currentStatus === "Delivered"
                               ? darkMode
-                                ? "bg-[#D4A373] border-[#D4A373] text-black"
-                                : "bg-[#8B4513] border-[#8B4513] text-white"
+                                ? "bg-[#FF6347] border-[#FF6347] text-black"
+                                : "bg-[#800020] border-[#800020] text-white"
                               : darkMode
                                 ? "bg-black border-white/20 text-white/40"
                                 : "bg-white border-[#1A1A1A]/20 text-[#1A1A1A]/40"
                           }`}>
                             <Truck className="w-4 h-4" />
                           </div>
-                          <span className="font-serif text-xs font-bold mt-3 block">On Transit</span>
+                          <span className="font-sans text-xs font-bold mt-3 block">On Transit</span>
                           <span className="font-mono text-[8px] uppercase mt-0.5 opacity-40 block">Days 3-6</span>
                         </div>
 
@@ -824,7 +824,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                           }`}>
                             <CheckCircle2 className="w-4 h-4" />
                           </div>
-                          <span className="font-serif text-xs font-bold mt-3 block">Delivered</span>
+                          <span className="font-sans text-xs font-bold mt-3 block">Delivered</span>
                           <span className="font-mono text-[8px] uppercase mt-0.5 opacity-40 block">Day 7 Max</span>
                         </div>
 
@@ -852,7 +852,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                           )}
                         </div>
                         <div className="flex-1 space-y-1">
-                          <h4 className="font-serif text-sm font-bold">
+                          <h4 className="font-sans text-sm font-bold">
                             Current Status: <span className="italic">{stats.currentStatus}</span>
                           </h4>
                           <p className={`text-xs leading-relaxed ${darkMode ? "text-white/70" : "text-[#1A1A1A]/70"}`}>
@@ -888,7 +888,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                   <div className={`border p-6 rounded-none shadow-sm transition-colors ${
                     darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
                   }`}>
-                    <h3 className="font-serif text-sm font-bold uppercase tracking-wider border-b pb-3 mb-4 transition-colors border-[#1A1A1A]/10 dark:border-white/10">
+                    <h3 className="font-sans text-sm font-bold uppercase tracking-wider border-b pb-3 mb-4 transition-colors border-[#1A1A1A]/10 dark:border-white/10">
                       Order Contents & Shipping Address
                     </h3>
                     
@@ -943,7 +943,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
               darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
             }`}>
               <Truck className={`w-12 h-12 mb-4 opacity-25 animate-pulse ${darkMode ? "text-white" : "text-[#1A1A1A]"}`} />
-              <h3 className="font-serif text-xl font-normal mb-2">No Active Track Stream Selected</h3>
+              <h3 className="font-sans text-xl font-normal mb-2">No Active Track Stream Selected</h3>
               <p className={`font-sans text-xs max-w-md leading-relaxed mb-6 ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>
                 Enter a Reference ID from your checkout receipt or select an item from your local order logs list to stream live temperature-controlled freight telemetry.
               </p>
@@ -959,8 +959,8 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           <div className={`border p-6 rounded-none shadow-sm transition-colors ${
             darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
           }`}>
-            <h3 className="font-serif text-sm font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
-              <HelpCircle className={`w-4.5 h-4.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+            <h3 className="font-sans text-sm font-bold uppercase tracking-wider mb-2 flex items-center gap-2">
+              <HelpCircle className={`w-4.5 h-4.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
               <span>Real-User Support Desk</span>
             </h3>
             <p className={`font-sans text-xs leading-relaxed mb-6 ${darkMode ? "text-white/60" : "text-[#1A1A1A]/60"}`}>
@@ -976,12 +976,12 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                 
                 <div className="space-y-3 font-sans">
                   <div className="flex gap-3 items-center">
-                    <Mail className={`w-4 h-4 shrink-0 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                    <Mail className={`w-4 h-4 shrink-0 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                     <div>
                       <span className="block font-semibold">Support Desk Email</span>
                       <a 
                         href={`mailto:${RANCH_INFO.email}`} 
-                        className={`underline hover:opacity-80 transition-opacity ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}
+                        className={`underline hover:opacity-80 transition-opacity ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}
                       >
                         {RANCH_INFO.email}
                       </a>
@@ -989,7 +989,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                   </div>
 
                   <div className="flex gap-3 items-center">
-                    <Phone className={`w-4 h-4 shrink-0 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                    <Phone className={`w-4 h-4 shrink-0 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                     <div>
                       <span className="block font-semibold">Logistics Hotline</span>
                       <span className="opacity-85">{RANCH_INFO.phone}</span>
@@ -1004,7 +1004,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                         href={RANCH_INFO.facebook} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className={`underline text-[11px] block mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}
+                        className={`underline text-[11px] block mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}
                       >
                         Visit our Facebook Page
                       </a>
@@ -1026,7 +1026,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                       value={supportMessage}
                       onChange={(e) => setSupportMessage(e.target.value)}
                       placeholder="e.g. Requesting specific delivery window details or adding butcher instructions..."
-                      className={`w-full bg-transparent border px-3 py-2 text-xs focus:outline-none focus:border-[#8B4513] dark:focus:border-[#D4A373] transition-colors ${
+                      className={`w-full bg-transparent border px-3 py-2 text-xs focus:outline-none focus:border-[#800020] dark:focus:border-[#FF6347] transition-colors ${
                         darkMode ? "border-white/10 text-white" : "border-[#1A1A1A]/10 text-[#1A1A1A]"
                       }`}
                     ></textarea>
@@ -1035,7 +1035,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                   <button
                     type="submit"
                     className={`px-4 py-2 font-bold uppercase tracking-widest text-[9px] cursor-pointer transition-colors shadow-xs ${
-                      darkMode ? "bg-[#D4A373] text-black hover:bg-white" : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                      darkMode ? "bg-[#FF6347] text-black hover:bg-white" : "bg-[#800020] text-white hover:bg-[#6F350A]"
                     }`}
                   >
                     Submit Ticket

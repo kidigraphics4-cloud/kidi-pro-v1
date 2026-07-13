@@ -44,11 +44,11 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+            darkMode ? "text-[#FF6347]" : "text-[#800020]"
           }`}>
             HUMANE LIVESTOCK STEWARDSHIP & TRUST
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
             How We Raise Our Cattle
           </h2>
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
@@ -66,19 +66,19 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
           
           {/* Left: Reassurance Text & Pillars (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 self-start bg-[#1A1A1A]/5 border border-[#1A1A1A]/10 font-mono text-[9px] uppercase tracking-widest font-bold text-[#8B4513] dark:text-[#D4A373] dark:bg-white/5 dark:border-white/10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 self-start bg-[#1A1A1A]/5 border border-[#1A1A1A]/10 font-mono text-[9px] uppercase tracking-widest font-bold text-[#800020] dark:text-[#FF6347] dark:bg-white/5 dark:border-white/10">
               <Sparkles className="w-3.5 h-3.5" />
               <span>THE HUMANE RANCHER'S GUARANTEE</span>
             </div>
 
-            <h3 className="font-serif text-3xl font-normal italic tracking-tight">
+            <h3 className="font-sans text-3xl font-normal italic tracking-tight">
               Ethical Farming Means Better Lives and Better Beef
             </h3>
 
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed ${
               darkMode ? "text-[#F5F5F0]/80" : "text-[#1A1A1A]/80"
             }`}>
-              Many industrial operations prioritize corporate volume at the cost of the animal's quality of life. At <span className="font-serif italic font-semibold">Grassfedbeefsupply</span>, we do the exact opposite. We raise cattle in harmony with the local Arkansas ecology, allowing them to graze naturally as a herd over expansive pasturelands.
+              Many industrial operations prioritize corporate volume at the cost of the animal's quality of life. At <span className="font-sans italic font-semibold">Grassfedbeefsupply</span>, we do the exact opposite. We raise cattle in harmony with the local Arkansas ecology, allowing them to graze naturally as a herd over expansive pasturelands.
             </p>
 
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed ${
@@ -96,16 +96,16 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
                     key={idx} 
                     className={`border p-5 rounded-none transition-all duration-300 ${
                       darkMode 
-                        ? "bg-[#141414] border-white/5 hover:border-[#D4A373]/30" 
-                        : "bg-white border-[#1A1A1A]/5 hover:border-[#8B4513]/30"
+                        ? "bg-[#141414] border-white/5 hover:border-[#FF6347]/30" 
+                        : "bg-white border-[#1A1A1A]/5 hover:border-[#800020]/30"
                     }`}
                   >
                     <div className={`p-2.5 rounded-none self-start inline-block mb-3 ${
-                      darkMode ? "bg-white/5 text-[#D4A373]" : "bg-[#1A1A1A]/5 text-[#8B4513]"
+                      darkMode ? "bg-white/5 text-[#FF6347]" : "bg-[#1A1A1A]/5 text-[#800020]"
                     }`}>
                       <IconComp className="w-4 h-4" />
                     </div>
-                    <h4 className="font-serif text-sm font-bold mb-1.5">{pillar.title}</h4>
+                    <h4 className="font-sans text-sm font-bold mb-1.5">{pillar.title}</h4>
                     <p className={`text-xs font-light leading-relaxed ${
                       darkMode ? "text-[#F5F5F0]/60" : "text-[#1A1A1A]/60"
                     }`}>
@@ -135,7 +135,7 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
                 <span className="font-mono text-[8px] uppercase tracking-widest text-emerald-400 font-bold block mb-1">
                   ✓ VERIFIED PASTURE-RAISED COWS
                 </span>
-                <span className="font-serif text-lg text-white font-normal block leading-tight">
+                <span className="font-sans text-lg text-white font-normal block leading-tight">
                   Healthy Herds Raised in Natural Balance
                 </span>
               </div>
@@ -145,20 +145,20 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
             <div className={`border p-6 rounded-none text-left relative overflow-hidden ${
               darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
             }`}>
-              <div className="absolute top-4 right-4 text-7xl font-serif text-gray-500/10 pointer-events-none">“</div>
-              <p className={`text-xs font-serif italic leading-relaxed mb-4 ${
+              <div className="absolute top-4 right-4 text-7xl font-sans text-gray-500/10 pointer-events-none">“</div>
+              <p className={`text-xs font-sans italic leading-relaxed mb-4 ${
                 darkMode ? "text-[#F5F5F0]/80" : "text-[#1A1A1A]/80"
               }`}>
                 "Our family has been on this soil for five generations. We do not look at cattle as commercial units—we look at them as a gift under our stewardship. If you treat them wrongly, you lose your connection to the land. Raising them properly with love is our promise to you and the animal."
               </p>
               <div className="flex items-center gap-3">
-                <div className={`w-8 h-8 rounded-none flex items-center justify-center font-serif text-xs font-bold ${
-                  darkMode ? "bg-[#D4A373] text-black" : "bg-[#8B4513] text-white"
+                <div className={`w-8 h-8 rounded-none flex items-center justify-center font-sans text-xs font-bold ${
+                  darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020] text-white"
                 }`}>
                   H
                 </div>
                 <div>
-                  <span className="font-serif text-xs font-bold block">Hendrick</span>
+                  <span className="font-sans text-xs font-bold block">Hendrick</span>
                   <span className="font-mono text-[8px] text-gray-500 block uppercase tracking-wider">5th Generation Master Rancher</span>
                 </div>
               </div>
@@ -171,21 +171,21 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
         {/* Butcher Direct Hotline Card */}
         <div className={`mt-16 border p-8 rounded-none flex flex-col md:flex-row justify-between items-center gap-6 text-left relative overflow-hidden ${
           darkMode 
-            ? "bg-[#141414] border-[#D4A373]/30 text-white" 
-            : "bg-white border-[#8B4513]/30 text-[#1A1A1A]"
+            ? "bg-[#141414] border-[#FF6347]/30 text-white" 
+            : "bg-white border-[#800020]/30 text-[#1A1A1A]"
         }`}>
           {/* Subtle background glow */}
           <div className={`absolute top-0 right-0 w-32 h-32 rounded-full filter blur-3xl opacity-10 pointer-events-none ${
-            darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"
+            darkMode ? "bg-[#FF6347]" : "bg-[#800020]"
           }`}></div>
           
           <div className="space-y-2 flex-1 max-w-xl">
             <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block ${
-              darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+              darkMode ? "text-[#FF6347]" : "text-[#800020]"
             }`}>
               ☎ DIRECT RANCH HOTLINE
             </span>
-            <h3 className="font-serif text-2xl font-normal italic tracking-tight">
+            <h3 className="font-sans text-2xl font-normal italic tracking-tight">
               Have Questions? Call Hendrick & the Butchering Team
             </h3>
             <p className={`text-xs font-light leading-relaxed ${
@@ -203,8 +203,8 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
               href={`tel:${RANCH_INFO.phone}`}
               className={`font-mono text-lg sm:text-xl font-bold tracking-tight px-5 py-2.5 border transition-all duration-300 flex items-center gap-2 ${
                 darkMode
-                  ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373] hover:bg-[#D4A373]/20"
-                  : "bg-[#8B4513]/10 border-[#8B4513] text-[#8B4513] hover:bg-[#8B4513]/20"
+                  ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347] hover:bg-[#FF6347]/20"
+                  : "bg-[#800020]/10 border-[#800020] text-[#800020] hover:bg-[#800020]/20"
               }`}
             >
               <Phone className="w-4 h-4" />

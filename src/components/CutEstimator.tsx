@@ -106,11 +106,11 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className={`font-mono text-xs sm:text-sm uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+            darkMode ? "text-[#FF6347]" : "text-[#800020]"
           }`}>
             INTERACTIVE CALCULATOR & CONFIGURATOR
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
             Freezer Space & Savings Planner
           </h2>
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
@@ -145,11 +145,11 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                     <button
                       key={pkg.id}
                       onClick={() => setSelectedPkgId(pkg.id)}
-                      className={`p-3.5 border font-serif text-sm text-center transition-all duration-300 cursor-pointer ${
+                      className={`p-3.5 border font-sans text-sm text-center transition-all duration-300 cursor-pointer ${
                         isSelected
                           ? darkMode
-                            ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373] font-bold"
-                            : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                            ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347] font-bold"
+                            : "bg-[#800020]/5 border-[#800020] text-[#800020] font-bold"
                           : darkMode
                             ? "bg-[#0A0A0A] border-white/5 text-white/50 hover:border-white/15"
                             : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A]/50 hover:border-[#1A1A1A]/20"
@@ -160,9 +160,9 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                       }`}>
                         {pkg.id.replace("-beef", "")}
                       </span>
-                      <span className={`block font-serif text-sm font-semibold truncate ${
+                      <span className={`block font-sans text-sm font-semibold truncate ${
                         isSelected 
-                          ? darkMode ? "text-[#D4A373]" : "text-[#8B4513]" 
+                          ? darkMode ? "text-[#FF6347]" : "text-[#800020]" 
                           : darkMode ? "text-white/80" : "text-[#1A1A1A]"
                       }`}>
                         {pkg.weightLbs} lbs
@@ -197,7 +197,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   <button
                     onClick={() => setFamilySize(Math.max(1, familySize - 1))}
                     className={`p-2.5 transition-colors cursor-pointer ${
-                      darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
+                      darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"
                     }`}
                   >
                     <Minus className="w-4 h-4" />
@@ -208,7 +208,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   <button
                     onClick={() => setFamilySize(Math.min(10, familySize + 1))}
                     className={`p-2.5 transition-colors cursor-pointer ${
-                      darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
+                      darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"
                     }`}
                   >
                     <Plus className="w-4 h-4" />
@@ -237,7 +237,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   <button
                     onClick={() => setMealsPerWeek(Math.max(1, mealsPerWeek - 1))}
                     className={`p-2.5 transition-colors cursor-pointer ${
-                      darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
+                      darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"
                     }`}
                   >
                     <Minus className="w-4 h-4" />
@@ -248,7 +248,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   <button
                     onClick={() => setMealsPerWeek(Math.min(7, mealsPerWeek + 1))}
                     className={`p-2.5 transition-colors cursor-pointer ${
-                      darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"
+                      darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"
                     }`}
                   >
                     <Plus className="w-4 h-4" />
@@ -261,13 +261,13 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
             {/* Calculations Explanation Card */}
             <div className={`border p-4 flex gap-4 items-start transition-colors min-h-[120px] ${
               darkMode 
-                ? "bg-[#D4A373]/5 border-[#D4A373]/20" 
-                : "bg-[#8B4513]/5 border-[#8B4513]/20"
+                ? "bg-[#FF6347]/5 border-[#FF6347]/20" 
+                : "bg-[#800020]/5 border-[#800020]/20"
             }`}>
-              <Scale className={`w-5.5 h-5.5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+              <Scale className={`w-5.5 h-5.5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
               <div className="flex-1">
                 <div className="flex justify-between items-center mb-1">
-                  <h4 className="font-serif text-base font-bold">
+                  <h4 className="font-sans text-base font-bold">
                     Did you know?
                   </h4>
                   <span className={`font-mono text-xs font-bold ${darkMode ? "text-white/40" : "text-black/40"}`}>
@@ -300,11 +300,11 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 darkMode ? "border-white/10" : "border-[#1A1A1A]/20"
               }`}>
                 <span className={`font-mono text-xs tracking-widest block font-bold uppercase transition-colors ${
-                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  darkMode ? "text-[#FF6347]" : "text-[#800020]"
                 }`}>
                   PLANNER OUTPUT
                 </span>
-                <h3 className="font-serif text-2xl font-bold tracking-tight mt-1.5">
+                <h3 className="font-sans text-2xl font-bold tracking-tight mt-1.5">
                   {activePkg.name.split(" (")[0]}
                 </h3>
               </div>
@@ -312,7 +312,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
               {/* Freezer Fill Visualization */}
               <div className="mb-6">
                 <div className={`flex justify-between items-center mb-2 font-mono text-xs font-bold transition-colors ${
-                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  darkMode ? "text-[#FF6347]" : "text-[#800020]"
                 }`}>
                   <span>FREEZER UTILIZATION ESTIMATE</span>
                   <span>{stats.cubicFeet} CU. FT. / {stats.percentOfStandardUpright}%</span>
@@ -333,7 +333,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                     {/* Color-filled layer representing beef portion */}
                     <div 
                       className={`w-full transition-all duration-500 flex items-center justify-center font-mono text-xs text-white font-bold opacity-95 ${
-                        darkMode ? "bg-[#D4A373] text-black" : "bg-[#8B4513]"
+                        darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020]"
                       }`}
                       style={{ height: `${stats.percentOfStandardUpright}%` }}
                     >
@@ -356,11 +356,11 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-white border-[#1A1A1A]/10"
                 }`}>
                   <span className={`font-mono text-[11px] uppercase block font-bold ${
-                    darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                    darkMode ? "text-[#FF6347]" : "text-[#800020]"
                   }`}>
                     Est. Nutrition Supply
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold block mt-1">
+                  <span className="font-sans text-xl sm:text-2xl font-bold block mt-1">
                     {estimatedMonthsSupply} <span className="text-sm font-sans text-gray-500 font-normal">Months</span>
                   </span>
                   <span className="font-mono text-[11px] text-gray-500 block leading-tight mt-1.5">
@@ -374,7 +374,7 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                   <span className="font-mono text-[11px] uppercase block font-bold text-emerald-600">
                     Your Savings
                   </span>
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-emerald-600 block mt-1">
+                  <span className="font-sans text-xl sm:text-2xl font-bold text-emerald-600 block mt-1">
                     ${totalSavings.toFixed(0)} <span className="text-sm font-sans text-gray-500 font-normal">USD</span>
                   </span>
                   <span className="font-mono text-[11px] text-emerald-500 block leading-tight mt-1.5">
@@ -390,15 +390,15 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 darkMode ? "bg-[#0A0A0A] text-white" : "bg-[#1A1A1A] text-white"
               }`}>
                 <div className="flex justify-between items-center text-left font-mono text-xs uppercase tracking-wider mb-1.5">
-                  <span className={darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}>Package Price</span>
+                  <span className={darkMode ? "text-[#FF6347]" : "text-[#800020]"}>Package Price</span>
                   <span className="text-white/45">Free Insulated Shipping</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="font-serif text-xl font-bold text-white">
+                  <span className="font-sans text-xl font-bold text-white">
                     {activePkg.name.split(" (")[0]}
                   </span>
-                  <span className={`font-serif text-3xl font-black ${
-                    darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  <span className={`font-sans text-3xl font-black ${
+                    darkMode ? "text-[#FF6347]" : "text-[#800020]"
                   }`}>
                     ${activePkg.salePrice.toFixed(2)}
                   </span>
@@ -413,10 +413,10 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
               ) : (
                 <button
                   onClick={() => onAddToCart(activePkg.id)}
-                  className={`w-full py-4 font-serif font-bold uppercase tracking-widest text-sm transition-all duration-300 shadow-md cursor-pointer text-center block ${
+                  className={`w-full py-4 font-sans font-bold uppercase tracking-widest text-sm transition-all duration-300 shadow-md cursor-pointer text-center block ${
                     darkMode
-                      ? "bg-[#D4A373] text-black hover:bg-white"
-                      : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                      ? "bg-[#FF6347] text-black hover:bg-white"
+                      : "bg-[#800020] text-white hover:bg-[#6F350A]"
                   }`}
                 >
                   Add This Package to Cart

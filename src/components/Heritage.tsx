@@ -22,11 +22,11 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
         <div className="flex border-b mb-12 border-gray-500/10 justify-center">
           <button
             onClick={() => setActiveSubTab("story")}
-            className={`px-6 py-3 font-serif text-base sm:text-lg tracking-wide border-b-2 transition-all duration-300 cursor-pointer ${
+            className={`px-6 py-3 font-sans text-base sm:text-lg tracking-wide border-b-2 transition-all duration-300 cursor-pointer ${
               activeSubTab === "story"
                 ? darkMode
-                  ? "text-[#D4A373] border-[#D4A373] font-semibold"
-                  : "text-[#8B4513] border-[#8B4513] font-bold"
+                  ? "text-[#FF6347] border-[#FF6347] font-semibold"
+                  : "text-[#800020] border-[#800020] font-bold"
                 : darkMode
                   ? "text-white/40 border-transparent hover:text-white/70"
                   : "text-[#1A1A1A]/40 border-transparent hover:text-[#1A1A1A]/70"
@@ -36,11 +36,11 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
           </button>
           <button
             onClick={() => setActiveSubTab("anatomy")}
-            className={`px-6 py-3 font-serif text-base sm:text-lg tracking-wide border-b-2 transition-all duration-300 cursor-pointer ${
+            className={`px-6 py-3 font-sans text-base sm:text-lg tracking-wide border-b-2 transition-all duration-300 cursor-pointer ${
               activeSubTab === "anatomy"
                 ? darkMode
-                  ? "text-[#D4A373] border-[#D4A373] font-semibold"
-                  : "text-[#8B4513] border-[#8B4513] font-bold"
+                  ? "text-[#FF6347] border-[#FF6347] font-semibold"
+                  : "text-[#800020] border-[#800020] font-bold"
                 : darkMode
                   ? "text-white/40 border-transparent hover:text-white/70"
                   : "text-[#1A1A1A]/40 border-transparent hover:text-[#1A1A1A]/70"
@@ -65,11 +65,11 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
           {/* Left Block: Narrative text (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-6 text-left">
             <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold transition-colors ${
-              darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+              darkMode ? "text-[#FF6347]" : "text-[#800020]"
             }`}>
               OUR COMPANY SECTION — A PLACE YOU CAN CALL HOME
             </span>
-            <h2 className={`font-serif text-4xl sm:text-5xl font-normal italic tracking-tight transition-colors ${
+            <h2 className={`font-sans text-4xl sm:text-5xl font-normal italic tracking-tight transition-colors ${
               darkMode ? "text-white" : "text-[#1A1A1A]"
             }`}>
               Passion for Agriculture & Quality Meat
@@ -79,7 +79,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${
               darkMode ? "text-white/80" : "text-[#1A1A1A]/80"
             }`}>
-              <span className={`font-serif italic font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Grassfedbeefsupply</span> is proud to be a 5th generation ranch. We are committed to producing premium corn and grass-finished livestock, providing your family with some of the highest nutritional meat available today.
+              <span className={`font-sans italic font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Grassfedbeefsupply</span> is proud to be a 5th generation ranch. We are committed to producing premium corn and grass-finished livestock, providing your family with some of the highest nutritional meat available today.
             </p>
             
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${
@@ -89,7 +89,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
             </p>
 
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed italic font-medium transition-colors ${
-              darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+              darkMode ? "text-[#FF6347]" : "text-[#800020]"
             }`}>
               We stand firm against the growing threat of corporate farms and are committed to supporting independent farming operations nationwide. Our cattle are pasture-raised, hormone-free, resulting in meat that is not only flavorful but also packed with nutrients.
             </p>
@@ -97,7 +97,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
             <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${
               darkMode ? "text-white/70" : "text-[#1A1A1A]/70"
             }`}>
-              We are also proud partners of <a href="https://FromTheFarm.org" target="_blank" rel="noopener noreferrer" className={`underline font-semibold transition-colors ${darkMode ? "text-[#D4A373] hover:text-white" : "text-[#8B4513] hover:text-[#6F350A]"}`}>FromTheFarm.org</a>, a website dedicated to helping consumers connect with local farmers and ranchers across the United States.
+              We are also proud partners of <a href="https://FromTheFarm.org" target="_blank" rel="noopener noreferrer" className={`underline font-semibold transition-colors ${darkMode ? "text-[#FF6347] hover:text-white" : "text-[#800020] hover:text-[#6F350A]"}`}>FromTheFarm.org</a>, a website dedicated to helping consumers connect with local farmers and ranchers across the United States.
             </p>
 
             {/* Micro Pillars */}
@@ -105,18 +105,18 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
               darkMode ? "border-white/10" : "border-[#1A1A1A]/10"
             }`}>
               <div className="flex flex-col gap-1.5">
-                <ShieldCheck className={`w-5 h-5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
-                <span className={`font-serif text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Ethical Standards</span>
+                <ShieldCheck className={`w-5 h-5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
+                <span className={`font-sans text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Ethical Standards</span>
                 <span className={`text-xs font-light ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>Grass-fed and hormone-free pasture raised.</span>
               </div>
               <div className="flex flex-col gap-1.5">
-                <Clock className={`w-5 h-5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
-                <span className={`font-serif text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Slow Dry-Aged</span>
+                <Clock className={`w-5 h-5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
+                <span className={`font-sans text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Slow Dry-Aged</span>
                 <span className={`text-xs font-light ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>Aged for up to 21 days for premium texture.</span>
               </div>
               <div className="flex flex-col gap-1.5">
-                <Heart className={`w-5 h-5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
-                <span className={`font-serif text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Family Pride</span>
+                <Heart className={`w-5 h-5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
+                <span className={`font-sans text-sm font-semibold ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Family Pride</span>
                 <span className={`text-xs font-light ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>Supporting local agricultural communities.</span>
               </div>
             </div>
@@ -138,9 +138,9 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
             
             {/* Visual floating badge */}
             <div className={`absolute bottom-6 left-6 right-6 border p-5 rounded-none backdrop-blur-xs transition-colors ${
-              darkMode ? "bg-black/95 border-white/10" : "bg-[#1A1A1A]/95 border-[#8B4513]/20"
+              darkMode ? "bg-black/95 border-white/10" : "bg-[#1A1A1A]/95 border-[#800020]/20"
             }`}>
-              <span className={`font-serif text-lg font-normal block mb-1 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>Hendrick & Family</span>
+              <span className={`font-sans text-lg font-normal block mb-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>Hendrick & Family</span>
               <span className="font-mono text-[9px] text-white/50 uppercase tracking-widest block font-bold">5th Generation Ranchers</span>
             </div>
           </div>
@@ -154,10 +154,10 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
           
           {/* Column 1: Contact Details */}
           <div className="flex flex-col gap-6 text-left">
-            <h3 className={`font-serif text-lg font-bold italic ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Ranch Coordinates</h3>
+            <h3 className={`font-sans text-lg font-bold italic ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Ranch Coordinates</h3>
             <div className={`flex flex-col gap-4 font-sans text-xs font-light ${darkMode ? "text-white/70" : "text-[#1A1A1A]/70"}`}>
               <div className="flex gap-3.5 items-start">
-                <MapPin className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                <MapPin className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                 <div>
                   <span className={`font-semibold block ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Location Address:</span>
                   <span>{RANCH_INFO.address}</span>
@@ -165,7 +165,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
               </div>
 
               <div className="flex gap-3.5 items-start">
-                <Phone className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                <Phone className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                 <div>
                   <span className={`font-semibold block ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Direct Ranch Phone:</span>
                   <span>{RANCH_INFO.phone}</span>
@@ -173,12 +173,12 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
               </div>
 
               <div className="flex gap-3.5 items-start">
-                <Mail className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                <Mail className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                 <div>
                   <span className={`font-semibold block ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Official Support Email:</span>
                   <a 
                     href={`mailto:${RANCH_INFO.email}`} 
-                    className={`underline break-all ${darkMode ? "text-[#D4A373] hover:text-white" : "text-[#8B4513] hover:text-[#6F350A]"}`}
+                    className={`underline break-all ${darkMode ? "text-[#FF6347] hover:text-white" : "text-[#800020] hover:text-[#6F350A]"}`}
                   >
                     {RANCH_INFO.email}
                   </a>
@@ -186,14 +186,14 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
               </div>
 
               <div className="flex gap-3.5 items-start">
-                <Info className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4D373]" : "text-[#8B4513]"}`} />
+                <Info className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4D373]" : "text-[#800020]"}`} />
                 <div>
                   <span className={`font-semibold block ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Facebook</span>
                   <a 
                     href={RANCH_INFO.facebook} 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className={`underline block mt-1 text-xs ${darkMode ? "text-[#D4A373] hover:text-white" : "text-[#8B4513] hover:text-[#6F350A]"}`}
+                    className={`underline block mt-1 text-xs ${darkMode ? "text-[#FF6347] hover:text-white" : "text-[#800020] hover:text-[#6F350A]"}`}
                   >
                     Visit our official Facebook page
                   </a>
@@ -204,7 +204,7 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
 
           {/* Column 2: Business & Settlement Information */}
           <div className="flex flex-col gap-6 text-left">
-            <h3 className={`font-serif text-lg font-bold italic ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Business Hours & Settlement</h3>
+            <h3 className={`font-sans text-lg font-bold italic ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Business Hours & Settlement</h3>
             <div className={`grid grid-cols-1 gap-4 font-mono text-xs border p-6 rounded-none font-light shadow-xs transition-colors ${
               darkMode 
                 ? "bg-[#141414] border-white/10 text-white/70" 
@@ -213,10 +213,10 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
               <div>
                 <span className={`block font-sans font-semibold text-sm ${darkMode ? "text-white" : "text-[#1A1A1A]"}`}>Operating Business Hours:</span>
                 <p className="mt-1 text-xs">
-                  <span className={`font-bold ${darkMode ? "text-white/90" : "text-[#1A1A1A]"}`}>Mon-Fri:</span> <span className={`font-bold ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>{RANCH_INFO.businessHours.weekdays}</span>
+                  <span className={`font-bold ${darkMode ? "text-white/90" : "text-[#1A1A1A]"}`}>Mon-Fri:</span> <span className={`font-bold ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>{RANCH_INFO.businessHours.weekdays}</span>
                 </p>
                 <p className="mt-0.5 text-xs">
-                  <span className={`font-bold ${darkMode ? "text-white/90" : "text-[#1A1A1A]"}`}>Saturday:</span> <span className={`font-bold ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>{RANCH_INFO.businessHours.saturday}</span>
+                  <span className={`font-bold ${darkMode ? "text-white/90" : "text-[#1A1A1A]"}`}>Saturday:</span> <span className={`font-bold ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>{RANCH_INFO.businessHours.saturday}</span>
                 </p>
                 <p className="mt-0.5 text-xs">
                   <span className={`font-bold ${darkMode ? "text-white/90" : "text-[#1A1A1A]"}`}>Sunday:</span> <span className="text-red-500 font-bold">{RANCH_INFO.businessHours.sunday}</span>
@@ -239,13 +239,13 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
           <div className="flex gap-6">
             <button 
               onClick={() => onNavigate?.("items")} 
-              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"}`}
+              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"}`}
             >
               BEEF PACKAGES
             </button>
             <button 
               onClick={() => onNavigate?.("calculator")} 
-              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"}`}
+              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"}`}
             >
               SPACE PLANNER
             </button>
@@ -254,13 +254,13 @@ export default function Heritage({ darkMode = false, onNavigate }: HeritageProps
                 setActiveSubTab("anatomy");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }} 
-              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"}`}
+              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"}`}
             >
               ANATOMY GUIDE
             </button>
             <button 
               onClick={() => onNavigate?.("education")} 
-              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#D4A373]" : "hover:text-[#8B4513]"}`}
+              className={`transition-colors cursor-pointer text-[10px] font-mono uppercase tracking-widest ${darkMode ? "hover:text-[#FF6347]" : "hover:text-[#800020]"}`}
             >
               RANCH HOTLINE
             </button>

@@ -421,11 +421,11 @@ export default function ReservationSystem({
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+            darkMode ? "text-[#FF6347]" : "text-[#800020]"
           }`}>
             100% SECURE DIRECT CHECKOUT
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
             Grassfed Order Portal
           </h2>
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
@@ -441,29 +441,29 @@ export default function ReservationSystem({
         {/* CASE 1: Invoice Receipt View after successful checkout */}
         {invoice ? (
           <div className="max-w-3xl mx-auto bg-white border border-[#1A1A1A]/15 p-6 sm:p-10 rounded-none shadow-md relative">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#8B4513]"></div>
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#800020]"></div>
 
             <div className="flex flex-col items-center text-center border-b border-[#1A1A1A]/10 pb-8 mb-8">
               {invoice.status === "paid" ? (
                 <>
-                  <div className="bg-[#8B4513] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
+                  <div className="bg-[#800020] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
                     <CheckCircle className="w-8 h-8" />
                   </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
+                  <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
                     Order Settled Successfully
                   </h3>
                 </>
               ) : (
                 <>
-                  <div className="bg-[#D4A373] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
+                  <div className="bg-[#FF6347] text-white p-4 rounded-full mb-4 shadow-md animate-pulse">
                     <AlertCircle className="w-8 h-8" />
                   </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
+                  <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
                     Awaiting Crypto Deposit
                   </h3>
                 </>
               )}
-              <p className="font-mono text-xs text-[#8B4513] mt-2 tracking-widest uppercase font-bold">
+              <p className="font-mono text-xs text-[#800020] mt-2 tracking-widest uppercase font-bold">
                 INVOICE ID: {invoice.id} · STATUS: {invoice.status.toUpperCase()}
               </p>
               <p className="text-xs text-[#1A1A1A]/40 mt-1 font-sans">
@@ -472,8 +472,8 @@ export default function ReservationSystem({
             </div>
 
             {invoice.status === "pending" && (
-              <div className="mb-8 p-6 bg-[#F8F7F4] dark:bg-white/5 border border-[#8B4513]/20 text-left">
-                <h4 className="font-serif text-lg font-bold mb-3 text-[#8B4513] dark:text-[#D4A373]">Complete Your Payment</h4>
+              <div className="mb-8 p-6 bg-[#F8F7F4] dark:bg-white/5 border border-[#800020]/20 text-left">
+                <h4 className="font-sans text-lg font-bold mb-3 text-[#800020] dark:text-[#FF6347]">Complete Your Payment</h4>
                 <p className="text-xs text-[#1A1A1A]/70 dark:text-white/70 mb-4 leading-relaxed">
                   {invoice.paymentMethod === "card" ? (
                     <>Please complete your transaction in the secure MoonPay window that just opened. Your order will be processed once the <strong className="font-mono">{invoice.cryptoPaidAmount} USDT</strong> arrives in our wallet. If the window did not open or you closed it, please manually transfer the funds to the address below.</>
@@ -482,10 +482,10 @@ export default function ReservationSystem({
                   )}
                 </p>
                 <div className="flex items-center justify-between bg-white dark:bg-[#141414] border border-[#1A1A1A]/10 p-4 mb-4">
-                  <code className="text-xs font-bold text-[#8B4513] dark:text-[#D4A373] tracking-wider break-all">
+                  <code className="text-xs font-bold text-[#800020] dark:text-[#FF6347] tracking-wider break-all">
                     {invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20}
                   </code>
-                  <button type="button" onClick={() => handleCopyAddress(invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20)} className="ml-4 p-2 bg-[#8B4513]/10 hover:bg-[#8B4513]/20 text-[#8B4513] transition-colors rounded cursor-pointer">
+                  <button type="button" onClick={() => handleCopyAddress(invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20)} className="ml-4 p-2 bg-[#800020]/10 hover:bg-[#800020]/20 text-[#800020] transition-colors rounded cursor-pointer">
                     {copiedAddress ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
@@ -503,7 +503,7 @@ export default function ReservationSystem({
                   {invoice.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between items-center p-3 bg-[#F5F4F0] border border-[#1A1A1A]/10 font-sans text-xs">
                       <span className="text-[#1A1A1A]/80 font-normal">
-                        {item.packageName} <span className="font-mono text-[#8B4513] ml-1.5 font-bold">x{item.quantity}</span>
+                        {item.packageName} <span className="font-mono text-[#800020] ml-1.5 font-bold">x{item.quantity}</span>
                       </span>
                       <span className="font-mono text-[#1A1A1A] font-bold">${(item.price * item.quantity).toFixed(2)}</span>
                     </div>
@@ -522,12 +522,12 @@ export default function ReservationSystem({
                   {invoice.trackingFee && (
                     <div className="flex justify-between text-[#1A1A1A]/60">
                       <span>GPS Satellite Tracking Fee:</span>
-                      <span className="text-[#8B4513] font-semibold">${invoice.trackingFee.toFixed(2)}</span>
+                      <span className="text-[#800020] font-semibold">${invoice.trackingFee.toFixed(2)}</span>
                     </div>
                   )}
                    <div className="flex justify-between text-[#1A1A1A] font-bold text-sm border-t border-[#1A1A1A]/10 pt-2.5 mt-1">
                      <span>Total Settled:</span>
-                     <span className="text-[#8B4513]">${invoice.total.toFixed(2)} USD</span>
+                     <span className="text-[#800020]">${invoice.total.toFixed(2)} USD</span>
                    </div>
                    <div className="flex justify-between text-[#1A1A1A]/60 text-[10px] mt-1.5 border-t border-dashed border-[#1A1A1A]/10 pt-1.5">
                      <span>Payment Method:</span>
@@ -556,36 +556,36 @@ export default function ReservationSystem({
                 </span>
                 <div className="bg-[#F5F4F0] border border-[#1A1A1A]/10 p-4 flex flex-col gap-3 font-sans text-xs text-[#1A1A1A]/70">
                   <div className="flex gap-2">
-                    <Users className="w-4 h-4 text-[#8B4513] shrink-0" />
+                    <Users className="w-4 h-4 text-[#800020] shrink-0" />
                     <span><strong className="text-[#1A1A1A]">Recipient:</strong> {invoice.shippingAddress.name}</span>
                   </div>
                   <div className="flex gap-2">
-                    <Mail className="w-4 h-4 text-[#8B4513] shrink-0" />
+                    <Mail className="w-4 h-4 text-[#800020] shrink-0" />
                     <span><strong className="text-[#1A1A1A]">Email:</strong> {invoice.shippingAddress.email}</span>
                   </div>
                   <div className="flex gap-2">
-                    <Phone className="w-4 h-4 text-[#8B4513] shrink-0" />
+                    <Phone className="w-4 h-4 text-[#800020] shrink-0" />
                     <span><strong className="text-[#1A1A1A]">Phone:</strong> {invoice.shippingAddress.phone}</span>
                   </div>
                   <div className="flex gap-2">
-                    <MapPin className="w-4 h-4 text-[#8B4513] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#800020] shrink-0" />
                     <span><strong className="text-[#1A1A1A]">Address:</strong> {invoice.shippingAddress.address}</span>
                   </div>
                 </div>
 
                 {/* Tracking Details & Copy Code Portal */}
-                <div className="mt-4 bg-[#8B4513]/5 border border-[#8B4513]/20 p-4 flex flex-col gap-3 text-xs font-mono leading-relaxed text-[#1A1A1A]">
-                  <span className="font-bold text-[#8B4513] uppercase tracking-wider text-[10px]">
+                <div className="mt-4 bg-[#800020]/5 border border-[#800020]/20 p-4 flex flex-col gap-3 text-xs font-mono leading-relaxed text-[#1A1A1A]">
+                  <span className="font-bold text-[#800020] uppercase tracking-wider text-[10px]">
                     🛰️ SATELLITE COLD-CHAIN TELEMETRY ACTIVE:
                   </span>
                   
-                  <div className="flex flex-col gap-1 bg-white border border-[#8B4513]/10 p-2.5">
+                  <div className="flex flex-col gap-1 bg-white border border-[#800020]/10 p-2.5">
                     <span className="text-[9px] text-[#1A1A1A]/50 uppercase">Your Tracking Reference ID:</span>
                     <div className="flex items-center justify-between gap-2 mt-0.5">
                       <span className="font-bold text-sm tracking-tight text-[#1A1A1A]">{invoice.id}</span>
                       <button
                         onClick={() => handleCopyCode(invoice.id)}
-                        className="px-2 py-1 text-[9px] uppercase tracking-wider font-bold border border-[#8B4513]/30 text-[#8B4513] hover:bg-[#8B4513] hover:text-white transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                        className="px-2 py-1 text-[9px] uppercase tracking-wider font-bold border border-[#800020]/30 text-[#800020] hover:bg-[#800020] hover:text-white transition-all cursor-pointer flex items-center gap-1 shrink-0"
                       >
                         {copied ? (
                           <>
@@ -640,7 +640,7 @@ export default function ReservationSystem({
             {!user ? (
               <div className="max-w-md mx-auto">
                 <div className="mb-6 text-center">
-                  <h3 className="font-serif text-xl font-normal mb-2">Sign In to Save Progress</h3>
+                  <h3 className="font-sans text-xl font-normal mb-2">Sign In to Save Progress</h3>
                   <p className={`font-sans text-xs leading-relaxed ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>
                     Create an account or sign in to save your profile, browse packages, and track orders.
                   </p>
@@ -655,11 +655,11 @@ export default function ReservationSystem({
                   }`}>
                     <button
                       onClick={() => { setAuthTab("signup"); setAuthError(""); }}
-                      className={`flex-1 pb-3 text-center font-serif text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                      className={`flex-1 pb-3 text-center font-sans text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                         authTab === "signup"
                           ? darkMode
-                            ? "border-[#D4A373] text-[#D4A373] font-bold"
-                            : "border-[#8B4513] text-[#8B4513] font-bold"
+                            ? "border-[#FF6347] text-[#FF6347] font-bold"
+                            : "border-[#800020] text-[#800020] font-bold"
                           : darkMode
                             ? "border-transparent text-white/40 hover:text-white"
                             : "border-transparent text-[#1A1A1A]/40 hover:text-[#1A1A1A]"
@@ -669,11 +669,11 @@ export default function ReservationSystem({
                     </button>
                     <button
                       onClick={() => { setAuthTab("login"); setAuthError(""); }}
-                      className={`flex-1 pb-3 text-center font-serif text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                      className={`flex-1 pb-3 text-center font-sans text-xs uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                         authTab === "login"
                           ? darkMode
-                            ? "border-[#D4A373] text-[#D4A373] font-bold"
-                            : "border-[#8B4513] text-[#8B4513] font-bold"
+                            ? "border-[#FF6347] text-[#FF6347] font-bold"
+                            : "border-[#800020] text-[#800020] font-bold"
                           : darkMode
                             ? "border-transparent text-white/40 hover:text-white"
                             : "border-transparent text-[#1A1A1A]/40 hover:text-[#1A1A1A]"
@@ -704,7 +704,7 @@ export default function ReservationSystem({
                             value={authName}
                             onChange={(e) => setAuthName(e.target.value)}
                             placeholder="John Doe"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                         <div>
@@ -718,7 +718,7 @@ export default function ReservationSystem({
                             value={authEmail}
                             onChange={(e) => setAuthEmail(e.target.value)}
                             placeholder="johndoe@example.com"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                       </div>
@@ -732,7 +732,7 @@ export default function ReservationSystem({
                             value={authPhone}
                             onChange={(e) => setAuthPhone(e.target.value)}
                             placeholder="(555) 000-0000"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                         <div>
@@ -743,7 +743,7 @@ export default function ReservationSystem({
                             value={authAddress}
                             onChange={(e) => setAuthAddress(e.target.value)}
                             placeholder="123 Ranch Rd, Sulphur Rock, AR"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                       </div>
@@ -759,14 +759,14 @@ export default function ReservationSystem({
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
                       <button
                         type="submit"
                         className={`w-full mt-2 font-sans font-bold uppercase tracking-widest py-3 text-center transition-colors cursor-pointer text-xs ${
-                          darkMode ? "bg-[#D4A373] text-black hover:bg-white" : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                          darkMode ? "bg-[#FF6347] text-black hover:bg-white" : "bg-[#800020] text-white hover:bg-[#6F350A]"
                         }`}
                       >
                         Register Account
@@ -785,7 +785,7 @@ export default function ReservationSystem({
                           value={authEmail}
                           onChange={(e) => setAuthEmail(e.target.value)}
                           placeholder="johndoe@example.com"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
@@ -800,14 +800,14 @@ export default function ReservationSystem({
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
                       <button
                         type="submit"
                         className={`w-full mt-2 font-sans font-bold uppercase tracking-widest py-3 text-center transition-colors cursor-pointer text-xs ${
-                          darkMode ? "bg-[#D4A373] text-black hover:bg-white" : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                          darkMode ? "bg-[#FF6347] text-black hover:bg-white" : "bg-[#800020] text-white hover:bg-[#6F350A]"
                         }`}
                       >
                         Sign In
@@ -819,7 +819,7 @@ export default function ReservationSystem({
                     <button
                       onClick={onShopRedirect}
                       className={`text-[10px] font-mono uppercase tracking-wider underline hover:opacity-80 transition-opacity cursor-pointer ${
-                        darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                        darkMode ? "text-[#FF6347]" : "text-[#800020]"
                       }`}
                     >
                       Or browse beef packages first
@@ -832,14 +832,14 @@ export default function ReservationSystem({
                 darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
               }`}>
                 <ShoppingCart className={`w-12 h-12 mb-4 animate-pulse ${darkMode ? "text-white/20" : "text-[#1A1A1A]/20"}`} />
-                <h3 className="font-serif text-xl font-normal mb-2">Welcome back, {user.name}</h3>
+                <h3 className="font-sans text-xl font-normal mb-2">Welcome back, {user.name}</h3>
                 <p className={`font-sans text-xs leading-relaxed mb-8 ${darkMode ? "text-white/50" : "text-[#1A1A1A]/50"}`}>
                   Your shopping cart is currently empty. Scroll to our catalog and select a package to begin.
                 </p>
                 <button
                   onClick={onShopRedirect}
                   className={`font-sans font-bold uppercase tracking-widest px-6 py-3 text-[11px] transition-all duration-300 shadow-md cursor-pointer ${
-                    darkMode ? "bg-[#D4A373] text-black hover:bg-white" : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                    darkMode ? "bg-[#FF6347] text-black hover:bg-white" : "bg-[#800020] text-white hover:bg-[#6F350A]"
                   }`}
                 >
                   Browse Beef Packages
@@ -885,11 +885,11 @@ export default function ReservationSystem({
                       </div>
                       
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-serif text-sm font-normal truncate">
+                        <h4 className="font-sans text-sm font-normal truncate">
                           {pkg.name.split(" (")[0]}
                         </h4>
                         <span className={`font-mono text-[10px] font-bold block mt-0.5 ${
-                          darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                          darkMode ? "text-[#FF6347]" : "text-[#800020]"
                         }`}>
                           ${pkg.salePrice.toFixed(2)}
                         </span>
@@ -902,7 +902,7 @@ export default function ReservationSystem({
                         <button
                           onClick={() => onUpdateCartQty(item.packageId, item.quantity - 1)}
                           className={`px-2 py-1 transition-colors font-bold text-xs cursor-pointer ${
-                            darkMode ? "text-white hover:text-[#D4A373]" : "text-[#1A1A1A] hover:text-[#8B4513]"
+                            darkMode ? "text-white hover:text-[#FF6347]" : "text-[#1A1A1A] hover:text-[#800020]"
                           }`}
                         >
                           -
@@ -913,7 +913,7 @@ export default function ReservationSystem({
                         <button
                           onClick={() => onUpdateCartQty(item.packageId, item.quantity + 1)}
                           className={`px-2 py-1 transition-colors font-bold text-xs cursor-pointer ${
-                            darkMode ? "text-white hover:text-[#D4A373]" : "text-[#1A1A1A] hover:text-[#8B4513]"
+                            darkMode ? "text-white hover:text-[#FF6347]" : "text-[#1A1A1A] hover:text-[#800020]"
                           }`}
                         >
                           +
@@ -938,7 +938,7 @@ export default function ReservationSystem({
                 </div>
                 <div className={`flex justify-between ${darkMode ? "text-white/60" : "text-[#1A1A1A]/55"}`}>
                   <span>Refrigerated GPS Tracking Fee:</span>
-                  <span className={`${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"} font-semibold`}>$15.00</span>
+                  <span className={`${darkMode ? "text-[#FF6347]" : "text-[#800020]"} font-semibold`}>$15.00</span>
                 </div>
                 <div className={`flex justify-between font-bold text-sm border-t pt-3.5 mt-1.5 transition-colors ${
                   darkMode 
@@ -946,16 +946,16 @@ export default function ReservationSystem({
                     : "border-[#1A1A1A]/10 text-[#1A1A1A]"
                 }`}>
                   <span>Grand Total:</span>
-                  <span className={darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}>${total.toFixed(2)} USD</span>
+                  <span className={darkMode ? "text-[#FF6347]" : "text-[#800020]"}>${total.toFixed(2)} USD</span>
                 </div>
               </div>
 
               <div className={`mt-6 p-3.5 flex gap-3 items-start text-[11px] font-mono leading-relaxed transition-colors ${
                 darkMode 
-                  ? "bg-[#D4A373]/5 border border-[#D4A373]/15 text-white/70" 
-                  : "bg-[#8B4513]/5 border border-[#8B4513]/10 text-[#1A1A1A]/60"
+                  ? "bg-[#FF6347]/5 border border-[#FF6347]/15 text-white/70" 
+                  : "bg-[#800020]/5 border border-[#800020]/10 text-[#1A1A1A]/60"
               }`}>
-                <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                 <span>
                   All ranch bulk orders are fresh-frozen at our locker, vacuum-sealed, packed inside heavily insulated container chambers with dry ice, and shipped directly to your physical address.
                 </span>
@@ -976,11 +976,11 @@ export default function ReservationSystem({
                   }`}>
                     <button
                       onClick={() => { setAuthTab("signup"); setAuthError(""); }}
-                      className={`flex-1 pb-3 text-center font-serif text-sm uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                      className={`flex-1 pb-3 text-center font-sans text-sm uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                         authTab === "signup"
                           ? darkMode
-                            ? "border-[#D4A373] text-[#D4A373] font-bold"
-                            : "border-[#8B4513] text-[#8B4513] font-bold"
+                            ? "border-[#FF6347] text-[#FF6347] font-bold"
+                            : "border-[#800020] text-[#800020] font-bold"
                           : darkMode
                             ? "border-transparent text-white/40 hover:text-white"
                             : "border-transparent text-[#1A1A1A]/40 hover:text-[#1A1A1A]"
@@ -990,11 +990,11 @@ export default function ReservationSystem({
                     </button>
                     <button
                       onClick={() => { setAuthTab("login"); setAuthError(""); }}
-                      className={`flex-1 pb-3 text-center font-serif text-sm uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
+                      className={`flex-1 pb-3 text-center font-sans text-sm uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                         authTab === "login"
                           ? darkMode
-                            ? "border-[#D4A373] text-[#D4A373] font-bold"
-                            : "border-[#8B4513] text-[#8B4513] font-bold"
+                            ? "border-[#FF6347] text-[#FF6347] font-bold"
+                            : "border-[#800020] text-[#800020] font-bold"
                           : darkMode
                             ? "border-transparent text-white/40 hover:text-white"
                             : "border-transparent text-[#1A1A1A]/40 hover:text-[#1A1A1A]"
@@ -1025,7 +1025,7 @@ export default function ReservationSystem({
                             value={authName}
                             onChange={(e) => setAuthName(e.target.value)}
                             placeholder="John Doe"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                         <div>
@@ -1039,7 +1039,7 @@ export default function ReservationSystem({
                             value={authEmail}
                             onChange={(e) => setAuthEmail(e.target.value)}
                             placeholder="johndoe@example.com"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                       </div>
@@ -1053,7 +1053,7 @@ export default function ReservationSystem({
                             value={authPhone}
                             onChange={(e) => setAuthPhone(e.target.value)}
                             placeholder="+1 (555) 019-2834"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                         <div>
@@ -1064,7 +1064,7 @@ export default function ReservationSystem({
                             value={authPassword}
                             onChange={(e) => setAuthPassword(e.target.value)}
                             placeholder="••••••••"
-                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                            className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                           />
                         </div>
                       </div>
@@ -1077,7 +1077,7 @@ export default function ReservationSystem({
                           value={authAddress}
                           onChange={(e) => setAuthAddress(e.target.value)}
                           placeholder="Street, City, State, ZIP code"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
@@ -1087,7 +1087,7 @@ export default function ReservationSystem({
                           id="rememberMeSignup"
                           checked={rememberMe}
                           onChange={(e) => setRememberMe(e.target.checked)}
-                          className="rounded-none accent-[#8B4513]"
+                          className="rounded-none accent-[#800020]"
                         />
                         <label htmlFor="rememberMeSignup" className="text-[10px] font-mono uppercase tracking-wider text-gray-500 cursor-pointer">
                           Remember my login credentials on this device
@@ -1096,7 +1096,7 @@ export default function ReservationSystem({
 
                       <button
                         type="submit"
-                        className="bg-[#1A1A1A] hover:bg-[#8B4513] text-white font-serif font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
+                        className="bg-[#1A1A1A] hover:bg-[#800020] text-white font-sans font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
                       >
                         Create Account & Proceed
                       </button>
@@ -1114,7 +1114,7 @@ export default function ReservationSystem({
                           value={authEmail}
                           onChange={(e) => setAuthEmail(e.target.value)}
                           placeholder="johndoe@example.com"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
@@ -1129,7 +1129,7 @@ export default function ReservationSystem({
                           value={authPassword}
                           onChange={(e) => setAuthPassword(e.target.value)}
                           placeholder="••••••••"
-                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#8B4513]"
+                          className="w-full bg-[#F8F7F4] border border-[#1A1A1A]/10 px-3 py-2.5 text-[#1A1A1A] focus:outline-none focus:border-[#800020]"
                         />
                       </div>
 
@@ -1139,7 +1139,7 @@ export default function ReservationSystem({
                           id="rememberMeLogin"
                           checked={rememberMe}
                           onChange={(e) => setRememberMe(e.target.checked)}
-                          className="rounded-none accent-[#8B4513]"
+                          className="rounded-none accent-[#800020]"
                         />
                         <label htmlFor="rememberMeLogin" className="text-[10px] font-mono uppercase tracking-wider text-gray-500 cursor-pointer">
                           Remember my login credentials on this device
@@ -1148,7 +1148,7 @@ export default function ReservationSystem({
 
                       <button
                         type="submit"
-                        className="bg-[#1A1A1A] hover:bg-[#8B4513] text-white font-serif font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
+                        className="bg-[#1A1A1A] hover:bg-[#800020] text-white font-sans font-bold uppercase tracking-widest py-3 text-xs mt-2 rounded-none transition-colors cursor-pointer"
                       >
                         Sign In & Proceed
                       </button>
@@ -1169,8 +1169,8 @@ export default function ReservationSystem({
                                 }}
                                 className={`flex items-center justify-between p-2 text-left border transition-all cursor-pointer ${
                                   darkMode 
-                                    ? "bg-white/5 border-white/5 hover:border-[#D4A373]/50 text-white" 
-                                    : "bg-gray-50 border-gray-100 hover:border-[#8B4513]/40 text-[#1A1A1A]"
+                                    ? "bg-white/5 border-white/5 hover:border-[#FF6347]/50 text-white" 
+                                    : "bg-gray-50 border-gray-100 hover:border-[#800020]/40 text-[#1A1A1A]"
                                 }`}
                               >
                                 <div className="flex flex-col">
@@ -1178,7 +1178,7 @@ export default function ReservationSystem({
                                   <span className="text-[9px] opacity-70 font-mono">{acc.email}</span>
                                 </div>
                                 <span className={`text-[8px] font-mono uppercase tracking-wider ${
-                                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                                  darkMode ? "text-[#FF6347]" : "text-[#800020]"
                                 }`}>
                                   Select Account
                                 </span>
@@ -1206,11 +1206,11 @@ export default function ReservationSystem({
                       <div className="flex justify-between items-center border-b pb-3 border-[#1A1A1A]/10 dark:border-white/10">
                         <div className="flex flex-col">
                           <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold ${
-                            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                            darkMode ? "text-[#FF6347]" : "text-[#800020]"
                           }`}>
                             RANCH MEMBER PROFILE LOGGED IN
                           </span>
-                          <h4 className="font-serif text-base font-normal mt-0.5">Welcome back, {user.name}</h4>
+                          <h4 className="font-sans text-base font-normal mt-0.5">Welcome back, {user.name}</h4>
                         </div>
                         <span className="font-mono text-[8px] uppercase tracking-wider px-2 py-0.5 bg-emerald-500/10 text-emerald-500 font-bold border border-emerald-500/20">
                           Secure Session Active
@@ -1228,28 +1228,28 @@ export default function ReservationSystem({
                           darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                         }`}>
                           <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Total weight</span>
-                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.totalWeight} lbs</span>
+                          <span className="font-sans text-base font-bold block mt-0.5">{analytics.totalWeight} lbs</span>
                           <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Premium custom cuts</span>
                         </div>
                         <div className={`p-3 border transition-colors ${
                           darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                         }`}>
                           <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Freezer Space</span>
-                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.freezerCuFt} cu ft</span>
+                          <span className="font-sans text-base font-bold block mt-0.5">{analytics.freezerCuFt} cu ft</span>
                           <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Approx. volume required</span>
                         </div>
                         <div className={`p-3 border transition-colors ${
                           darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                         }`}>
                           <span className="text-[8px] font-mono uppercase tracking-wider text-gray-500 block">Est. Servings</span>
-                          <span className="font-serif text-base font-bold block mt-0.5">{analytics.estServings} meals</span>
+                          <span className="font-sans text-base font-bold block mt-0.5">{analytics.estServings} meals</span>
                           <span className="text-[7px] font-mono text-gray-400 block mt-0.5">Average portion sizes</span>
                         </div>
                         <div className={`p-3 border transition-colors ${
                           darkMode ? "bg-white/5 border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                         }`}>
                           <span className="text-[8px] font-mono uppercase tracking-wider text-emerald-600 block">Bulk Savings</span>
-                          <span className="font-serif text-base font-bold text-emerald-600 block mt-0.5">${analytics.totalSavings} USD</span>
+                          <span className="font-sans text-base font-bold text-emerald-600 block mt-0.5">${analytics.totalSavings} USD</span>
                           <span className="text-[7px] font-mono text-emerald-500 block mt-0.5">VS retail grocery stores</span>
                         </div>
                       </div>
@@ -1266,7 +1266,7 @@ export default function ReservationSystem({
                     darkMode ? "bg-[#141414] border-white/10 text-white" : "bg-white border-[#1A1A1A]/10 text-[#1A1A1A]"
                   }`}>
                     <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block mb-1 transition-colors ${
-                      darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                      darkMode ? "text-[#FF6347]" : "text-[#800020]"
                     }`}>
                       2. Shipping & Physical Delivery Address
                     </span>
@@ -1281,8 +1281,8 @@ export default function ReservationSystem({
                           onChange={(e) => setShippingName(e.target.value)}
                           className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
                             darkMode 
-                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#FF6347]" 
+                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#800020]"
                           }`}
                         />
                       </div>
@@ -1295,8 +1295,8 @@ export default function ReservationSystem({
                           onChange={(e) => setShippingEmail(e.target.value)}
                           className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
                             darkMode 
-                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#FF6347]" 
+                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#800020]"
                           }`}
                         />
                       </div>
@@ -1312,8 +1312,8 @@ export default function ReservationSystem({
                           onChange={(e) => setShippingPhone(e.target.value)}
                           className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
                             darkMode 
-                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#FF6347]" 
+                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#800020]"
                           }`}
                         />
                       </div>
@@ -1326,8 +1326,8 @@ export default function ReservationSystem({
                           onChange={(e) => setShippingAddress(e.target.value)}
                           className={`w-full border px-3 py-2.5 transition-colors focus:outline-none ${
                             darkMode 
-                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#D4A373]" 
-                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#8B4513]"
+                              ? "bg-[#0A0A0A] border-white/10 text-white focus:border-[#FF6347]" 
+                              : "bg-[#F8F7F4] border-[#1A1A1A]/10 text-[#1A1A1A] focus:border-[#800020]"
                           }`}
                         />
                       </div>
@@ -1339,7 +1339,7 @@ export default function ReservationSystem({
                     darkMode ? "bg-[#141414] border-white/10 text-white" : "bg-white border-[#1A1A1A]/10 text-[#1A1A1A]"
                   }`}>
                     <span className={`font-mono text-[9px] uppercase tracking-[0.2em] font-bold block transition-colors ${
-                      darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                      darkMode ? "text-[#FF6347]" : "text-[#800020]"
                     }`}>
                       3. Select Payment Method
                     </span>
@@ -1352,8 +1352,8 @@ export default function ReservationSystem({
                         className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
                           paymentMethod === "card"
                             ? darkMode
-                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
-                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                              ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
+                              : "bg-[#800020]/5 border-[#800020] text-[#800020] font-bold"
                             : darkMode
                               ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
                               : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
@@ -1369,8 +1369,8 @@ export default function ReservationSystem({
                         className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
                           paymentMethod === "btc"
                             ? darkMode
-                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
-                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                              ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
+                              : "bg-[#800020]/5 border-[#800020] text-[#800020] font-bold"
                             : darkMode
                               ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
                               : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
@@ -1386,8 +1386,8 @@ export default function ReservationSystem({
                         className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
                           paymentMethod === "usdt"
                             ? darkMode
-                              ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
-                              : "bg-[#8B4513]/5 border-[#8B4513] text-[#8B4513] font-bold"
+                              ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
+                              : "bg-[#800020]/5 border-[#800020] text-[#800020] font-bold"
                             : darkMode
                               ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
                               : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
@@ -1406,12 +1406,12 @@ export default function ReservationSystem({
                           {/* Secure Card inputs */}
                           <div className={`border p-4 rounded-none font-sans text-xs leading-relaxed flex gap-3.5 items-start transition-colors ${
                             darkMode 
-                              ? "bg-[#D4A373]/5 border-[#D4A373]/20 text-white/90" 
-                              : "bg-[#8B4513]/5 border-[#8B4513]/30 p-4 text-[#1A1A1A]/90"
+                              ? "bg-[#FF6347]/5 border-[#FF6347]/20 text-white/90" 
+                              : "bg-[#800020]/5 border-[#800020]/30 p-4 text-[#1A1A1A]/90"
                           }`}>
-                            <Lock className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                            <Lock className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                             <div>
-                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#1A1A1A]"}`}>SECURE GATEWAY ENCRYPTION</span>
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>SECURE GATEWAY ENCRYPTION</span>
                               Your payment is securely processed and encrypted via our 256-bit pasture-to-plate billing gateway. Your bulk beef share reservation is immediately logged upon card verification and sent to Hendrick's butchering queue for immediate custom preparation.
                             </div>
                           </div>
@@ -1424,12 +1424,12 @@ export default function ReservationSystem({
                           {/* Crypto Payment Panel */}
                           <div className={`border p-4 rounded-none font-sans text-xs leading-relaxed flex gap-3.5 items-start transition-colors ${
                             darkMode 
-                              ? "bg-[#D4A373]/5 border-[#D4A373]/20 text-white/90" 
-                              : "bg-[#8B4513]/5 border-[#8B4513]/30 p-4 text-[#1A1A1A]/90"
+                              ? "bg-[#FF6347]/5 border-[#FF6347]/20 text-white/90" 
+                              : "bg-[#800020]/5 border-[#800020]/30 p-4 text-[#1A1A1A]/90"
                           }`}>
-                            <Coins className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                            <Coins className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                             <div>
-                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#1A1A1A]"}`}>CRYPTOCURRENCY RESERVATION INSTANT SETTLEMENT</span>
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>CRYPTOCURRENCY RESERVATION INSTANT SETTLEMENT</span>
                               Transfer the exact cryptocurrency conversion amount below to our multi-signature cold storage address. Our automated blockchain listener continuously monitors the mempool. As soon as the first confirmation is detected, your bulk beef stock reservation is secured instantly.
                             </div>
                           </div>
@@ -1443,10 +1443,10 @@ export default function ReservationSystem({
                     {/* Final submission block */}
                     <button
                       type="submit"
-                      className={`w-full font-serif font-bold uppercase tracking-widest py-4.5 rounded-none text-xs transition-colors cursor-pointer flex justify-center items-center gap-2 shadow-md mt-2 ${
+                      className={`w-full font-sans font-bold uppercase tracking-widest py-4.5 rounded-none text-xs transition-colors cursor-pointer flex justify-center items-center gap-2 shadow-md mt-2 ${
                         darkMode
-                          ? "bg-[#D4A373] text-black hover:bg-white"
-                          : "bg-[#8B4513] text-white hover:bg-[#6F350A]"
+                          ? "bg-[#FF6347] text-black hover:bg-white"
+                          : "bg-[#800020] text-white hover:bg-[#6F350A]"
                       }`}
                     >
                       <ShieldCheck className="w-4 h-4" />
@@ -1472,14 +1472,14 @@ export default function ReservationSystem({
       
       {validationPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in" onClick={() => setValidationPopup("")}>
-          <div className="bg-white dark:bg-[#141414] border border-[#8B4513]/20 max-w-sm w-full p-6 text-center flex flex-col items-center shadow-2xl relative" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-[#141414] border border-[#800020]/20 max-w-sm w-full p-6 text-center flex flex-col items-center shadow-2xl relative" onClick={e => e.stopPropagation()}>
             <button type="button" className="absolute top-2 right-3 text-2xl text-gray-400 hover:text-black dark:hover:text-white cursor-pointer" onClick={() => setValidationPopup("")}>&times;</button>
-            <AlertCircle className="w-12 h-12 text-[#8B4513] dark:text-[#D4A373] mb-4" />
-            <h3 className="font-serif text-xl mb-2 dark:text-white">Shipping Details Required</h3>
+            <AlertCircle className="w-12 h-12 text-[#800020] dark:text-[#FF6347] mb-4" />
+            <h3 className="font-sans text-xl mb-2 dark:text-white">Shipping Details Required</h3>
             <p className="text-xs font-sans text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
               {validationPopup}
             </p>
-            <button type="button" onClick={() => setValidationPopup("")} className="bg-[#8B4513] hover:bg-[#6F350A] text-white px-8 py-2.5 font-mono text-[10px] tracking-widest uppercase font-bold w-full transition-colors cursor-pointer">
+            <button type="button" onClick={() => setValidationPopup("")} className="bg-[#800020] hover:bg-[#6F350A] text-white px-8 py-2.5 font-mono text-[10px] tracking-widest uppercase font-bold w-full transition-colors cursor-pointer">
               Acknowledge
             </button>
           </div>
@@ -1493,10 +1493,10 @@ export default function ReservationSystem({
             
             {/* Spinning indicator */}
             <div className={`w-12 h-12 border-4 border-dashed rounded-full animate-spin mb-6 ${
-              darkMode ? "border-[#D4A373] border-t-transparent" : "border-[#8B4513] border-t-transparent"
+              darkMode ? "border-[#FF6347] border-t-transparent" : "border-[#800020] border-t-transparent"
             }`}></div>
             
-            <h3 className="font-serif text-xl sm:text-2xl text-white font-normal italic mb-3 tracking-wide animate-pulse">
+            <h3 className="font-sans text-xl sm:text-2xl text-white font-normal italic mb-3 tracking-wide animate-pulse">
               {processingState}
             </h3>
             <p className="text-xs font-sans text-white/50 tracking-wide mb-6">

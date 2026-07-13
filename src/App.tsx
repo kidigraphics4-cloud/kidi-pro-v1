@@ -133,8 +133,8 @@ export default function App() {
   return (
     <div className={`min-h-screen transition-colors duration-300 font-sans antialiased flex flex-col md:flex-row ${
       darkMode 
-        ? "bg-[#0A0A0A] text-white selection:bg-[#D4A373] selection:text-black" 
-        : "bg-[#F8F7F4] text-[#1A1A1A] selection:bg-[#8B4513] selection:text-white"
+        ? "bg-[#0A0A0A] text-white selection:bg-[#FF6347] selection:text-black" 
+        : "bg-[#F8F7F4] text-[#1A1A1A] selection:bg-[#800020] selection:text-white"
     }`}>
       
       {/* --- RESPONSIVE MOBILE TOP BAR --- */}
@@ -202,7 +202,7 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <UserIcon className="w-4 h-4 opacity-60" />
                   <div className="flex flex-col">
-                    <span className="text-sm font-serif font-bold leading-none">{user.name}</span>
+                    <span className="text-sm font-sans font-bold leading-none">{user.name}</span>
                     <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Member Account</span>
                   </div>
                 </div>
@@ -222,7 +222,7 @@ export default function App() {
                 <div className="flex items-center gap-2">
                   <UserIcon className="w-4 h-4 opacity-60" />
                   <div className="flex flex-col">
-                    <span className="text-sm font-serif font-bold leading-none">Guest User</span>
+                    <span className="text-sm font-sans font-bold leading-none">Guest User</span>
                     <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Sign in to save progress</span>
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function App() {
                   className={`px-3 py-3 font-sans flex items-center gap-3.5 border transition-all duration-300 text-left cursor-pointer group relative ${
                     isActive
                       ? darkMode
-                        ? "bg-[#D4A373]/10 border-[#D4A373] text-[#D4A373]"
+                        ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
                         : "bg-[#6b705c]/10 border-[#6b705c] text-[#6b705c] font-bold"
                       : darkMode
                         ? "border-transparent text-white/75 hover:bg-white/5 hover:text-white"
@@ -252,14 +252,14 @@ export default function App() {
                 >
                   <IconComp className="w-4.5 h-4.5 shrink-0 opacity-85" />
                   <div className="flex flex-col">
-                    <span className="text-sm font-serif font-bold leading-none">{item.label}</span>
+                    <span className="text-sm font-sans font-bold leading-none">{item.label}</span>
                     <span className="text-[10px] font-mono uppercase tracking-wider opacity-60 mt-1">{item.subLabel}</span>
                   </div>
                   
                   {/* Subtle selection line */}
                   {isActive && (
                     <div className={`absolute top-0 bottom-0 left-0 w-0.5 ${
-                      darkMode ? "bg-[#D4A373]" : "bg-[#6b705c]"
+                      darkMode ? "bg-[#FF6347]" : "bg-[#6b705c]"
                     }`}></div>
                   )}
                 </button>
@@ -291,7 +291,7 @@ export default function App() {
               onClick={() => setDarkMode(!darkMode)}
               className={`p-2.5 border flex items-center justify-center transition-all cursor-pointer flex-1 ${
                 darkMode 
-                  ? "bg-white/5 border-white/10 hover:bg-white/10 text-[#D4A373]" 
+                  ? "bg-white/5 border-white/10 hover:bg-white/10 text-[#FF6347]" 
                   : "bg-black/5 border-black/10 hover:bg-black/10 text-[#6b705c]"
               }`}
             >
@@ -431,10 +431,10 @@ export default function App() {
       {toast && toast.show && (
         <div className={`fixed bottom-6 right-6 z-[100] px-5 py-3.5 border shadow-xl flex items-center gap-3 animate-fade-in transition-all duration-300 ${
           darkMode 
-            ? "bg-[#141414] border-[#D4A373]/30 text-[#D4A373]" 
-            : "bg-white border-[#8B4513]/30 text-[#8B4513]"
+            ? "bg-[#141414] border-[#FF6347]/30 text-[#FF6347]" 
+            : "bg-white border-[#800020]/30 text-[#800020]"
         }`}>
-          <div className={`w-2 h-2 rounded-full animate-ping ${darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"}`} />
+          <div className={`w-2 h-2 rounded-full animate-ping ${darkMode ? "bg-[#FF6347]" : "bg-[#800020]"}`} />
           <span className="font-mono text-xs uppercase tracking-wider font-bold">
             {toast.message}
           </span>

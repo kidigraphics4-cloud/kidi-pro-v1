@@ -118,11 +118,11 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+            darkMode ? "text-[#FF6347]" : "text-[#800020]"
           }`}>
             PASTURE-TO-PLATE EDUCATION
           </span>
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
             Interactive Cuts & Anatomy Guide
           </h2>
           <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
@@ -154,8 +154,8 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                    className={`w-full text-left p-4 rounded-none border transition-all duration-300 relative overflow-hidden group cursor-pointer ${
                      isSelected
                        ? darkMode
-                         ? "bg-[#141414] border-[#D4A373] shadow-xs"
-                         : "bg-[#F5F4F0] border-[#8B4513] shadow-xs"
+                         ? "bg-[#141414] border-[#FF6347] shadow-xs"
+                         : "bg-[#F5F4F0] border-[#800020] shadow-xs"
                        : darkMode
                          ? "bg-white/5 border-white/5 hover:border-white/20 hover:bg-white/10"
                          : "bg-white border-[#1A1A1A]/10 hover:border-[#1A1A1A]/30 hover:bg-[#F5F4F0]"
@@ -164,16 +164,16 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                   {/* Selected Indicator Bar */}
                   {isSelected && (
                     <div className={`absolute top-0 bottom-0 left-0 w-[3px] transition-colors ${
-                      darkMode ? "bg-[#D4A373]" : "bg-[#8B4513]"
+                      darkMode ? "bg-[#FF6347]" : "bg-[#800020]"
                     }`}></div>
                   )}
 
                   <div className="flex justify-between items-start gap-4">
                     <div>
-                      <h3 className={`font-serif text-base transition-colors ${
+                      <h3 className={`font-sans text-base transition-colors ${
                         isSelected 
-                          ? darkMode ? "text-[#D4A373] font-bold" : "text-[#8B4513] font-bold"
-                          : darkMode ? "text-[#F5F5F0] group-hover:text-[#D4A373]" : "text-[#1A1A1A] group-hover:text-[#8B4513]"
+                          ? darkMode ? "text-[#FF6347] font-bold" : "text-[#800020] font-bold"
+                          : darkMode ? "text-[#F5F5F0] group-hover:text-[#FF6347]" : "text-[#1A1A1A] group-hover:text-[#800020]"
                       }`}>
                         {cut.name}
                       </h3>
@@ -186,8 +186,8 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                     
                     <span className={`font-mono text-[10px] transition-colors font-bold ${
                       isSelected
-                        ? darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
-                        : darkMode ? "text-white/30 group-hover:text-[#D4A373]" : "text-[#1A1A1A]/30 group-hover:text-[#8B4513]"
+                        ? darkMode ? "text-[#FF6347]" : "text-[#800020]"
+                        : darkMode ? "text-white/30 group-hover:text-[#FF6347]" : "text-[#1A1A1A]/30 group-hover:text-[#800020]"
                     }`}>
                       {isSelected ? "[ Selected ]" : "[ View ]"}
                     </span>
@@ -205,7 +205,7 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
           }`}>
             {/* Ambient lighting effect */}
             <div className={`absolute -top-24 -right-24 w-64 h-64 rounded-full blur-3xl pointer-events-none transition-colors ${
-              darkMode ? "bg-[#D4A373]/5" : "bg-[#8B4513]/5"
+              darkMode ? "bg-[#FF6347]/5" : "bg-[#800020]/5"
             }`}></div>
 
             <div>
@@ -213,11 +213,11 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                 darkMode ? "border-white/5" : "border-[#1A1A1A]/10"
               }`}>
                 <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold block mb-1 ${
-                  darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  darkMode ? "text-[#FF6347]" : "text-[#800020]"
                 }`}>
                   PRIMAL BLOCK: {selectedCut.section.toUpperCase()}
                 </span>
-                <h3 className="font-serif text-3xl font-normal italic">
+                <h3 className="font-sans text-3xl font-normal italic">
                   {selectedCut.name}
                 </h3>
               </div>
@@ -250,7 +250,7 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                           key={i}
                           className={`w-3.5 h-3.5 ${
                             i < selectedCut.tenderness 
-                              ? darkMode ? "fill-[#D4A373] text-[#D4A373]" : "fill-[#8B4513] text-[#8B4513]" 
+                              ? darkMode ? "fill-[#FF6347] text-[#FF6347]" : "fill-[#800020] text-[#800020]" 
                               : darkMode ? "text-white/20" : "text-[#D1CFC9]"
                           }`}
                         />
@@ -274,7 +274,7 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                           key={i}
                           className={`w-3.5 h-3.5 ${
                             i < selectedCut.flavorIntensity 
-                              ? darkMode ? "fill-[#D4A373] text-[#D4A373]" : "fill-[#8B4513] text-[#8B4513]" 
+                              ? darkMode ? "fill-[#FF6347] text-[#FF6347]" : "fill-[#800020] text-[#800020]" 
                               : darkMode ? "text-white/20" : "text-[#D1CFC9]"
                           }`}
                         />
@@ -293,8 +293,8 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                   }`}>
                     Recommended Culinary Technique:
                   </span>
-                  <span className={`font-serif text-xs font-bold mt-1 sm:mt-0 ${
-                    darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                  <span className={`font-sans text-xs font-bold mt-1 sm:mt-0 ${
+                    darkMode ? "text-[#FF6347]" : "text-[#800020]"
                   }`}>
                     {selectedCut.bestCook}
                   </span>
@@ -315,19 +315,19 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
                     darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                   }`}>
                     <span className="text-[10px] text-gray-500 block">1/4 Quarter Beef</span>
-                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>{selectedCut.quarterBeefQty}</span>
+                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>{selectedCut.quarterBeefQty}</span>
                   </div>
                   <div className={`border p-2 text-center transition-colors ${
                     darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                   }`}>
                     <span className="text-[10px] text-gray-500 block">1/2 Beef Share</span>
-                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>{selectedCut.halfBeefQty}</span>
+                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>{selectedCut.halfBeefQty}</span>
                   </div>
                   <div className={`border p-2 text-center transition-colors ${
                     darkMode ? "bg-[#0A0A0A] border-white/5" : "bg-[#F8F7F4] border-[#1A1A1A]/5"
                   }`}>
                     <span className="text-[10px] text-gray-500 block">Custom Whole Cow</span>
-                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`}>{selectedCut.wholeBeefQty}</span>
+                    <span className={`font-bold block mt-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>{selectedCut.wholeBeefQty}</span>
                   </div>
                 </div>
               </div>
@@ -335,13 +335,13 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
               {/* Cooking tips callout */}
               <div className={`border-l-2 p-4 flex gap-3.5 items-start transition-colors ${
                 darkMode 
-                  ? "bg-[#D4A373]/5 border-[#D4A373]" 
-                  : "bg-[#8B4513]/5 border-[#8B4513]"
+                  ? "bg-[#FF6347]/5 border-[#FF6347]" 
+                  : "bg-[#800020]/5 border-[#800020]"
               }`}>
-                <Flame className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#D4A373]" : "text-[#8B4513]"}`} />
+                <Flame className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                 <div>
                   <span className={`font-mono text-[9px] uppercase tracking-[0.2em] block mb-1 font-bold ${
-                    darkMode ? "text-[#D4A373]" : "text-[#8B4513]"
+                    darkMode ? "text-[#FF6347]" : "text-[#800020]"
                   }`}>
                     RANCHER'S COOKING ADVICE
                   </span>
@@ -357,10 +357,10 @@ export default function CellarVisualizer({ onShopRedirect, darkMode = false }: C
             {/* CTA action trigger */}
             <button
               onClick={onShopRedirect}
-              className={`w-full flex items-center justify-center gap-2 border py-4.5 rounded-none font-serif font-bold uppercase tracking-widest text-xs transition-all duration-300 cursor-pointer shadow-sm group mt-8 ${
+              className={`w-full flex items-center justify-center gap-2 border py-4.5 rounded-none font-sans font-bold uppercase tracking-widest text-xs transition-all duration-300 cursor-pointer shadow-sm group mt-8 ${
                 darkMode
-                  ? "bg-[#D4A373] text-black border-transparent hover:bg-white"
-                  : "bg-[#1A1A1A] text-white border-[#1A1A1A]/10 hover:bg-[#8B4513] hover:border-transparent"
+                  ? "bg-[#FF6347] text-black border-transparent hover:bg-white"
+                  : "bg-[#1A1A1A] text-white border-[#1A1A1A]/10 hover:bg-[#800020] hover:border-transparent"
               }`}
             >
               <span>Order Package with This Cut</span>
