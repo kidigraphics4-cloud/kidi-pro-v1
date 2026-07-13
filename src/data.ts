@@ -243,7 +243,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "steak"
   },
   "Flank Steak": {
-    image: "/images/single_skirt.png",
+    image: "/images/single_flank.png",
     price: "$15.99/lb Retail Value",
     desc: "Long, thin cut with a prominent grain. Ideal for marinating and quick high-heat searing.",
     calories: "165 kcal",
@@ -362,14 +362,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Fajita Meat": {
-    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_fajita.png",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Fajita Meat Packs (1 lb)": {
-    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_fajita.png",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
@@ -390,14 +390,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Beef Tips": {
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_beef_tips.png",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
     category: "steak"
   },
   "Beef Tips Packs (1 lb)": {
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_beef_tips.png",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
@@ -411,14 +411,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "ground"
   },
   "Ground Beef (80/20)": {
-    image: "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_ground_new.png",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 80% lean pasture beef trimmings. Rich, juicy flavor that elevates any ground recipe.",
     calories: "287 kcal",
     category: "ground"
   },
   "Ground Beef (85/15)": {
-    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_ground_new.png",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 85% lean pasture beef trimmings. Incredibly versatile and clean.",
     calories: "240 kcal",
