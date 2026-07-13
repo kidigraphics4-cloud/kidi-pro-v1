@@ -25,25 +25,15 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
           className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
         />
-        <div className={`absolute inset-0 transition-colors duration-300 ${
-          darkMode 
-            ? "bg-gradient-to-b from-[#0A0A0A]/70 via-[#0A0A0A]/80 to-[#0A0A0A]" 
-            : "bg-gradient-to-b from-[#F8F7F4]/80 via-[#F8F7F4]/90 to-[#F8F7F4]"
-        }`}></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-[#0A0A0A] dark:to-[#0A0A0A]"></div>
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
 
         {/* Top Badge */}
-        <div className={`inline-flex items-center gap-2 px-4 py-2 border mb-8 rounded-none transition-colors ${
-          darkMode 
-            ? "bg-white/5 border-white/10" 
-            : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10"
-        }`}>
-          <Sparkles className={`w-3.5 h-3.5 animate-pulse ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
-          <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold ${
-            darkMode ? "text-[#FF6347]" : "text-[#800020]"
-          }`}>
+        <div className={`inline-flex items-center gap-2 px-4 py-2 border mb-8 rounded-none transition-colors bg-white/5 border-white/10`}>
+          <Sparkles className={`w-3.5 h-3.5 animate-pulse text-[#FF6347]`} />
+          <span className={`font-mono text-[10px] uppercase tracking-[0.2em] font-bold text-[#FF6347]`}>
             100% Traceable Pasture to Plate
           </span>
         </div>
@@ -51,17 +41,13 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
         {/* Breathtaking Heading */}
         <h1 className="font-sans text-5xl sm:text-7xl lg:text-8xl font-normal leading-[0.95] tracking-tighter mb-6 select-none">
           Sustainably Raised <br />
-          <span className={`italic font-normal transition-colors ${
-            darkMode ? "text-[#FF6347]" : "text-[#800020]"
-          }`}>
+          <span className={`italic font-normal transition-colors text-[#FF6347]`}>
             Premium Grass-Fed Beef
           </span>
         </h1>
 
         {/* Elegant Rustic Paragraph */}
-        <p className={`max-w-3xl text-xs sm:text-sm md:text-base font-light tracking-wide leading-relaxed mb-12 transition-colors ${
-          darkMode ? "text-[#F5F5F0]/70" : "text-[#1A1A1A]/70"
-        }`}>
+        <p className={`max-w-3xl text-xs sm:text-sm md:text-base font-light tracking-wide leading-relaxed mb-12 transition-colors text-[#F5F5F0]/80`}>
           Welcome to <span className="font-sans italic">Grassfedbeef supply</span>. 
           Our cattle are pastured on lush, green fields in Sulphur Rock, Arkansas, ensuring they are grass-fed and hormone-free. We produce premium bulk beef shares—1/8, 1/4, 1/2, or Whole cow options—delivered fresh, providing your family with the highest nutritional beef available today.
         </p>
@@ -91,13 +77,9 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
         </div>
 
         {/* Three Columns Key Features */}
-        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl border-t pt-12 text-left transition-colors ${
-          darkMode ? "border-white/10" : "border-[#1A1A1A]/10"
-        }`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-8 w-full max-w-4xl border-t pt-12 text-left transition-colors border-white/20`}>
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${
-              darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"
-            }`}>
+            <div className={`p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]`}>
               <Award className="w-5 h-5" />
             </div>
             <div>
@@ -109,9 +91,7 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
           </div>
 
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${
-              darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"
-            }`}>
+            <div className={`p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]`}>
               <Compass className="w-5 h-5" />
             </div>
             <div>
@@ -123,9 +103,7 @@ export default function Hero({ onShopNow, onFreezerCalc, darkMode = false }: Her
           </div>
 
           <div className="flex gap-4 items-start">
-            <div className={`p-3 border shrink-0 transition-colors ${
-              darkMode ? "bg-white/5 border-white/10 text-[#FF6347]" : "bg-[#1A1A1A]/5 border-[#1A1A1A]/10 text-[#800020]"
-            }`}>
+            <div className={`p-3 border shrink-0 transition-colors bg-white/10 border-white/20 text-[#FF6347]`}>
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
