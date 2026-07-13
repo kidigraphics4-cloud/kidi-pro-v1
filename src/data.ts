@@ -22,7 +22,7 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       "Individually vacuum-sealed, labeled cuts",
       "Ready to stock your freezer for months"
     ],
-    imageUrl: "/images/quarter_beef_pkg_1783816543461.jpg",
+    imageUrl: "/images/quarter_beef_carton.png",
     contents: [
       { name: "Ribeye Steak", amount: "5.5 lbs" },
       { name: "Filet Mignon Steak", amount: "1.75 lbs" },
@@ -95,7 +95,7 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       "Premium selection of retail-ready, vacuum-sealed cuts",
       "Saves up to 35% compared to individual retail purchases"
     ],
-    imageUrl: "/images/retail_eighth_pkg_1783816565687.jpg",
+    imageUrl: "/images/eighth_beef_display.png",
     contents: [
       { name: "Ribeye Steaks", amount: "4 steaks" },
       { name: "NY Strip Steaks", amount: "4 steaks" },
@@ -425,7 +425,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "ground"
   },
   "Picanha (Rump Cap)": {
-    image: "/images/single_sirloin.png",
+    image: "/images/single_picanha.png",
     price: "$19.99/lb Retail Value",
     desc: "Brazilian steakhouse specialty. Boasts a thick, buttery fat cap that melts down beautifully.",
     calories: "260 kcal",
