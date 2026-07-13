@@ -229,49 +229,49 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "steak"
   },
   "Flat Iron Steak": {
-    image: "/images/single_sirloin.png",
+    image: "/images/single_flat_iron.png",
     price: "$18.99/lb Retail Value",
     desc: "Incredibly tender and finely textured with rich, sweet marbling throughout. A rancher's top pick.",
     calories: "200 kcal",
     category: "steak"
   },
   "Flat Iron Steaks": {
-    image: "/images/single_sirloin.png",
+    image: "/images/single_flat_iron.png",
     price: "$18.99/lb Retail Value",
     desc: "Incredibly tender and finely textured with rich, sweet marbling throughout. A rancher's top pick.",
     calories: "200 kcal",
     category: "steak"
   },
   "Flank Steak": {
-    image: "/images/single_nystrip.png",
+    image: "https://images.unsplash.com/photo-1543826071-f925762d08a5?auto=format&fit=crop&w=800&q=80",
     price: "$15.99/lb Retail Value",
     desc: "Long, thin cut with a prominent grain. Ideal for marinating and quick high-heat searing.",
     calories: "165 kcal",
     category: "steak"
   },
   "Skirt Steak": {
-    image: "/images/single_nystrip.png",
+    image: "/images/single_skirt.png",
     price: "$15.99/lb Retail Value",
     desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
     calories: "240 kcal",
     category: "steak"
   },
   "Skirt or Flank Steak": {
-    image: "/images/single_nystrip.png",
+    image: "/images/single_skirt.png",
     price: "$15.99/lb Retail Value",
     desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
     calories: "210 kcal",
     category: "steak"
   },
   "Skirt Steak Packs": {
-    image: "/images/single_nystrip.png",
+    image: "/images/single_skirt.png",
     price: "$15.99/lb Retail Value",
     desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
     calories: "240 kcal",
     category: "steak"
   },
   "Tri Tip Steak": {
-    image: "/images/single_sirloin.png",
+    image: "https://images.unsplash.com/photo-1628198906649-6bb12140bb0d?auto=format&fit=crop&w=800&q=80",
     price: "$17.49/lb Retail Value",
     desc: "A triangle-shaped roast cut from the bottom sirloin, bursting with classic sirloin beef flavor.",
     calories: "190 kcal",
@@ -292,21 +292,21 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Cubed Steak": {
-    image: "/images/single_stew.png",
+    image: "/images/single_cubed.png",
     price: "$11.99/lb Retail Value",
     desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Cubed Steaks": {
-    image: "/images/single_stew.png",
+    image: "/images/single_cubed.png",
     price: "$11.99/lb Retail Value",
     desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Cubed Steak Packs": {
-    image: "/images/single_stew.png",
+    image: "/images/single_cubed.png",
     price: "$11.99/lb Retail Value",
     desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
     calories: "170 kcal",
@@ -348,7 +348,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "roast"
   },
   "Short Ribs": {
-    image: "/images/single_roast.png",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
