@@ -243,7 +243,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "steak"
   },
   "Flank Steak": {
-    image: "https://images.unsplash.com/photo-1543826071-f925762d08a5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_skirt.png",
     price: "$15.99/lb Retail Value",
     desc: "Long, thin cut with a prominent grain. Ideal for marinating and quick high-heat searing.",
     calories: "165 kcal",
@@ -271,7 +271,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "steak"
   },
   "Tri Tip Steak": {
-    image: "https://images.unsplash.com/photo-1628198906649-6bb12140bb0d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/single_sirloin.png",
     price: "$17.49/lb Retail Value",
     desc: "A triangle-shaped roast cut from the bottom sirloin, bursting with classic sirloin beef flavor.",
     calories: "190 kcal",
@@ -334,42 +334,42 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "roast"
   },
   "Sirloin Tip Roast": {
-    image: "https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Sirloin Tip Roasts": {
-    image: "https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Short Ribs": {
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1560781290-7dc94c0f8f4f?auto=format&fit=crop&w=800&q=80",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Short Ribs Packs": {
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1560781290-7dc94c0f8f4f?auto=format&fit=crop&w=800&q=80",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Fajita Meat": {
-    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Fajita Meat Packs (1 lb)": {
-    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
@@ -390,14 +390,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Beef Tips": {
-    image: "https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
     category: "steak"
   },
   "Beef Tips Packs (1 lb)": {
-    image: "https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
@@ -411,14 +411,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "ground"
   },
   "Ground Beef (80/20)": {
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 80% lean pasture beef trimmings. Rich, juicy flavor that elevates any ground recipe.",
     calories: "287 kcal",
     category: "ground"
   },
   "Ground Beef (85/15)": {
-    image: "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 85% lean pasture beef trimmings. Incredibly versatile and clean.",
     calories: "240 kcal",
