@@ -19,6 +19,7 @@ import {
 export default function App() {
   const [activeScreen, setActiveScreen] = useState<string>("items");
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [showExitConfirm, setShowExitConfirm] = useState<boolean>(false);
 
   // State for Dark/Light theme mode toggle
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -66,19 +67,27 @@ export default function App() {
 
   // History Popstate
   useEffect(() => {
+    // When the app mounts, setup the exit_confirm trap
+    if (!window.history.state || !window.history.state.screenId) {
+      window.history.replaceState({ screenId: 'exit_confirm' }, "", "");
+      window.history.pushState({ screenId: 'items' }, "", "#items");
+    }
+
     const handlePopState = (event: PopStateEvent) => {
       if (event.state && event.state.screenId) {
-        setActiveScreen(event.state.screenId);
+        if (event.state.screenId === 'exit_confirm') {
+          // They pressed back from 'items'. Trap it and show popup.
+          setShowExitConfirm(true);
+          window.history.pushState({ screenId: 'items' }, "", "#items");
+        } else {
+          setActiveScreen(event.state.screenId);
+        }
       } else {
         setActiveScreen("items");
       }
     };
-    window.addEventListener("popstate", handlePopState);
-    
-    if (!window.history.state) {
-      window.history.replaceState({ screenId: "items" }, "", "#items");
-    }
 
+    window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
@@ -477,6 +486,41 @@ export default function App() {
           onClick={() => setMobileMenuOpen(false)}
           className="fixed inset-0 z-45 bg-black/50 backdrop-blur-xs md:hidden"
         ></div>
+      )}
+
+      {/* Exit Confirmation Modal */}
+      {showExitConfirm && (
+        <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className={`w-full max-w-sm rounded-xl border p-6 text-center shadow-2xl ${
+            darkMode ? "bg-[#141414] border-white/10 text-white" : "bg-white border-[#800020]/20 text-[#1A1A1A]"
+          }`}>
+            <h3 className="text-xl font-bold mb-3 font-serif">Leave the Ranch?</h3>
+            <p className={`mb-6 text-sm ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
+              Are you sure you want to exit the application?
+            </p>
+            <div className="flex gap-4 justify-center">
+              <button 
+                onClick={() => setShowExitConfirm(false)}
+                className={`flex-1 py-2.5 rounded-lg text-sm font-bold tracking-wider transition-all duration-300 ${
+                  darkMode ? "bg-white/10 hover:bg-white/20 text-white" : "bg-[#800020]/10 hover:bg-[#800020]/20 text-[#800020]"
+                }`}
+              >
+                CANCEL
+              </button>
+              <button 
+                onClick={() => {
+                  setShowExitConfirm(false);
+                  window.history.go(-2);
+                }}
+                className={`flex-1 py-2.5 rounded-lg text-sm font-bold tracking-wider text-white transition-all duration-300 ${
+                  darkMode ? "bg-[#FF6347] hover:bg-[#FF6347]/80" : "bg-[#800020] hover:bg-[#800020]/80"
+                }`}
+              >
+                EXIT
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Floating Elegant Toast Feedback */}

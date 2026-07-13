@@ -327,21 +327,21 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "roast"
   },
   "Rump Roast": {
-    image: "/images/single_roast.png",
+    image: "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=800&q=80",
     price: "$11.49/lb Retail Value",
     desc: "Lean and highly flavorful roast. Ideal for oven-roasting and slicing thin for roast beef sandwiches.",
     calories: "160 kcal",
     category: "roast"
   },
   "Sirloin Tip Roast": {
-    image: "/images/single_roast.png",
+    image: "https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=800&q=80",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Sirloin Tip Roasts": {
-    image: "/images/single_roast.png",
+    image: "https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=800&q=80",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
@@ -355,21 +355,21 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Short Ribs Packs": {
-    image: "/images/single_roast.png",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Fajita Meat": {
-    image: "/images/single_stew.png",
+    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Fajita Meat Packs (1 lb)": {
-    image: "/images/single_stew.png",
+    image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80",
     price: "$12.99/lb Retail Value",
     desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
@@ -390,14 +390,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "slow-cook"
   },
   "Beef Tips": {
-    image: "/images/single_stew.png",
+    image: "https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?auto=format&fit=crop&w=800&q=80",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
     category: "steak"
   },
   "Beef Tips Packs (1 lb)": {
-    image: "/images/single_stew.png",
+    image: "https://images.unsplash.com/photo-1501200291289-c5a76c232e5f?auto=format&fit=crop&w=800&q=80",
     price: "$13.49/lb Retail Value",
     desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
     calories: "190 kcal",
@@ -411,14 +411,14 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "ground"
   },
   "Ground Beef (80/20)": {
-    image: "/images/single_ground.png",
+    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 80% lean pasture beef trimmings. Rich, juicy flavor that elevates any ground recipe.",
     calories: "287 kcal",
     category: "ground"
   },
   "Ground Beef (85/15)": {
-    image: "/images/single_ground.png",
+    image: "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=800&q=80",
     price: "$8.99/lb Retail Value",
     desc: "Signature blend of 85% lean pasture beef trimmings. Incredibly versatile and clean.",
     calories: "240 kcal",
