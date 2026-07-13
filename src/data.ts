@@ -129,7 +129,7 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       "Maximizes your freezer stocking for an entire year",
       "Outstanding bulk-rate cost efficiency"
     ],
-    imageUrl: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1200&q=80",
+    imageUrl: "/images/whole_beef_new.png",
     contents: [
       { name: "Ribeye Steaks", amount: "32 steaks" },
       { name: "NY Strip Steaks", amount: "32 steaks" },

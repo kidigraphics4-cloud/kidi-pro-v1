@@ -332,16 +332,16 @@ export default function App() {
       </aside>
 
       {/* --- MAIN PANEL SCROLLABLE CONTENT VIEW --- */}
-      <main className={`flex-1 min-h-screen p-6 md:p-10 lg:p-12 overflow-y-auto ${
+      <main className={`flex-1 min-h-screen overflow-y-auto ${
         darkMode ? "bg-[#0A0A0A]" : "bg-[#F8F7F4]"
       }`}>
         
         {/* Dynamic content rendering based on active tab screen */}
-        <div className="max-w-6xl mx-auto space-y-12 animate-fade-in">
+        <div className="w-full animate-fade-in">
           
           {/* Premium Share Catalog */}
           {activeScreen === "items" && (
-            <div className="space-y-12 text-left">
+            <div className="w-full text-left">
               <Hero 
                 onShopNow={() => {
                   const el = document.getElementById("shop");
@@ -350,18 +350,20 @@ export default function App() {
                 onFreezerCalc={() => handleNavigate("calculator")}
                 darkMode={darkMode}
               />
-              <RestaurantMenu 
-                onAddToCart={handleAddToCart}
-                onUpdateCartQty={handleUpdateCartQty}
-                cartItems={cartItems}
-                darkMode={darkMode}
-              />
+              <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-12">
+                <RestaurantMenu 
+                  onAddToCart={handleAddToCart}
+                  onUpdateCartQty={handleUpdateCartQty}
+                  cartItems={cartItems}
+                  darkMode={darkMode}
+                />
+              </div>
             </div>
           )}
 
           {/* Freezer Calculator */}
           {activeScreen === "calculator" && (
-            <div className="space-y-6 text-left">
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
               <CutEstimator 
                 onAddToCart={handleAddToCart}
                 cartItems={cartItems}
@@ -372,7 +374,7 @@ export default function App() {
 
           {/* Anatomy Education & Butcher AI Consultation Hotline */}
           {activeScreen === "education" && (
-            <div className="space-y-12 text-left">
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-12 text-left">
               <CellarVisualizer 
                 onShopRedirect={() => handleNavigate("items")}
                 darkMode={darkMode}
@@ -383,7 +385,7 @@ export default function App() {
 
           {/* Checkout, Cart Review, and Secure Direct Payment Screen */}
           {activeScreen === "checkout" && (
-            <div className="space-y-6 text-left">
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
               <ReservationSystem 
                 cartItems={cartItems}
                 onUpdateCartQty={handleUpdateCartQty}
@@ -403,14 +405,14 @@ export default function App() {
 
           {/* Shipping Tracker Screen */}
           {activeScreen === "tracking" && (
-            <div className="space-y-6 text-left">
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
               <ShippingTracker darkMode={darkMode} />
             </div>
           )}
 
           {/* Historic Heritage legacy story */}
           {activeScreen === "history" && (
-            <div className="space-y-6 text-left">
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
               <Heritage darkMode={darkMode} onNavigate={handleNavigate} />
             </div>
           )}
