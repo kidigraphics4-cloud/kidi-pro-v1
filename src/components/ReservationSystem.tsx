@@ -349,28 +349,38 @@ export default function ReservationSystem({
     }
     
     if (paymentMethod === "card") {
-      const transak = new Transak({
-        apiKey: "b567c945-817c-4735-a131-4a57f864cf4c", // public placeholder staging
-        environment: "STAGING",
-        fiatAmount: total,
-        fiatCurrency: "USD",
-        defaultCryptoCurrency: "USDT",
-        network: "tron",
-        walletAddress: MERCHANT_WALLETS.usdt_trc20,
-        email: shippingEmail,
-        themeColor: "#8B4513"
-      });
+      try {
+        // Build the widget URL — @transak/ui-js-sdk requires widgetUrl, not apiKey
+        const params = new URLSearchParams({
+          apiKey: "b567c945-817c-4735-a131-4a57f864cf4c",
+          fiatAmount: String(Math.round(total)),
+          fiatCurrency: "USD",
+          defaultCryptoCurrency: "USDT",
+          network: "tron",
+          walletAddress: MERCHANT_WALLETS.usdt_trc20,
+          email: shippingEmail || "",
+          themeColor: "8B4513",
+          disableWalletAddressForm: "true",
+        });
 
-      transak.init();
+        const widgetUrl = `https://global-stg.transak.com/?${params.toString()}`;
 
-      transak.on(transak.EVENTS.TRANSAK_ORDER_SUCCESSFUL, async (orderData: any) => {
-        transak.close();
-        await finalizeCheckout();
-      });
+        const transak = new Transak({ widgetUrl });
+        transak.init();
 
-      transak.on(transak.EVENTS.TRANSAK_WIDGET_CLOSE, () => {
-        // User closed widget
-      });
+        // Transak.on and Transak.EVENTS are static on the class
+        Transak.on(Transak.EVENTS.TRANSAK_ORDER_SUCCESSFUL, async (_orderData: unknown) => {
+          transak.close();
+          await finalizeCheckout();
+        });
+
+        Transak.on(Transak.EVENTS.TRANSAK_WIDGET_CLOSE, () => {
+          // User closed the Transak widget without completing payment
+        });
+      } catch (err) {
+        console.error("[Transak] Failed to open payment widget:", err);
+        alert("Could not open the card payment widget. Please try a direct crypto payment option or contact support.");
+      }
       return;
     } else {
       let checkoutSteps = [
