@@ -151,8 +151,8 @@ export default function ReservationSystem({
 
   const analytics = getOrderAnalytics();
 
-  // Local Signup handler
-  const handleLocalSignup = (e: React.FormEvent) => {
+  // Backend Signup handler
+  const handleLocalSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
 
@@ -160,42 +160,35 @@ export default function ReservationSystem({
       setAuthError("All fields are required to create an account.");
       return;
     }
-
-    // Get existing users or initialize empty array
-    const existingUsersRaw = localStorage.getItem("ranch_users");
-    const existingUsers = existingUsersRaw ? JSON.parse(existingUsersRaw) : [];
-
-    // Check if user already exists
-    if (existingUsers.some((u: any) => u.email === authEmail)) {
-      setAuthError("An account with this email already exists.");
-      return;
+    
+    try {
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: authName, email: authEmail, phone: authPhone, address: authAddress, password: authPassword })
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        setAuthError(data.error || "Failed to register account.");
+        return;
+      }
+      
+      if (rememberMe) {
+        localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
+      } else {
+        localStorage.removeItem("ranch_remembered_credentials");
+      }
+      
+      onLogin(data.user);
+    } catch (err) {
+      setAuthError("Network error connecting to the server.");
     }
-
-    const newUser: User & { password?: string } = {
-      name: authName,
-      email: authEmail,
-      phone: authPhone,
-      address: authAddress,
-      joinedDate: new Date().toLocaleDateString()
-    };
-
-    // Save user with password locally
-    existingUsers.push({ ...newUser, password: authPassword });
-    localStorage.setItem("ranch_users", JSON.stringify(existingUsers));
-    setSavedAccounts(existingUsers);
-
-    if (rememberMe) {
-      localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
-    } else {
-      localStorage.removeItem("ranch_remembered_credentials");
-    }
-
-    // Sign user in
-    onLogin(newUser);
   };
 
-  // Local Login handler
-  const handleLocalLogin = (e: React.FormEvent) => {
+  // Backend Login handler
+  const handleLocalLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError("");
 
@@ -204,31 +197,30 @@ export default function ReservationSystem({
       return;
     }
 
-    const existingUsersRaw = localStorage.getItem("ranch_users");
-    const existingUsers = existingUsersRaw ? JSON.parse(existingUsersRaw) : [];
-
-    const foundUser = existingUsers.find((u: any) => u.email === authEmail && u.password === authPassword);
-
-    if (!foundUser) {
-      setAuthError("Invalid email or password.");
-      return;
+    try {
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: authEmail, password: authPassword })
+      });
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        setAuthError(data.error || "Invalid email or password.");
+        return;
+      }
+      
+      if (rememberMe) {
+        localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
+      } else {
+        localStorage.removeItem("ranch_remembered_credentials");
+      }
+      
+      onLogin(data.user);
+    } catch (err) {
+      setAuthError("Network error connecting to the server.");
     }
-
-    const activeUser: User = {
-      name: foundUser.name,
-      email: foundUser.email,
-      phone: foundUser.phone,
-      address: foundUser.address,
-      joinedDate: foundUser.joinedDate
-    };
-
-    if (rememberMe) {
-      localStorage.setItem("ranch_remembered_credentials", JSON.stringify({ email: authEmail, password: authPassword }));
-    } else {
-      localStorage.removeItem("ranch_remembered_credentials");
-    }
-
-    onLogin(activeUser);
   };
 
   // Address validation: Enforces a valid, complete delivery home address

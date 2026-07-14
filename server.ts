@@ -1,6 +1,8 @@
 import express from "express";
 import path from "path";
 import dotenv from "dotenv";
+import sqlite3 from "sqlite3";
+import { open } from "sqlite";
 import { GoogleGenAI } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 
@@ -29,7 +31,92 @@ if (apiKey) {
   console.warn("Warning: GEMINI_API_KEY is missing. AI Butcher assistant will run in mock mode.");
 }
 
+
+// Initialize SQLite Database
+let db: any;
+async function setupDatabase() {
+  db = await open({
+    filename: path.join(process.cwd(), "ranch_database.sqlite"),
+    driver: sqlite3.Database
+  });
+
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT UNIQUE NOT NULL,
+      phone TEXT NOT NULL,
+      address TEXT NOT NULL,
+      password TEXT NOT NULL,
+      joinedDate TEXT NOT NULL
+    )
+  `);
+  console.log("Miniature SQLite database initialized successfully!");
+}
+setupDatabase().catch(console.error);
+
+
 // API Routes
+
+// Authentication Endpoints
+app.post("/api/register", async (req, res) => {
+  try {
+    const { name, email, phone, address, password } = req.body;
+    if (!name || !email || !phone || !address || !password) {
+       res.status(400).json({ error: "All fields are required." });
+       return;
+    }
+    const joinedDate = new Date().toLocaleDateString();
+    
+    // Check if user exists
+    const existing = await db.get("SELECT * FROM users WHERE email = ?", [email]);
+    if (existing) {
+       res.status(400).json({ error: "An account with this email already exists." });
+       return;
+    }
+
+    await db.run(
+      "INSERT INTO users (name, email, phone, address, password, joinedDate) VALUES (?, ?, ?, ?, ?, ?)",
+      [name, email, phone, address, password, joinedDate]
+    );
+
+    const newUser = { name, email, phone, address, joinedDate };
+    res.json({ success: true, user: newUser });
+  } catch (error: any) {
+    console.error("Database error during register:", error);
+    res.status(500).json({ error: "Internal server error." });
+  }
+});
+
+app.post("/api/login", async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+       res.status(400).json({ error: "Email and password are required." });
+       return;
+    }
+
+    const user = await db.get("SELECT * FROM users WHERE email = ? AND password = ?", [email, password]);
+    if (!user) {
+       res.status(400).json({ error: "Invalid email or password." });
+       return;
+    }
+
+    const activeUser = {
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      address: user.address,
+      joinedDate: user.joinedDate
+    };
+    res.json({ success: true, user: activeUser });
+  } catch (error: any) {
+    console.error("Database error during login:", error);
+    res.status(500).json({ error: "Internal server error." });
+  }
+});
+
+
 app.post("/api/gemini/generate", async (req, res) => {
   try {
     const { message, history } = req.body;
