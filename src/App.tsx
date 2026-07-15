@@ -10,6 +10,7 @@ import Heritage from "./components/Heritage";
 import ShippingTracker from "./components/ShippingTracker";
 import { CartItem, User } from "./types";
 import BrandLogo from "./components/BrandLogo";
+import Footer from "./components/Footer";
 import { 
   ShoppingCart, Menu, X, Landmark, Compass, Calculator, 
   Sparkles, ShieldCheck, Sun, Moon, LogOut, User as UserIcon,
@@ -477,6 +478,8 @@ export default function App() {
           )}
 
         </div>
+
+        <Footer darkMode={darkMode} />
 
       </main>
 
