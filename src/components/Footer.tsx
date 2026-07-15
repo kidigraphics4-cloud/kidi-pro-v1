@@ -11,8 +11,8 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
   return (
     <footer className={`mt-20 py-12 px-6 md:px-12 border-t ${
       darkMode 
-        ? "bg-[#0A0A0A] border-white/10 text-white/70" 
-        : "bg-[#F8F7F4] border-[#1c1c1a]/10 text-[#1c1c1a]/70"
+        ? "bg-[#141512] border-white/10 text-white/70" 
+        : "bg-[#e2e4dd] border-[#6b705c]/20 text-[#2d3029]/80"
     }`}>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
         
@@ -24,12 +24,12 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
           </p>
           <div className="flex items-center gap-4 pt-2">
             <a href="#" className={`p-2 rounded-full border transition-colors flex items-center justify-center ${
-              darkMode ? "border-white/20 hover:bg-white/10 text-white" : "border-black/20 hover:bg-black/5 text-black"
+              darkMode ? "border-white/20 hover:bg-white/10 text-white" : "border-[#6b705c]/20 hover:bg-[#6b705c]/10 text-[#2d3029]"
             }`}>
               <Facebook className="w-4 h-4" />
             </a>
             <a href="https://vt.tiktok.com/ZSXByfB6C/" target="_blank" rel="noopener noreferrer" className={`p-2 rounded-full border transition-colors flex items-center justify-center ${
-              darkMode ? "border-white/20 hover:bg-white/10 text-white" : "border-black/20 hover:bg-black/5 text-black"
+              darkMode ? "border-white/20 hover:bg-white/10 text-white" : "border-[#6b705c]/20 hover:bg-[#6b705c]/10 text-[#2d3029]"
             }`}>
               <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" className="w-4 h-4">
                 <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/>
@@ -40,7 +40,7 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
 
         {/* Quick Links */}
         <div className="space-y-4">
-          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-black"}`}>
+          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-[#2d3029]"}`}>
             Explore
           </h4>
           <ul className="space-y-2 text-sm">
@@ -54,7 +54,7 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
 
         {/* Support */}
         <div className="space-y-4">
-          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-black"}`}>
+          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-[#2d3029]"}`}>
             Support
           </h4>
           <ul className="space-y-2 text-sm">
@@ -68,7 +68,7 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
 
         {/* Contact */}
         <div className="space-y-4">
-          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-black"}`}>
+          <h4 className={`font-mono text-xs font-bold uppercase tracking-widest ${darkMode ? "text-white" : "text-[#2d3029]"}`}>
             Contact
           </h4>
           <ul className="space-y-3 text-sm">
@@ -90,7 +90,7 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
       </div>
 
       <div className={`max-w-6xl mx-auto mt-12 pt-6 border-t flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-widest opacity-60 ${
-        darkMode ? "border-white/10" : "border-black/10"
+        darkMode ? "border-white/10" : "border-[#6b705c]/20"
       }`}>
         <p>&copy; {new Date().getFullYear()} Ranch Heritage. All rights reserved.</p>
         <p>Premium Quality, Ethically Raised</p>
