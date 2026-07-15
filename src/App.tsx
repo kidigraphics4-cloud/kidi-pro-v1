@@ -11,6 +11,7 @@ import ShippingTracker from "./components/ShippingTracker";
 import { CartItem, User } from "./types";
 import BrandLogo from "./components/BrandLogo";
 import Footer from "./components/Footer";
+import { FAQ, ShippingPolicy, ReturnsRefunds, PrivacyPolicy, TermsOfService } from "./components/LegalPages";
 import { 
   ShoppingCart, Menu, X, Landmark, Compass, Calculator, 
   Sparkles, ShieldCheck, Sun, Moon, LogOut, User as UserIcon,
@@ -477,9 +478,41 @@ export default function App() {
             </div>
           )}
 
+          {/* Support / Legal Pages */}
+          {activeScreen === "faq" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <FAQ darkMode={darkMode} />
+            </div>
+          )}
+          {activeScreen === "shipping" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <ShippingPolicy darkMode={darkMode} />
+            </div>
+          )}
+          {activeScreen === "returns" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <ReturnsRefunds darkMode={darkMode} />
+            </div>
+          )}
+          {activeScreen === "privacy" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <PrivacyPolicy darkMode={darkMode} />
+            </div>
+          )}
+          {activeScreen === "terms" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <TermsOfService darkMode={darkMode} />
+            </div>
+          )}
+
         </div>
 
-        <Footer darkMode={darkMode} />
+        <Footer darkMode={darkMode} onNavigate={handleNavigate} />
 
       </main>
 

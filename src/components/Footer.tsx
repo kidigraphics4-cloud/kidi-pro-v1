@@ -4,9 +4,10 @@ import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react"
 
 interface FooterProps {
   darkMode: boolean;
+  onNavigate: (screen: string) => void;
 }
 
-export default function Footer({ darkMode }: FooterProps) {
+export default function Footer({ darkMode, onNavigate }: FooterProps) {
   return (
     <footer className={`mt-20 py-12 px-6 md:px-12 border-t ${
       darkMode 
@@ -46,11 +47,11 @@ export default function Footer({ darkMode }: FooterProps) {
             Explore
           </h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="#items" className="hover:underline transition-all">Premium Shares</a></li>
-            <li><a href="#calculator" className="hover:underline transition-all">Freezer Space</a></li>
-            <li><a href="#education" className="hover:underline transition-all">Butcher Advice</a></li>
-            <li><a href="#tracking" className="hover:underline transition-all">Order Tracking</a></li>
-            <li><a href="#history" className="hover:underline transition-all">Our Heritage</a></li>
+            <li><button onClick={() => onNavigate('items')} className="hover:underline transition-all">Premium Shares</button></li>
+            <li><button onClick={() => onNavigate('calculator')} className="hover:underline transition-all">Freezer Space</button></li>
+            <li><button onClick={() => onNavigate('education')} className="hover:underline transition-all">Butcher Advice</button></li>
+            <li><button onClick={() => onNavigate('tracking')} className="hover:underline transition-all">Order Tracking</button></li>
+            <li><button onClick={() => onNavigate('history')} className="hover:underline transition-all">Our Heritage</button></li>
           </ul>
         </div>
 
@@ -60,11 +61,11 @@ export default function Footer({ darkMode }: FooterProps) {
             Support
           </h4>
           <ul className="space-y-2 text-sm">
-            <li><a href="#" className="hover:underline transition-all">FAQ</a></li>
-            <li><a href="#" className="hover:underline transition-all">Shipping Policy</a></li>
-            <li><a href="#" className="hover:underline transition-all">Returns & Refunds</a></li>
-            <li><a href="#" className="hover:underline transition-all">Privacy Policy</a></li>
-            <li><a href="#" className="hover:underline transition-all">Terms of Service</a></li>
+            <li><button onClick={() => onNavigate('faq')} className="hover:underline transition-all">FAQ</button></li>
+            <li><button onClick={() => onNavigate('shipping')} className="hover:underline transition-all">Shipping Policy</button></li>
+            <li><button onClick={() => onNavigate('returns')} className="hover:underline transition-all">Returns & Refunds</button></li>
+            <li><button onClick={() => onNavigate('privacy')} className="hover:underline transition-all">Privacy Policy</button></li>
+            <li><button onClick={() => onNavigate('terms')} className="hover:underline transition-all">Terms of Service</button></li>
           </ul>
         </div>
 
