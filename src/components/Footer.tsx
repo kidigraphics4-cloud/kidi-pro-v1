@@ -74,15 +74,15 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3">
               <MapPin className="w-4 h-4 shrink-0 mt-0.5 opacity-70" />
-              <span>1888 Heritage Way<br/>Sulphur Rock, AR 72579</span>
+              <span>N Main St<br/>Sulphur Rock, AR 72579</span>
             </li>
             <li className="flex items-center gap-3">
               <Phone className="w-4 h-4 shrink-0 opacity-70" />
-              <span>(555) 867-5309</span>
+              <span>+16178585413</span>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="w-4 h-4 shrink-0 opacity-70" />
-              <span>hello@ranchheritage.com</span>
+              <span>grassfedbeefsupply@gmail.com</span>
             </li>
           </ul>
         </div>
