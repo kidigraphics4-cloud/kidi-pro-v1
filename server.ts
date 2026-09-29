@@ -253,6 +253,39 @@ async function setupDatabase() {
     )
   `);
 
+  // Account activity was added after the first release, so these columns are
+  // added to databases created before they existed. Each ALTER throws once the
+  // column is present, which is the expected steady state.
+  const userColumnMigrations = [
+    "ALTER TABLE users ADD COLUMN signup_ip TEXT",
+    "ALTER TABLE users ADD COLUMN last_login_ip TEXT",
+    "ALTER TABLE users ADD COLUMN last_login_at TEXT",
+    "ALTER TABLE users ADD COLUMN login_count INTEGER NOT NULL DEFAULT 0",
+  ];
+  for (const migration of userColumnMigrations) {
+    try {
+      await db.exec(migration);
+    } catch {
+      // Column already present.
+    }
+  }
+
+  // One row per registration/login, so staff can see who signed in, from which
+  // IP, and with which client. ended_at stays NULL when no logout was recorded.
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS user_sessions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      session_id TEXT UNIQUE NOT NULL,
+      user_id INTEGER,
+      email TEXT NOT NULL,
+      ip TEXT,
+      user_agent TEXT,
+      started_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      ended_at TEXT
+    )
+  `);
+
   // Orders live server-side so that manual payment verification and manual
   // shipping updates survive a cleared browser, and so a customer cannot
   // fabricate an order or mark one as paid.
@@ -300,6 +333,8 @@ async function setupDatabase() {
     CREATE INDEX IF NOT EXISTS idx_orders_status ON orders (status);
     CREATE INDEX IF NOT EXISTS idx_orders_created ON orders (created_at);
     CREATE INDEX IF NOT EXISTS idx_order_events_invoice ON order_events (invoice_id);
+    CREATE INDEX IF NOT EXISTS idx_user_sessions_email ON user_sessions (email);
+    CREATE INDEX IF NOT EXISTS idx_user_sessions_started ON user_sessions (started_at);
   `);
 
   // Lightweight migration: the MoonPay transaction reference was added after the
@@ -314,6 +349,50 @@ async function setupDatabase() {
 }
 
 
+// ---------------------------------------------------------------------------
+// Customer accounts & login sessions
+// ---------------------------------------------------------------------------
+// Staff asked to see who opened an account and when/from where they signed in,
+// so every registration and login is recorded as a session with its IP and
+// client. An IP is only as trustworthy as the deployment: behind a proxy
+// without TRUST_PROXY set, req.ip is the proxy's own address. The staff API
+// therefore reports whether TRUST_PROXY is configured so the portal can warn
+// instead of quietly showing misleading addresses.
+
+function clientUserAgent(req: express.Request): string {
+  return cleanText(req.get("user-agent"), 300);
+}
+
+/** Records a login/registration session and returns its id. */
+async function startSession(userId: number | null, email: string, req: express.Request): Promise<string> {
+  const sessionId = crypto.randomUUID();
+  const now = new Date().toISOString();
+  await db.run(
+    "INSERT INTO user_sessions (session_id, user_id, email, ip, user_agent, started_at, last_seen_at, ended_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
+    [sessionId, userId, email, requestClientIp(req) || null, clientUserAgent(req) || null, now, now]
+  );
+  return sessionId;
+}
+
+/** Column list for account reads - deliberately excludes the password. */
+const USER_COLUMNS =
+  "id, name, email, phone, address, joinedDate, signup_ip, last_login_ip, last_login_at, login_count";
+
+function toAdminUser(row: any) {
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    address: row.address,
+    joinedDate: row.joinedDate,
+    signupIp: row.signup_ip ?? null,
+    lastLoginIp: row.last_login_ip ?? null,
+    lastLoginAt: row.last_login_at ?? null,
+    loginCount: row.login_count ?? 0,
+  };
+}
+
 // API Routes
 
 // Authentication Endpoints
@@ -327,19 +406,25 @@ app.post("/api/register", async (req, res) => {
     const joinedDate = new Date().toLocaleDateString();
     
     // Check if user exists
-    const existing = await db.get("SELECT * FROM users WHERE email = ?", [email]);
+    const existing = await db.get("SELECT id FROM users WHERE email = ?", [email]);
     if (existing) {
        res.status(400).json({ error: "An account with this email already exists." });
        return;
     }
 
-    await db.run(
-      "INSERT INTO users (name, email, phone, address, password, joinedDate) VALUES (?, ?, ?, ?, ?, ?)",
-      [name, email, phone, address, password, joinedDate]
+    const ip = requestClientIp(req) || null;
+    const now = new Date().toISOString();
+
+    // Registering signs the customer in, so it counts as their first session.
+    const inserted = await db.run(
+      "INSERT INTO users (name, email, phone, address, password, joinedDate, signup_ip, last_login_ip, last_login_at, login_count) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)",
+      [name, email, phone, address, password, joinedDate, ip, ip, now]
     );
 
+    const sessionId = await startSession(inserted.lastID ?? null, email, req);
+
     const newUser = { name, email, phone, address, joinedDate };
-    res.json({ success: true, user: newUser });
+    res.json({ success: true, user: { ...newUser, sessionId } });
   } catch (error: any) {
     console.error("Database error during register:", error);
     res.status(500).json({ error: "Internal server error." });
@@ -360,6 +445,15 @@ app.post("/api/login", async (req, res) => {
        return;
     }
 
+    const ip = requestClientIp(req) || null;
+    const now = new Date().toISOString();
+    await db.run(
+      "UPDATE users SET last_login_ip = ?, last_login_at = ?, login_count = COALESCE(login_count, 0) + 1 WHERE id = ?",
+      [ip, now, user.id]
+    );
+
+    const sessionId = await startSession(user.id ?? null, user.email, req);
+
     const activeUser = {
       name: user.name,
       email: user.email,
@@ -367,9 +461,28 @@ app.post("/api/login", async (req, res) => {
       address: user.address,
       joinedDate: user.joinedDate
     };
-    res.json({ success: true, user: activeUser });
+    res.json({ success: true, user: { ...activeUser, sessionId } });
   } catch (error: any) {
     console.error("Database error during login:", error);
+    res.status(500).json({ error: "Internal server error." });
+  }
+});
+
+// Closes a session so the staff view can tell an ended session from one that
+// simply had no logout recorded. Anonymous, and safe to call more than once.
+app.post("/api/logout", publicWriteLimiter, async (req, res) => {
+  try {
+    const sessionId = cleanText(req.body?.sessionId, 80);
+    if (sessionId) {
+      const now = new Date().toISOString();
+      await db.run(
+        "UPDATE user_sessions SET ended_at = ?, last_seen_at = ? WHERE session_id = ? AND ended_at IS NULL",
+        [now, now, sessionId]
+      );
+    }
+    res.json({ success: true });
+  } catch (error: any) {
+    console.error("Database error during logout:", error);
     res.status(500).json({ error: "Internal server error." });
   }
 });
@@ -917,6 +1030,61 @@ app.get("/api/admin/orders", requireAdmin, async (req, res) => {
   } catch (error: any) {
     console.error("Error listing orders:", error);
     res.status(500).json({ error: "Internal server error while listing orders." });
+  }
+});
+
+// Staff view of customer accounts and their login sessions. Passwords are never
+// selected, so they cannot leak into the response.
+app.get("/api/admin/users", requireAdmin, async (req, res) => {
+  try {
+    const rows = await db.all(`SELECT ${USER_COLUMNS} FROM users ORDER BY id DESC LIMIT 300`);
+    const sessionRows = await db.all(
+      "SELECT session_id, user_id, email, ip, user_agent, started_at, last_seen_at, ended_at FROM user_sessions ORDER BY id DESC LIMIT 1500"
+    );
+
+    // Keep the most recent 10 sessions per account.
+    const sessionsByEmail = new Map<string, any[]>();
+    for (const s of sessionRows) {
+      const key = String(s.email || "").toLowerCase();
+      const list = sessionsByEmail.get(key) || [];
+      if (list.length < 10) {
+        list.push({
+          sessionId: s.session_id,
+          ip: s.ip ?? null,
+          userAgent: s.user_agent ?? null,
+          startedAt: s.started_at,
+          lastSeenAt: s.last_seen_at,
+          endedAt: s.ended_at ?? null,
+        });
+        sessionsByEmail.set(key, list);
+      }
+    }
+
+    const sinceUtc = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const usersCount = await db.get("SELECT COUNT(*) AS n FROM users");
+    const sessions24h = await db.get("SELECT COUNT(*) AS n FROM user_sessions WHERE started_at >= ?", [sinceUtc]);
+    const openSessions = await db.get("SELECT COUNT(*) AS n FROM user_sessions WHERE ended_at IS NULL");
+    const totalSessions = await db.get("SELECT COUNT(*) AS n FROM user_sessions");
+
+    res.json({
+      success: true,
+      counts: {
+        users: usersCount?.n ?? 0,
+        sessions24h: sessions24h?.n ?? 0,
+        openSessions: openSessions?.n ?? 0,
+        totalSessions: totalSessions?.n ?? 0,
+      },
+      // Without TRUST_PROXY the recorded IP is the reverse proxy's, not the
+      // customer's - the portal shows a warning rather than pretending.
+      trustProxyConfigured: Boolean(process.env.TRUST_PROXY),
+      users: rows.map((row: any) => ({
+        ...toAdminUser(row),
+        sessions: sessionsByEmail.get(String(row.email || "").toLowerCase()) || [],
+      })),
+    });
+  } catch (error: any) {
+    console.error("Error listing customer accounts:", error);
+    res.status(500).json({ error: "Internal server error while listing accounts." });
   }
 });
 

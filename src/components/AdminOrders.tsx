@@ -12,8 +12,10 @@ import {
   Package,
   XCircle,
   LogOut,
-  Clock
+  Clock,
+  Users
 } from "lucide-react";
+import AdminUsers from "./AdminUsers";
 import {
   ORDER_STATUS_LABELS,
   ORDER_STATUS_DESCRIPTIONS,
@@ -74,6 +76,7 @@ const toneClasses: Record<string, string> = {
 
 export default function AdminOrders({ darkMode = false }: AdminOrdersProps) {
   const [token, setToken] = useState<string>(() => sessionStorage.getItem(TOKEN_KEY) || "");
+  const [tab, setTab] = useState<"orders" | "users">("orders");
   const [tokenInput, setTokenInput] = useState("");
   const [orders, setOrders] = useState<ServerOrder[]>([]);
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -141,13 +144,13 @@ export default function AdminOrders({ darkMode = false }: AdminOrdersProps) {
     []
   );
 
-  // Initial load + 30s auto-refresh while signed in.
+  // Only poll the order queue while it is the tab on screen.
   useEffect(() => {
-    if (!token) return;
+    if (!token || tab !== "orders") return;
     loadOrders(token);
     const interval = setInterval(() => loadOrders(token), 30_000);
     return () => clearInterval(interval);
-  }, [token, loadOrders]);
+  }, [token, tab, loadOrders]);
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -310,9 +313,61 @@ export default function AdminOrders({ darkMode = false }: AdminOrdersProps) {
     );
   }
 
+  // ---------------------------------------------------------------- tabs
+  const renderTabs = () => (
+    <div className="flex flex-wrap gap-2">
+      {[
+        { id: "orders" as const, label: `Orders${queueCount > 0 ? ` (${queueCount})` : ""}`, icon: Package },
+        { id: "users" as const, label: "Customer accounts", icon: Users },
+      ].map((entry) => {
+        const Icon = entry.icon;
+        const active = tab === entry.id;
+        return (
+          <button
+            key={entry.id}
+            type="button"
+            onClick={() => setTab(entry.id)}
+            className={`flex items-center gap-2 px-4 py-2.5 border font-mono text-[10px] font-bold uppercase tracking-widest transition-colors ${
+              active
+                ? darkMode
+                  ? "bg-[#FF6347]/15 border-[#FF6347] text-[#FF6347]"
+                  : "bg-[#800020]/10 border-[#800020] text-[#800020]"
+                : darkMode
+                  ? "border-white/10 text-white/60 hover:text-white"
+                  : "border-[#1A1A1A]/10 text-[#1A1A1A]/60 hover:text-[#1A1A1A]"
+            }`}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            {entry.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  /** The server rejected the token while loading accounts: sign out cleanly. */
+  const handleUnauthorized = (message: string) => {
+    sessionStorage.removeItem(TOKEN_KEY);
+    setToken("");
+    setOrders([]);
+    setCounts({});
+    setError(message);
+  };
+
+  // ---------------------------------------------------------------- accounts
+  if (tab === "users") {
+    return (
+      <div className="space-y-5">
+        {renderTabs()}
+        <AdminUsers token={token} darkMode={darkMode} onUnauthorized={handleUnauthorized} />
+      </div>
+    );
+  }
+
   // ---------------------------------------------------------------- portal
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      {renderTabs()}
       <div className={`border p-6 sm:p-8 shadow-sm ${card}`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

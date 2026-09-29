@@ -166,11 +166,25 @@ export default function App() {
   const handleLogin = (userData: User) => {
     setUser(userData);
     localStorage.setItem("ranch_logged_user", JSON.stringify(userData));
+    // Remember which server-side session this device opened so logging out can
+    // close it (staff can then tell an ended session from an unclosed one).
+    if (userData.sessionId) {
+      localStorage.setItem("ranch_session_id", userData.sessionId);
+    }
     // Direct checkout or profile dashboard
     handleNavigate("checkout");
   };
 
   const handleLogout = () => {
+    const sessionId = localStorage.getItem("ranch_session_id");
+    if (sessionId) {
+      fetch("/api/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId })
+      }).catch((err) => console.error("Could not close the login session:", err));
+      localStorage.removeItem("ranch_session_id");
+    }
     setUser(null);
     localStorage.removeItem("ranch_logged_user");
   };

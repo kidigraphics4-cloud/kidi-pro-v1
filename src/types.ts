@@ -30,6 +30,8 @@ export interface User {
   phone: string;
   address: string;
   joinedDate: string;
+  /** Login session id issued by the server (used to close the session on logout). */
+  sessionId?: string;
 }
 
 export interface Message {
@@ -165,4 +167,37 @@ export interface PaymentConfig {
     usdt: string;
     doge: string;
   };
+}
+
+/** One recorded sign-in (registration counts as the first session). */
+export interface UserSession {
+  sessionId: string;
+  ip: string | null;
+  userAgent: string | null;
+  startedAt: string;
+  lastSeenAt: string;
+  /** NULL when no logout was recorded - not proof the session is still open. */
+  endedAt: string | null;
+}
+
+/** A customer account as shown to ranch staff. Passwords are never sent. */
+export interface AdminUser {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  joinedDate: string;
+  signupIp: string | null;
+  lastLoginIp: string | null;
+  lastLoginAt: string | null;
+  loginCount: number;
+  sessions: UserSession[];
+}
+
+export interface AdminUserCounts {
+  users: number;
+  sessions24h: number;
+  openSessions: number;
+  totalSessions: number;
 }

@@ -68,6 +68,32 @@ MoonPay quotes; and MoonPay documents the signed customer-IP hash
 controls - enable it only once `TRUST_PROXY` matches your deployment, because a
 mismatched hash stops the widget from loading.
 
+**Customer accounts & sign-in history**
+
+The portal's **Customer accounts** tab lists everyone who opened an account: name,
+email, phone, address, join date, signup IP, last sign-in (time + IP) and a
+sign-in count, with the recent sessions expandable per account (start time, end
+time or "no logout recorded", IP and client). Staff hit the same data with
+`GET /api/admin/users`. Passwords are never selected by that query, so they
+cannot appear in the response.
+
+Every registration and login records a session row (`user_sessions`), including
+registration, which signs the customer in. Logging out calls `POST /api/logout` to
+close that session; a session with no end time simply means no logout was
+recorded, which is not proof the customer is still there.
+
+**IP addresses are only as good as the deployment.** Requests record `req.ip`,
+which behind a reverse proxy or CDN is the *proxy's* address unless the server
+knows to trust it. Set `TRUST_PROXY=1` once that matches your hosting; until then
+the portal shows an amber warning rather than quietly presenting misleading
+addresses. Sessions and IPs of accounts created before this feature was added
+show as blank.
+
+Two things worth knowing about this data: it contains personal data (IPs),
+particularly under GDPR/CCPA, so keep it only as long as you need it; and account
+passwords are currently stored **in plain text** — hash them (bcrypt/argon2)
+before taking real signups.
+
 **Two ways to do the staff work**
 
 *Web portal:* open the app, click **Staff Portal** in the footer, and enter the staff
@@ -123,6 +149,10 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 | `GET` | `/api/admin/orders` | staff token | List orders + per-status counts |
 | `POST` | `/api/admin/orders/:id/verify` | staff token | **Mark payment verified** |
 | `POST` | `/api/admin/orders/:id/status` | staff token | Manual logistics update |
+| `GET` | `/api/admin/users` | staff token | Customer accounts + sign-in sessions (never passwords) |
+| `POST` | `/api/logout` | public | Closes a login session |
+| `POST` | `/api/register` | public | Creates an account and opens its first session |
+| `POST` | `/api/login` | public | Records a sign-in session with IP and client |
 
 Public write/lookup endpoints are rate limited, invoice references are 8 random
 characters from a 32-character alphabet (not enumerable), and the staff token is

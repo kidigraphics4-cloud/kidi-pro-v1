@@ -26,6 +26,8 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const CLEANUP = process.argv.includes("--cleanup");
 const CLEANUP_ONLY = process.argv.includes("--cleanup-only");
 
+const SMOKE_ACCOUNT_EMAIL = "smoke-account@example.com";
+
 let failures = 0;
 let createdInvoice = "";
 
@@ -326,6 +328,86 @@ console.log("\n9. MoonPay card checkout (server-signed)");
   }
 }
 
+// ---------------------------------------------------------------------------
+console.log("\n10. Customer accounts and login sessions");
+{
+  const PASSWORD = "smoke-password-123";
+  const profile = {
+    name: "Smoke Account",
+    email: SMOKE_ACCOUNT_EMAIL,
+    phone: "+15550002222",
+    address: "9 Ranch Road, Sulphur Rock, AR 72579",
+    password: PASSWORD,
+  };
+
+  // Clear leftovers from an earlier run so registration can succeed.
+  await cleanupAccount(SMOKE_ACCOUNT_EMAIL);
+
+  const registered = await api("/api/register", { method: "POST", body: profile });
+  check("account created", registered.status === 200, `HTTP ${registered.status}: ${registered.payload?.error || ""}`);
+  check(
+    "registration opens a session",
+    typeof registered.payload?.user?.sessionId === "string" && registered.payload.user.sessionId.length > 10,
+    "sessionId"
+  );
+  check("password not echoed back", !JSON.stringify(registered.payload || {}).includes(PASSWORD));
+
+  const login = await api("/api/login", { method: "POST", body: { email: SMOKE_ACCOUNT_EMAIL, password: PASSWORD } });
+  check("login succeeds", login.status === 200, `HTTP ${login.status}`);
+  const loginSessionId = login.payload?.user?.sessionId || "";
+  check(
+    "login opens a new session",
+    loginSessionId.length > 10 && loginSessionId !== registered.payload?.user?.sessionId,
+    "sessionId"
+  );
+
+  const wrongPassword = await api("/api/login", {
+    method: "POST",
+    body: { email: SMOKE_ACCOUNT_EMAIL, password: "definitely-wrong" },
+  });
+  check("wrong password rejected", wrongPassword.status === 400, `HTTP ${wrongPassword.status}`);
+
+  const anonymous = await api("/api/admin/users");
+  check("accounts require a staff token", anonymous.status === 401, `HTTP ${anonymous.status}`);
+
+  const staffView = await api("/api/admin/users", { token: ADMIN_TOKEN });
+  check("accounts listed for staff", staffView.status === 200, `HTTP ${staffView.status}`);
+
+  const account = (staffView.payload?.users || []).find((u) => u.email === SMOKE_ACCOUNT_EMAIL);
+  check("new account appears in the list", !!account);
+  if (account) {
+    check("name and email visible", account.name === "Smoke Account" && account.email === SMOKE_ACCOUNT_EMAIL);
+    check("signup IP recorded", typeof account.signupIp === "string" && account.signupIp.length > 0, account.signupIp);
+    check("proxy prefix stripped from the IP", !String(account.signupIp).startsWith("::ffff:"), account.signupIp);
+    check(
+      "last sign-in recorded with its own IP",
+      !!account.lastLoginAt && account.lastLoginIp === account.signupIp,
+      `${account.lastLoginAt} / ${account.lastLoginIp}`
+    );
+    check("sign-in count incremented", account.loginCount >= 2, String(account.loginCount));
+    check("sessions recorded", (account.sessions || []).length >= 2, String((account.sessions || []).length));
+    check("sessions carry IP and client", (account.sessions || []).every((s) => s.ip && s.startedAt && "userAgent" in s));
+    check("password never exposed to staff view", !JSON.stringify(staffView.payload || {}).includes(PASSWORD));
+  }
+  check("account counts reported", (staffView.payload?.counts?.users || 0) >= 1, JSON.stringify(staffView.payload?.counts));
+  check(
+    "trust-proxy flag is accurate",
+    staffView.payload?.trustProxyConfigured === Boolean(process.env.TRUST_PROXY),
+    String(staffView.payload?.trustProxyConfigured)
+  );
+
+  const logout = await api("/api/logout", { method: "POST", body: { sessionId: loginSessionId } });
+  check("logout accepted", logout.status === 200, `HTTP ${logout.status}`);
+
+  const afterLogout = await api("/api/admin/users", { token: ADMIN_TOKEN });
+  const closed = ((afterLogout.payload?.users || []).find((u) => u.email === SMOKE_ACCOUNT_EMAIL)?.sessions || []).find(
+    (s) => s.sessionId === loginSessionId
+  );
+  check("logged-out session is marked ended", !!closed?.endedAt, String(closed?.endedAt));
+
+  if (CLEANUP) await cleanupAccount(SMOKE_ACCOUNT_EMAIL);
+}
+
 if (CLEANUP && createdInvoice) {
   await cleanupOrders([createdInvoice]);
 }
@@ -350,6 +432,18 @@ async function cleanupOrders(invoiceIds) {
   console.log(`Cleaned up test order(s): ${invoiceIds.join(", ")}`);
 }
 
+/** Remove a smoke-test account together with its sign-in history. */
+async function cleanupAccount(email) {
+  const db = await open({
+    filename: path.join(process.cwd(), "ranch_database.sqlite"),
+    driver: sqlite3.Database,
+  });
+  await db.run("DELETE FROM user_sessions WHERE email = ?", [email]);
+  const result = await db.run("DELETE FROM users WHERE email = ?", [email]);
+  await db.close();
+  return result.changes;
+}
+
 /** Delete every order created by this smoke test. */
 async function cleanupSmokeOrders() {
   const db = await open({
@@ -361,6 +455,10 @@ async function cleanupSmokeOrders() {
     await db.run("DELETE FROM order_events WHERE invoice_id = ?", [row.invoice_id]);
     await db.run("DELETE FROM orders WHERE invoice_id = ?", [row.invoice_id]);
   }
+  await db.run("DELETE FROM user_sessions WHERE email = ?", [SMOKE_ACCOUNT_EMAIL]);
+  const accounts = await db.run("DELETE FROM users WHERE email = ?", [SMOKE_ACCOUNT_EMAIL]);
   await db.close();
-  console.log(`Removed ${rows.length} smoke-test order(s) from the local database.`);
+  console.log(
+    `Removed ${rows.length} smoke-test order(s) and ${accounts.changes} smoke-test account(s) from the local database.`
+  );
 }
