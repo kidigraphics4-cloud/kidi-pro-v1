@@ -26,7 +26,8 @@ import {
   useMap, 
   useMapsLibrary 
 } from "@vis.gl/react-google-maps";
-import { Invoice } from "../types";
+import { Invoice, OrderStatusSummary, ServerOrder } from "../types";
+import { ORDER_STATUS_LABELS, toTimelineProgress, toTimelineStatus } from "../orderStatus";
 import { RANCH_INFO } from "../data";
 
 // 1. Google Maps Route Display Helper
@@ -451,6 +452,8 @@ interface ShippingTrackerProps {
 
 export default function ShippingTracker({ darkMode = false }: ShippingTrackerProps) {
   const [orders, setOrders] = useState<Invoice[]>([]);
+  const [serverStatuses, setServerStatuses] = useState<Record<string, OrderStatusSummary>>({});
+  const lastSyncAt = React.useRef(0);
   const [selectedOrderId, setSelectedOrderId] = useState<string>("");
   const [lookupId, setLookupId] = useState<string>("");
   const [lookupError, setLookupError] = useState<string>("");
@@ -472,6 +475,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
           return dateB - dateA;
         });
         setOrders(invoices);
+        syncServerStatuses(invoices);
         
         // CHECK if there is a preset active tracking ID from checkout success!
         const activeTrackingId = localStorage.getItem("ranch_active_tracking_id");
@@ -485,6 +489,38 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
       } catch (err) {
         console.error("Error parsing ranch invoices:", err);
       }
+    }
+  };
+
+  // Payment verification and dispatch are handled MANUALLY by ranch staff, so
+  // the server record is the only authority for status. Receipts that have no
+  // server record (e.g. demo data stored before the order API existed) keep
+  // using the local day-based estimate below.
+  const syncServerStatuses = async (invoices: Invoice[]) => {
+    if (invoices.length === 0) return;
+
+    // The local receipt list is polled every couple of seconds; only ask the
+    // server for fresh statuses occasionally so the tracker stays cheap.
+    const now = Date.now();
+    if (now - lastSyncAt.current < 15_000) return;
+    lastSyncAt.current = now;
+
+    try {
+      const response = await fetch("/api/orders/status-batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: invoices.map((inv) => inv.id) })
+      });
+      if (!response.ok) return;
+
+      const data = await response.json();
+      const next: Record<string, OrderStatusSummary> = {};
+      for (const summary of (data.statuses || []) as OrderStatusSummary[]) {
+        next[summary.invoiceId.toUpperCase()] = summary;
+      }
+      setServerStatuses(next);
+    } catch (err) {
+      console.error("Could not refresh order status from the ranch server:", err);
     }
   };
 
@@ -503,29 +539,121 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
     return () => clearInterval(interval);
   }, [selectedOrderId]);
 
-  // Find currently active tracked order
-  const activeOrder = orders.find((o) => o.id === selectedOrderId);
+  // Find currently active tracked order, overlaying the server-authoritative
+  // status on top of the locally stored receipt.
+  const decoratedOrders = orders.map((order) => {
+    const remote = serverStatuses[order.id.toUpperCase()];
+    if (!remote) return order;
+    return {
+      ...order,
+      serverStatus: remote.status,
+      serverUpdatedAt: remote.updatedAt,
+      carrier: remote.carrier,
+      trackingNumber: remote.trackingNumber
+    };
+  });
+
+  const activeOrder = decoratedOrders.find((o) => o.id === selectedOrderId);
 
   // Handle manual tracking lookup
-  const handleLookupSubmit = (e: React.FormEvent) => {
+  const handleLookupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!lookupId.trim()) return;
-    
+
     const formattedId = lookupId.trim().toUpperCase();
-    const found = orders.find((o) => o.id.toUpperCase() === formattedId);
-    
+    const found = decoratedOrders.find((o) => o.id.toUpperCase() === formattedId);
+
     if (found) {
       setSelectedOrderId(found.id);
       setLookupError("");
-    } else {
-      setLookupError(`No order found matching Reference ID "${lookupId}". Please check your invoice receipt and try again.`);
+      return;
     }
+
+    // Not stored on this device - ask the server so a customer on a fresh
+    // browser can still see their order's verified / dispatched status.
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(formattedId)}`);
+      if (response.ok) {
+        const data = await response.json();
+        const order: ServerOrder = data.order;
+        const synthesized: Invoice = {
+          id: order.invoiceId,
+          items: order.items.map((line) => ({
+            packageId: line.packageId,
+            packageName: line.packageName,
+            quantity: line.quantity,
+            price: line.unitPrice
+          })),
+          subtotal: order.subtotal,
+          shipping: order.shipping,
+          trackingFee: order.trackingFee,
+          total: order.total,
+          paymentMethod: order.paymentMethod,
+          cryptoPaidAmount: order.crypto.amount,
+          cryptoSymbol: order.crypto.symbol,
+          cryptoAddress: order.crypto.address,
+          status:
+            order.status === "awaiting_payment" || order.status === "under_review" ? "pending" : "paid",
+          date: new Date(order.createdAt).toLocaleDateString(),
+          shippingAddress: order.shippingAddress,
+          serverStatus: order.status,
+          serverUpdatedAt: order.updatedAt,
+          carrier: order.carrier,
+          trackingNumber: order.trackingNumber,
+          txHash: order.txHash
+        };
+
+        setServerStatuses((prev) => ({
+          ...prev,
+          [order.invoiceId.toUpperCase()]: {
+            invoiceId: order.invoiceId,
+            status: order.status,
+            carrier: order.carrier,
+            trackingNumber: order.trackingNumber,
+            updatedAt: order.updatedAt
+          }
+        }));
+        setOrders((prev) => (prev.some((o) => o.id === synthesized.id) ? prev : [...prev, synthesized]));
+        setSelectedOrderId(synthesized.id);
+        setLookupError("");
+        return;
+      }
+    } catch (err) {
+      console.error("Server order lookup failed:", err);
+    }
+
+    setLookupError(`No order found matching Reference ID "${lookupId}". Please check your invoice receipt and try again.`);
   };
 
-  // Determine transit status and progress based on order date
-  // Since this is real-user ready, we can calculate days elapsed since order date.
-  // Maximum delivery time in US is 7 days by cold freight.
+  // Determine transit status and progress.
+  // When the order exists on the server, the manual verification / manual
+  // dispatch status is authoritative. The day-based estimate is only a fallback
+  // for receipts with no server record.
   const getOrderTimelineStats = (order: Invoice) => {
+    if (order.serverStatus) {
+      const orderDate = new Date(order.date);
+      const etaDays = order.serverStatus === "shipped" ? 2 : 7;
+      const etaBase = Number.isNaN(orderDate.getTime()) ? Date.now() : orderDate.getTime();
+      const currentStatus = toTimelineStatus(order.serverStatus);
+
+      return {
+        currentStatus,
+        progressPercent: toTimelineProgress(order.serverStatus),
+        diffDays: 0,
+        estimatedDaysLeft: currentStatus === "Delivered" ? 0 : etaDays,
+        statusLabel: ORDER_STATUS_LABELS[order.serverStatus],
+        isCancelled: order.serverStatus === "cancelled",
+        orderDateFormatted: Number.isNaN(orderDate.getTime())
+          ? order.date
+          : orderDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
+        deliveryEtaDate: new Date(etaBase + etaDays * 24 * 60 * 60 * 1000).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        })
+      };
+    }
+
     const orderDate = new Date(order.date);
     const currentDate = new Date();
     
@@ -556,6 +684,8 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
       progressPercent,
       diffDays,
       estimatedDaysLeft,
+      statusLabel: currentStatus,
+      isCancelled: false,
       orderDateFormatted: orderDate.toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
@@ -614,7 +744,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
               <div>
                 <input
                   type="text"
-                  placeholder="e.g. GFS-84910"
+                  placeholder="e.g. GFS-4K7M2QXP"
                   value={lookupId}
                   onChange={(e) => setLookupId(e.target.value)}
                   className={`w-full bg-transparent border px-3 py-2.5 font-mono text-xs uppercase focus:outline-none focus:border-emerald-500 transition-colors ${
@@ -645,13 +775,13 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
             darkMode ? "bg-[#141414] border-white/10" : "bg-white border-[#1A1A1A]/10"
           }`}>
             <h3 className="font-sans text-sm font-bold uppercase tracking-wider mb-3">
-              Your Orders ({orders.length})
+              Your Orders ({decoratedOrders.length})
             </h3>
             <p className={`font-sans text-[11px] leading-relaxed mb-4 ${darkMode ? "text-white/40" : "text-[#1A1A1A]/40"}`}>
               Select an active order below to load its direct logistics stream.
             </p>
 
-            {orders.length === 0 ? (
+            {decoratedOrders.length === 0 ? (
               <div className={`p-6 border border-dashed text-center font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 darkMode ? "border-white/10 text-white/30" : "border-[#1A1A1A]/10 text-[#1A1A1A]/40"
               }`}>
@@ -659,7 +789,7 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
               </div>
             ) : (
               <div className="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1">
-                {orders.map((order) => {
+                {decoratedOrders.map((order) => {
                   const stats = getOrderTimelineStats(order);
                   const isSelected = selectedOrderId === order.id;
                   return (
@@ -752,14 +882,46 @@ export default function ShippingTracker({ darkMode = false }: ShippingTrackerPro
                       <div>
                         <span className="font-mono text-[9px] uppercase tracking-wider opacity-45 block font-bold">Currently Tracking</span>
                         <h2 className="font-sans text-2xl font-bold tracking-tight mt-0.5">{activeOrder.id}</h2>
+                        <span className={`font-mono text-[10px] uppercase tracking-wider mt-1 block font-bold ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
+                          {stats.statusLabel}
+                        </span>
                       </div>
                       <div className="flex flex-col sm:items-end font-mono">
                         <span className="text-xs uppercase tracking-wider opacity-45">Estimated Delivery</span>
                         <span className={`text-sm font-bold mt-1 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`}>
-                          {stats.currentStatus === "Delivered" ? "Completed & Delivered" : `By ${stats.deliveryEtaDate}`}
+                          {stats.isCancelled
+                            ? "Order cancelled"
+                            : stats.currentStatus === "Delivered"
+                              ? "Completed & Delivered"
+                              : `By ${stats.deliveryEtaDate}`}
                         </span>
                       </div>
                     </div>
+
+                    {/* Authoritative server record: payment verification and dispatch are done by hand */}
+                    {activeOrder.serverStatus && (
+                      <div className={`mb-8 grid grid-cols-1 sm:grid-cols-3 gap-4 border p-4 font-mono text-[10px] ${
+                        darkMode ? "border-white/10 bg-white/5" : "border-[#1A1A1A]/10 bg-[#F8F7F4]"
+                      }`}>
+                        <div>
+                          <span className="block uppercase tracking-wider opacity-45 mb-1">Ranch status</span>
+                          <span className="font-bold">{stats.statusLabel}</span>
+                        </div>
+                        <div>
+                          <span className="block uppercase tracking-wider opacity-45 mb-1">Cold-freight carrier</span>
+                          <span className="font-bold">{activeOrder.carrier || "Not dispatched yet"}</span>
+                        </div>
+                        <div>
+                          <span className="block uppercase tracking-wider opacity-45 mb-1">Carrier tracking no.</span>
+                          <span className="font-bold break-all">{activeOrder.trackingNumber || "Not issued yet"}</span>
+                        </div>
+                        {activeOrder.serverUpdatedAt && (
+                          <div className="sm:col-span-3 opacity-60">
+                            Last updated by ranch staff: {new Date(activeOrder.serverUpdatedAt).toLocaleString()}
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     {/* DYNAMIC PROGRESS TIMELINE BAR */}
                     <div className="relative mb-12 mt-8">

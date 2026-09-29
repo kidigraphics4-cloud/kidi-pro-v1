@@ -93,7 +93,16 @@ export default function Footer({ darkMode, onNavigate }: FooterProps) {
         darkMode ? "border-white/10" : "border-[#6b705c]/20"
       }`}>
         <p>&copy; {new Date().getFullYear()} Ranch Heritage. All rights reserved.</p>
-        <p>Premium Quality, Ethically Raised</p>
+        <div className="flex items-center gap-6">
+          <p>Premium Quality, Ethically Raised</p>
+          <button
+            type="button"
+            onClick={() => onNavigate('admin')}
+            className="hover:underline transition-all"
+          >
+            Staff Portal
+          </button>
+        </div>
       </div>
     </footer>
   );

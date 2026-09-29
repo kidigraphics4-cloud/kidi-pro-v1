@@ -177,8 +177,8 @@ export default function RestaurantMenu({ onAddToCart, onUpdateCartQty, cartItems
                 }`}
               >
                 {pkg.isPopular && (
-                  <div className={`absolute -top-3 right-6 text-white font-mono text-[9px] uppercase tracking-widest font-bold px-3 py-1 shadow-md transition-colors ${
-                    darkMode ? "bg-[#FF6347]" : "bg-[#800020]"
+                  <div className={`absolute -top-3 right-6 font-mono text-[9px] uppercase tracking-widest font-bold px-3 py-1 shadow-md transition-colors ${
+                    darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020] text-white"
                   }`}>
                     BEST SELLER
                   </div>

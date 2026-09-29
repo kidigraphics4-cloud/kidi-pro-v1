@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { BEEF_PACKAGES, RANCH_INFO, findProductById, MERCHANT_WALLETS } from "../data";
-import { User, CartItem, Invoice } from "../types";
+import { BEEF_PACKAGES, RANCH_INFO, findProductById } from "../data";
+import { priceCart } from "../pricing";
+import { ORDER_STATUS_LABELS } from "../orderStatus";
+import { User, CartItem, Invoice, ServerOrder, PaymentConfig } from "../types";
 import { 
   ShoppingCart, ShieldCheck, CreditCard, Lock, Copy, Check, 
   ArrowRight, Users, Sparkles, RefreshCw, AlertCircle, Phone, 
-  MapPin, Mail, Landmark, FileText, CheckCircle, Bitcoin, Coins, QrCode
+  MapPin, Mail, Landmark, FileText, CheckCircle, Bitcoin, Coins, QrCode, Clock
 } from "lucide-react";
 
 interface CheckoutPortalProps {
@@ -72,14 +74,18 @@ export default function ReservationSystem({
     }
   }, [user]);
 
-  // Payment Selection
-  const [paymentMethod, setPaymentMethod] = useState<"card" | "btc" | "usdt">("card");
-  
-  // Card Inputs
-  const [cardHolder, setCardHolder] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvv, setCardCvv] = useState("");
+  // Payment methods and deposit addresses are owned by the server. The browser
+  // must never hardcode a wallet: the MoonPay widget URL is signed server-side
+  // from the stored order, so what the customer pays and where it lands are
+  // guaranteed to match the order record.
+  const [paymentConfig, setPaymentConfig] = useState<PaymentConfig | null>(null);
+  const cardEnabled = paymentConfig ? paymentConfig.methods.card : true;
+  const dogeEnabled = Boolean(paymentConfig?.methods?.doge);
+  const [paymentMethod, setPaymentMethod] = useState<"card" | "btc" | "usdt" | "doge">("card");
+  const [moonpayError, setMoonpayError] = useState("")
+
+  // NOTE: raw card number / CVV fields are intentionally absent. Card payments
+  // are captured by the MoonPay hosted page, so this app never sees them.
 
   // Remember login state on this device
   const [rememberMe, setRememberMe] = useState(true);
@@ -109,28 +115,49 @@ export default function ReservationSystem({
     }
   }, []);
 
-  // Checkout loading animation steps
+  useEffect(() => {
+    // Load which payment routes the server can actually offer.
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch("/api/payment-config");
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!cancelled && data?.methods) setPaymentConfig(data as PaymentConfig);
+      } catch (err) {
+        console.error("Could not load the payment configuration:", err);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Never leave the customer on a dead end: if card checkout is not configured
+  // on the server, move them to a crypto route that has an address.
+  useEffect(() => {
+    if (!paymentConfig) return;
+    if (paymentMethod === "card" && !paymentConfig.methods.card) {
+      setPaymentMethod(paymentConfig.methods.usdt ? "usdt" : paymentConfig.methods.btc ? "btc" : "usdt");
+    }
+  }, [paymentConfig, paymentMethod]);
+
+  // Checkout loading state
   const [processingState, setProcessingState] = useState<string | null>(null);
   const [validationPopup, setValidationPopup] = useState("");
   const [invoice, setInvoice] = useState<Invoice | null>(null);
+  const [checkoutError, setCheckoutError] = useState("");
 
-  // Cart Calculations
-  const getCartTotals = () => {
-    let subtotal = 0;
-    cartItems.forEach((item) => {
-      const pkg = findProductById(item.packageId);
-      if (pkg) {
-        subtotal += pkg.salePrice * item.quantity;
-      }
-    });
-    // GPS Satellite and Cold-Chain tracking fee starts immediately
-    const trackingFee = subtotal > 0 ? 15.00 : 0;
-    const shipping = 0; // Free bulk shipping!
-    const total = subtotal + trackingFee + shipping;
-    return { subtotal, trackingFee, shipping, total };
-  };
+  // Customer-reported deposit (a claim that staff verify manually)
+  const [txHashInput, setTxHashInput] = useState("");
+  const [txSubmitting, setTxSubmitting] = useState(false);
+  const [txError, setTxError] = useState("");
+  const [txSubmitted, setTxSubmitted] = useState(false);
 
-  const { subtotal, trackingFee, shipping, total } = getCartTotals();
+  // Cart Calculations - delegated to the shared pricing module. The server
+  // re-prices the cart with the same module, so the amount shown here is exactly
+  // what gets stored on the order and what staff verify against.
+  const { subtotal, trackingFee, shipping, total } = priceCart(cartItems);
 
   // Calculate analytics for logged-in user review
   const getOrderAnalytics = () => {
@@ -150,6 +177,13 @@ export default function ReservationSystem({
   };
 
   const analytics = getOrderAnalytics();
+
+  // Deposit address issued by the server for this order. The fallback (for very
+  // old local receipts) also comes from the server config, never a constant.
+  const depositAddress =
+    invoice?.cryptoAddress ||
+    (invoice?.paymentMethod === "btc" ? paymentConfig?.addresses?.btc : paymentConfig?.addresses?.usdt) ||
+    "";
 
   // Backend Signup handler
   const handleLocalSignup = async (e: React.FormEvent) => {
@@ -241,96 +275,95 @@ export default function ReservationSystem({
   };
 
 
-  const finalizeCheckout = async () => {
-    let checkoutSteps: string[] = [
-      "Finalizing payment capture and creating order invoice...",
-      "Securing bulk beef stock reservation...",
-      "Creating paid order invoice and cold-chain route ID..."
-    ];
-
-    for (let i = 0; i < checkoutSteps.length; i++) {
-      setProcessingState(checkoutSteps[i]);
-      await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 400));
-    }
+  const finalizeCheckout = async (txHash?: string) => {
+    setCheckoutError("");
+    setProcessingState("Recording your order and reserving your share...");
 
     try {
-      const serverItems = cartItems.map((item) => {
-        const pkg = findProductById(item.packageId);
-        return {
-          packageId: item.packageId,
-          packageName: pkg ? pkg.name : "Beef Package",
-          quantity: item.quantity,
-          price: pkg ? pkg.salePrice : 0
-        };
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cartItems,
+          shippingAddress: {
+            name: shippingName,
+            email: shippingEmail,
+            phone: shippingPhone,
+            address: shippingAddress
+          },
+          paymentMethod,
+          txHash: txHash || undefined
+        })
       });
 
-      let resData = { invoiceId: `GFS-TRACK-${Math.floor(100000 + Math.random() * 900000)}`, date: new Date().toLocaleDateString() };
-      try {
-        const response = await fetch("/api/checkout", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            cartItems,
-            shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress },
-            paymentMethod
-          })
-        });
-        if (response.ok) {
-          const contentType = response.headers.get("content-type");
-          if (contentType && contentType.indexOf("application/json") !== -1) {
-            resData = await response.json();
-          }
-        }
-      } catch (e) {
-        console.warn("Backend checkout API unavailable, proceeding with local invoice.");
+      const data = await response.json().catch(() => null);
+
+      // Never fabricate an order locally: without a server-side record there is
+      // nothing for ranch staff to verify the payment against.
+      if (!response.ok || !data?.order) {
+        throw new Error(data?.error || "The ranch order server could not record this order. Please try again.");
       }
 
-      let cryptoSymbol = "USD";
-      let cryptoPaidAmount = total;
-
-      if (paymentMethod === "btc") {
-        cryptoSymbol = "BTC";
-        cryptoPaidAmount = Number((total / 62000).toFixed(6));
-      } else if (paymentMethod === "usdt") {
-        cryptoSymbol = "USDT";
-        cryptoPaidAmount = Number(total.toFixed(2));
-      }
+      const serverOrder: ServerOrder = data.order;
 
       const newInvoice: Invoice = {
-        id: resData.invoiceId || `GFS-TRACK-${Math.floor(100000 + Math.random() * 900000)}`,
-        items: serverItems,
-        subtotal,
-        shipping,
-        trackingFee,
-        total,
-        paymentMethod,
-        cryptoPaidAmount,
-        cryptoSymbol,
-        status: "pending",
-        date: resData.date || new Date().toLocaleDateString(),
-        shippingAddress: { name: shippingName, email: shippingEmail, phone: shippingPhone, address: shippingAddress }
+        id: serverOrder.invoiceId,
+        items: serverOrder.items.map((line) => ({
+          packageId: line.packageId,
+          packageName: line.packageName,
+          quantity: line.quantity,
+          price: line.unitPrice
+        })),
+        subtotal: serverOrder.subtotal,
+        shipping: serverOrder.shipping,
+        trackingFee: serverOrder.trackingFee,
+        total: serverOrder.total,
+        paymentMethod: serverOrder.paymentMethod,
+        cryptoPaidAmount: serverOrder.crypto.amount,
+        cryptoSymbol: serverOrder.crypto.symbol,
+        cryptoAddress: serverOrder.crypto.address,
+        status:
+          serverOrder.status === "awaiting_payment" || serverOrder.status === "under_review" ? "pending" : "paid",
+        date: new Date(serverOrder.createdAt).toLocaleDateString(),
+        shippingAddress: serverOrder.shippingAddress,
+        serverStatus: serverOrder.status,
+        serverUpdatedAt: serverOrder.updatedAt,
+        txHash: serverOrder.txHash,
+        carrier: serverOrder.carrier,
+        trackingNumber: serverOrder.trackingNumber
       };
+
 
       setInvoice(newInvoice);
       
       const existingInvoicesRaw = localStorage.getItem("ranch_invoices");
-      const existingInvoices = existingInvoicesRaw ? JSON.parse(existingInvoicesRaw) : [];
-      existingInvoices.push(newInvoice);
-      localStorage.setItem("ranch_invoices", JSON.stringify(existingInvoices));
+      const existingInvoices: Invoice[] = existingInvoicesRaw ? JSON.parse(existingInvoicesRaw) : [];
+      const withoutDuplicate = existingInvoices.filter((inv) => inv.id !== newInvoice.id);
+      withoutDuplicate.push(newInvoice);
+      localStorage.setItem("ranch_invoices", JSON.stringify(withoutDuplicate.slice(-25)));
+      // Send the next visit straight to the live tracking stream for this order.
+      localStorage.setItem("ranch_active_tracking_id", newInvoice.id);
+
+      onClearCart();
 
       if (onCheckoutComplete) {
         onCheckoutComplete(newInvoice);
       }
-    } catch (err) {
-      console.error(err);
-      alert("There was an error communicating with the server, but your local transaction was successfully structured.");
+
+      return newInvoice;
+    } catch (err: any) {
+      setCheckoutError(
+        err?.message || "There was an error placing your order. Nothing was charged - please try again."
+      );
+      return null;
     } finally {
       setProcessingState(null);
-      onClearCart();
     }
   };
 
-  // Checkout process simulation with step-by-step gateway messages
+  // Checkout: record the order server-side first, then hand the customer their
+  // payment route. Deposits are verified MANUALLY by ranch staff, so there is no
+  // simulated gateway/mempool progress here - only real network work.
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -338,66 +371,119 @@ export default function ReservationSystem({
       setValidationPopup("Please enter a valid, complete delivery home address (including street number, street name, city, state, and ZIP) so our refrigerated cold-freight carrier can correctly route your sub-zero container.");
       return;
     }
-    
+
+    // A card payment can only be started once the order exists, because the
+    // MoonPay URL is signed server-side from that order. Open the window inside
+    // this click (so popup blockers allow it) and point it at the signed URL.
+    const cardWindow = paymentMethod === "card" ? window.open("", "_blank", "width=480,height=650") : null;
+
+    const created = await finalizeCheckout();
+
     if (paymentMethod === "card") {
+      if (!created) {
+        cardWindow?.close();
+        return;
+      }
       try {
-        // Build the MoonPay widget URL
-        const params = new URLSearchParams({
-          currencyCode: "USDT_TRX",
-          baseCurrencyCode: "USD",
-          baseCurrencyAmount: String(Math.round(total)),
-          walletAddress: MERCHANT_WALLETS.usdt_trc20,
-          email: shippingEmail || "",
-          colorCode: "%238B4513",
-        });
-
-        // Use standard buy.moonpay.com to avoid sandbox errors
-        const widgetUrl = `https://buy.moonpay.com?${params.toString()}`;
-        
-        // Open MoonPay in a new window/tab
-        window.open(widgetUrl, "_blank", "width=480,height=650");
-
-        let checkoutSteps = [
-          "Opening MoonPay Secure Gateway...",
-          "Awaiting confirmation of card payment and USDT transfer...",
-          "Validating blockchain transaction...",
-        ];
-        // Make the simulated steps fast so the user can see the pending screen
-        for (let i = 0; i < checkoutSteps.length; i++) {
-          setProcessingState(checkoutSteps[i]);
-          await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 400));
+        const response = await fetch(`/api/orders/${encodeURIComponent(created.id)}/moonpay-url`);
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !data?.url) {
+          throw new Error(data?.error || "Card checkout is unavailable right now.");
         }
-        await finalizeCheckout();
-      } catch (err) {
-        console.error("[MoonPay] Failed to open payment widget:", err);
-        alert("Could not open the card payment widget. Please try a direct crypto payment option or contact support.");
+        if (cardWindow && !cardWindow.closed) {
+          cardWindow.location.href = data.url;
+        }
+        // If the popup was blocked or closed, the receipt shows a button that
+        // opens the same signed URL from a fresh click.
+      } catch (err: any) {
+        cardWindow?.close();
+        setMoonpayError(err?.message || "Card checkout is unavailable right now.");
       }
+    }
+  };
+
+  /** Opens the server-signed MoonPay widget for this order. */
+  const openCardCheckout = async () => {
+    if (!invoice) return;
+    setMoonpayError("");
+    const popup = window.open("", "_blank", "width=480,height=650");
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(invoice.id)}/moonpay-url`);
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.url) {
+        throw new Error(data?.error || "Card checkout is unavailable right now.");
+      }
+      if (popup) {
+        popup.location.href = data.url;
+      } else {
+        // Popup blocked entirely - navigate this tab instead of leaving the
+        // customer with nothing.
+        window.location.href = data.url;
+      }
+    } catch (err: any) {
+      popup?.close();
+      setMoonpayError(err?.message || "Card checkout is unavailable right now.");
+    }
+  };
+
+  /**
+   * The customer reports a deposit. This only files the claim for manual
+   * review - it can never mark an order as paid.
+   */
+  const handleTxSubmit = async () => {
+    if (!invoice) return;
+    const hash = txHashInput.trim();
+    if (hash.length < 8) {
+      setTxError("Please paste the full transaction hash from your wallet or exchange.");
       return;
-    } else {
-      let checkoutSteps = [
-        "Verifying recipient shipping coordinates...",
-        "Validating delivery home address with cold-freight carrier network...",
-        "Monitoring mempool for pending deposit...",
-        "Confirming blockchain transaction hash (1/1 confirmations)...",
-        "Securing multi-sig settlement for payment..."
-      ];
-      for (let i = 0; i < checkoutSteps.length; i++) {
-        setProcessingState(checkoutSteps[i]);
-        await new Promise((resolve) => setTimeout(resolve, 600 + Math.random() * 400));
+    }
+
+    setTxSubmitting(true);
+    setTxError("");
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(invoice.id)}/tx`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ txHash: hash })
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.order) {
+        throw new Error(data?.error || "Could not record your transaction hash. Please try again.");
       }
-      await finalizeCheckout();
+
+      const updated: ServerOrder = data.order;
+      const nextInvoice: Invoice = {
+        ...invoice,
+        txHash: updated.txHash,
+        serverStatus: updated.status,
+        serverUpdatedAt: updated.updatedAt
+      };
+      setInvoice(nextInvoice);
+      setTxSubmitted(true);
+
+      // Keep the local receipt copy in sync so the tracker shows the same state.
+      const raw = localStorage.getItem("ranch_invoices");
+      if (raw) {
+        try {
+          const stored: Invoice[] = JSON.parse(raw);
+          localStorage.setItem(
+            "ranch_invoices",
+            JSON.stringify(stored.map((inv) => (inv.id === nextInvoice.id ? nextInvoice : inv)))
+          );
+        } catch (err) {
+          console.error("Could not sync the local receipt copy:", err);
+        }
+      }
+    } catch (err: any) {
+      setTxError(err?.message || "Could not record your transaction hash. Please try again.");
+    } finally {
+      setTxSubmitting(false);
     }
   };
 
 
-  const handleExpiryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = e.target.value.replace(/\//g, "").replace(/[^0-9]/gi, "");
-    if (val.length >= 2) {
-      setCardExpiry(`${val.slice(0, 2)}/${val.slice(2, 4)}`);
-    } else {
-      setCardExpiry(val);
-    }
-  };
+  // Card entry helpers were removed: card details are captured by the MoonPay
+  // hosted page and must never pass through this app.
 
   return (
     <section 
@@ -451,36 +537,105 @@ export default function ReservationSystem({
                     <AlertCircle className="w-8 h-8" />
                   </div>
                   <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#1A1A1A] uppercase tracking-wide">
-                    Awaiting Crypto Deposit
+                    Awaiting Payment
                   </h3>
                 </>
               )}
               <p className="font-mono text-xs text-[#800020] mt-2 tracking-widest uppercase font-bold">
-                INVOICE ID: {invoice.id} · STATUS: {invoice.status.toUpperCase()}
+                INVOICE ID: {invoice.id} · STATUS:{" "}
+                {invoice.serverStatus ? ORDER_STATUS_LABELS[invoice.serverStatus] : invoice.status.toUpperCase()}
               </p>
               <p className="text-xs text-[#1A1A1A]/40 mt-1 font-sans">
-                A formal shipment dispatch log was recorded on {invoice.date}.
+                Order recorded on {invoice.date}. Payments are verified manually by ranch staff.
               </p>
             </div>
 
             {invoice.status === "pending" && (
               <div className="mb-8 p-6 bg-[#F8F7F4] dark:bg-white/5 border border-[#800020]/20 text-left">
                 <h4 className="font-sans text-lg font-bold mb-3 text-[#800020] dark:text-[#FF6347]">Complete Your Payment</h4>
-                <p className="text-xs text-[#1A1A1A]/70 dark:text-white/70 mb-4 leading-relaxed">
-                  {invoice.paymentMethod === "card" ? (
-                    <>Please complete your transaction in the secure MoonPay window that just opened. Your order will be processed once the <strong className="font-mono">{invoice.cryptoPaidAmount} USDT</strong> arrives in our wallet. If the window did not open or you closed it, please manually transfer the funds to the address below.</>
-                  ) : (
-                    <>Please send exactly <strong className="font-mono">{invoice.cryptoPaidAmount} {invoice.cryptoSymbol}</strong> to the following address. Your order will be processed once the transaction is verified on the blockchain.</>
-                  )}
-                </p>
+
+                {txSubmitted || invoice.txHash ? (
+                  <div className="flex items-start gap-3 bg-amber-500/10 border border-amber-500/30 p-4 mb-4 text-left">
+                    <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
+                    <div className="text-xs leading-relaxed text-[#1A1A1A]/80 dark:text-white/80">
+                      <span className="font-bold uppercase tracking-wider block mb-1 text-amber-700 dark:text-amber-400">
+                        Awaiting manual verification
+                      </span>
+                      We recorded your transaction hash <strong className="font-mono break-all">{invoice.txHash}</strong>. Ranch staff match deposits against the wallet by hand — the status above changes to Payment verified once it is confirmed.
+                    </div>
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#1A1A1A]/70 dark:text-white/70 mb-4 leading-relaxed">
+                    {invoice.paymentMethod === "card" ? (
+                      <>Open the secure card checkout below and pay <strong className="font-mono">{invoice.cryptoPaidAmount} USDT</strong>. MoonPay collects the card payment and delivers that exact amount to the ranch wallet - our team verifies it by hand. If you would rather send crypto yourself, use the address below and submit the transaction hash.</>
+                    ) : (
+                      <>Send exactly <strong className="font-mono">{invoice.cryptoPaidAmount} {invoice.cryptoSymbol}</strong> to the address below — the amount is fixed for this order.</>
+                    )}
+                  </p>
+                )}
+
                 <div className="flex items-center justify-between bg-white dark:bg-[#141414] border border-[#1A1A1A]/10 p-4 mb-4">
-                  <code className="text-xs font-bold text-[#800020] dark:text-[#FF6347] tracking-wider break-all">
-                    {invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20}
-                  </code>
-                  <button type="button" onClick={() => handleCopyAddress(invoice.paymentMethod === "btc" ? MERCHANT_WALLETS.btc : MERCHANT_WALLETS.usdt_trc20)} className="ml-4 p-2 bg-[#800020]/10 hover:bg-[#800020]/20 text-[#800020] transition-colors rounded cursor-pointer">
+                  <div className="min-w-0">
+                    <span className="font-mono text-[9px] uppercase tracking-wider block opacity-50 mb-1">
+                      {invoice.cryptoSymbol} deposit address
+                    </span>
+                    <code className="text-xs font-bold text-[#800020] dark:text-[#FF6347] tracking-wider break-all">
+                      {depositAddress}
+                    </code>
+                  </div>
+                  <button type="button" onClick={() => handleCopyAddress(depositAddress)} className="ml-4 p-2 bg-[#800020]/10 hover:bg-[#800020]/20 text-[#800020] transition-colors rounded cursor-pointer">
                     {copiedAddress ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
+
+                {invoice.paymentMethod === "card" && cardEnabled && (
+                  <button
+                    type="button"
+                    onClick={openCardCheckout}
+                    className="w-full mb-4 flex items-center justify-center gap-2 py-3 bg-[#1A1A1A] text-white hover:bg-[#800020] font-mono text-[10px] font-bold uppercase tracking-widest transition-colors"
+                  >
+                    <CreditCard className="w-4 h-4" />
+                    Open secure card checkout
+                  </button>
+                )}
+
+                {moonpayError && (
+                  <p className="mb-4 text-[11px] text-red-600 dark:text-red-400 flex items-start gap-2">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <span>{moonpayError}</span>
+                  </p>
+                )}
+
+                {!(txSubmitted || invoice.txHash) && (
+                  <div className="border-t border-[#1A1A1A]/10 dark:border-white/10 pt-4">
+                    <label className="block font-mono uppercase tracking-wider text-[9px] mb-2 opacity-60">
+                      Already sent the payment? Submit your transaction hash for manual review
+                    </label>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <input
+                        type="text"
+                        value={txHashInput}
+                        onChange={(e) => { setTxHashInput(e.target.value); setTxError(""); }}
+                        placeholder="e.g. 0x9f2c… or 3f9a1c…"
+                        className="flex-1 border px-3 py-2.5 font-mono text-xs focus:outline-none bg-white dark:bg-[#0A0A0A] border-[#1A1A1A]/10 dark:border-white/10 text-[#1A1A1A] dark:text-white focus:border-[#800020] dark:focus:border-[#FF6347]"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleTxSubmit}
+                        disabled={txSubmitting}
+                        className="px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest bg-[#1A1A1A] text-white hover:bg-[#800020] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      >
+                        {txSubmitting ? "Submitting…" : "Submit hash"}
+                      </button>
+                    </div>
+                    {txError && (
+                      <p className="mt-2 text-[11px] text-red-600 dark:text-red-400 flex items-start gap-2">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{txError}</span>
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 
@@ -1338,6 +1493,7 @@ export default function ReservationSystem({
 
                     {/* Method Selector Tabs */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {cardEnabled && (
                       <button
                         type="button"
                         onClick={() => setPaymentMethod("card")}
@@ -1354,6 +1510,7 @@ export default function ReservationSystem({
                         <CreditCard className="w-4 h-4 shrink-0" />
                         <span className="font-mono text-[8px] uppercase tracking-wider font-bold">Credit Card</span>
                       </button>
+                      )}
 
                       <button
                         type="button"
@@ -1389,6 +1546,25 @@ export default function ReservationSystem({
                         <span className="font-mono text-[8px] uppercase tracking-wider font-bold">USDT (TRC20)</span>
                       </button>
 
+                      {dogeEnabled && (
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("doge")}
+                          className={`flex flex-col items-center gap-1.5 p-3 border transition-all text-center cursor-pointer ${
+                            paymentMethod === "doge"
+                              ? darkMode
+                                ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
+                                : "bg-[#800020]/5 border-[#800020] text-[#800020] font-bold"
+                              : darkMode
+                                ? "bg-white/5 border-white/5 text-white/50 hover:text-white"
+                                : "bg-[#F8F7F4] border-transparent text-[#1A1A1A]/50 hover:text-[#1A1A1A]"
+                          }`}
+                        >
+                          <Coins className="w-4 h-4 shrink-0" />
+                          <span className="font-mono text-[8px] uppercase tracking-wider font-bold">Dogecoin</span>
+                        </button>
+                      )}
+
                       
                     </div>
 
@@ -1403,12 +1579,12 @@ export default function ReservationSystem({
                           }`}>
                             <Lock className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                             <div>
-                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>SECURE GATEWAY ENCRYPTION</span>
-                              Your payment is securely processed and encrypted via our 256-bit pasture-to-plate billing gateway. Your bulk beef share reservation is immediately logged upon card verification and sent to Hendrick's butchering queue for immediate custom preparation.
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>CARD PAYMENT VIA MOONPAY</span>
+                              Your card details are entered on MoonPay's hosted page and never touch this site. MoonPay delivers USDT (TRC20) to the ranch wallet, and our team verifies the deposit by hand before your share enters Hendrick's butchering queue.
                             </div>
                           </div>
                           <div className="mt-4 text-xs bg-emerald-700/10 border border-emerald-700/20 text-emerald-700 dark:text-emerald-400 p-4 text-center font-bold font-mono tracking-widest uppercase">
-                            Click 'Place Secure Order' below to open the secure payment portal and complete your purchase.
+                            Placing the order below files your order, then opens MoonPay's secure card page for the exact amount.
                           </div>
                         </>
                       ) : (
@@ -1421,12 +1597,12 @@ export default function ReservationSystem({
                           }`}>
                             <Coins className={`w-5 h-5 shrink-0 mt-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#800020]"}`} />
                             <div>
-                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>CRYPTOCURRENCY RESERVATION INSTANT SETTLEMENT</span>
-                              Transfer the exact cryptocurrency conversion amount below to our multi-signature cold storage address. Our automated blockchain listener continuously monitors the mempool. As soon as the first confirmation is detected, your bulk beef stock reservation is secured instantly.
+                              <span className={`font-bold block uppercase tracking-wider mb-0.5 ${darkMode ? "text-[#FF6347]" : "text-[#1A1A1A]"}`}>DIRECT CRYPTOCURRENCY SETTLEMENT</span>
+                              Placing the order issues the exact amount and the deposit address for <strong>this</strong> order. Send the funds from your wallet, then submit the transaction hash — our team matches every deposit manually against the ranch wallet before anything leaves the ranch.
                             </div>
                           </div>
                           <div className="mt-4 text-xs bg-emerald-700/10 border border-emerald-700/20 text-emerald-700 dark:text-emerald-400 p-4 text-center font-bold font-mono tracking-widest uppercase">
-                            Click 'Place Secure Order' below to open the secure payment portal and complete your purchase.
+                            Placing the order below files your order and shows the deposit address for manual review.
                           </div>
                         </>
                       )}
@@ -1443,11 +1619,18 @@ export default function ReservationSystem({
                     >
                       <ShieldCheck className="w-4 h-4" />
                       <span>
-                        {paymentMethod === "card" 
-                          ? "Place Secure Order" 
-                          : "Verify Blockchain Deposit & Place Order"}
+                        {paymentMethod === "card"
+                          ? "Place Secure Order"
+                          : "Place Order & Get Deposit Address"}
                       </span>
                     </button>
+
+                    {checkoutError && (
+                      <div className="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 p-4 text-[11px] text-red-700 dark:text-red-300 flex items-start gap-2.5 leading-relaxed">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                        <span>{checkoutError}</span>
+                      </div>
+                    )}
 
                   </div>
 

@@ -331,9 +331,12 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                     darkMode ? "border-white/5" : "border-[#1A1A1A]/10"
                   }`}>
                     {/* Color-filled layer representing beef portion */}
+                    {/* Only ONE text colour may be applied: a base `text-white` here
+                        fought the conditional `text-black`, and which won depended on
+                        stylesheet order rather than the theme. */}
                     <div 
-                      className={`w-full transition-all duration-500 flex items-center justify-center font-mono text-xs text-white font-bold opacity-95 ${
-                        darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020]"
+                      className={`w-full transition-all duration-500 flex items-center justify-center font-mono text-xs font-bold opacity-95 ${
+                        darkMode ? "bg-[#FF6347] text-black" : "bg-[#800020] text-white"
                       }`}
                       style={{ height: `${stats.percentOfStandardUpright}%` }}
                     >
@@ -390,16 +393,16 @@ export default function CutEstimator({ onAddToCart, cartItems, darkMode = false 
                 darkMode ? "bg-[#0A0A0A] text-white" : "bg-[#1A1A1A] text-white"
               }`}>
                 <div className="flex justify-between items-center text-left font-mono text-xs uppercase tracking-wider mb-1.5">
-                  <span className={darkMode ? "text-[#FF6347]" : "text-[#800020]"}>Package Price</span>
-                  <span className="text-white/45">Free Insulated Shipping</span>
+                  {/* This panel is dark in BOTH themes, so it always needs the bright
+                      accent - the maroon used on light cards vanishes on it. */}
+                  <span className="text-[#FF6347]">Package Price</span>
+                  <span className="text-white/60">Free Insulated Shipping</span>
                 </div>
                 <div className="flex justify-between items-baseline">
                   <span className="font-sans text-xl font-bold text-white">
                     {activePkg.name.split(" (")[0]}
                   </span>
-                  <span className={`font-sans text-3xl font-black ${
-                    darkMode ? "text-[#FF6347]" : "text-[#800020]"
-                  }`}>
+                  <span className="font-sans text-3xl font-black text-[#FF6347]">
                     ${activePkg.salePrice.toFixed(2)}
                   </span>
                 </div>

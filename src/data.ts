@@ -1,8 +1,19 @@
 import { BeefPackage } from "./types";
 
+/**
+ * Default receiving wallets. These are only the FALLBACK defaults for the
+ * server (see server.ts); the browser never reads them - checkout asks the
+ * server for its payment config instead, so a wallet change can never leave the
+ * MoonPay widget and the order record disagreeing.
+ */
 export const MERCHANT_WALLETS = {
   btc: "1PmikzBcPStgrkx7wHx3qBswjpkugvfGGW",
   usdt_trc20: "TVN2EpTEC8xMbRR1RoF7eNrp4j2nXbvrPd",
+  // Dogecoin is advertised in the brand copy but was never wired up: there is no
+  // real DOGE address to send funds to. Leave this empty until the ranch
+  // supplies one (or set MERCHANT_DOGE_ADDRESS on the server) - the checkout
+  // only offers DOGE when an address exists.
+  doge: "",
 };
 
 export const BEEF_PACKAGES: BeefPackage[] = [

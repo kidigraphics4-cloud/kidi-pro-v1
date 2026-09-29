@@ -8,6 +8,7 @@ import ButcherHotline from "./components/ButcherHotline";
 import ReservationSystem from "./components/ReservationSystem";
 import Heritage from "./components/Heritage";
 import ShippingTracker from "./components/ShippingTracker";
+import AdminOrders from "./components/AdminOrders";
 import { CartItem, User } from "./types";
 import BrandLogo from "./components/BrandLogo";
 import Footer from "./components/Footer";
@@ -467,6 +468,14 @@ export default function App() {
             <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
               {renderBackButton()}
               <ShippingTracker darkMode={darkMode} />
+            </div>
+          )}
+
+          {/* Ranch staff portal - manual payment verification & manual logistics */}
+          {activeScreen === "admin" && (
+            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+              {renderBackButton()}
+              <AdminOrders darkMode={darkMode} />
             </div>
           )}
 
