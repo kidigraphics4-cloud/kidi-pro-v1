@@ -238,275 +238,275 @@ export const RANCH_INFO = {
 
 export const CUT_VISUALS: Record<string, { image: string; price: string; desc: string; calories: string; category: "steak" | "roast" | "slow-cook" | "ground" }> = {
   "Ribeye Steak": {
-    image: "/images/single_ribeye.png",
+    image: "/images/cuts/cut_ribeye.jpg",
     price: "$24.99/lb Retail Value",
-    desc: "Prized for rich, dense marbling, exceptional flavor, and supreme juiciness. Excellent for skillet searing.",
+    desc: "Prized for rich, dense marbling, prominent spinalis cap, and supreme juiciness. Excellent for cast-iron searing.",
     calories: "291 kcal",
     category: "steak"
   },
   "Ribeye Steaks": {
-    image: "/images/single_ribeye.png",
+    image: "/images/cuts/cut_ribeye.jpg",
     price: "$24.99/lb Retail Value",
-    desc: "Prized for rich, dense marbling, exceptional flavor, and supreme juiciness. Excellent for skillet searing.",
+    desc: "Prized for rich, dense marbling, prominent spinalis cap, and supreme juiciness. Excellent for cast-iron searing.",
     calories: "291 kcal",
     category: "steak"
   },
   "Filet Mignon Steak": {
-    image: "/images/single_filet.png",
+    image: "/images/cuts/cut_filet_mignon.jpg",
     price: "$32.99/lb Retail Value",
-    desc: "The absolute most tender steak on the animal. Unmatched buttery texture that melts in your mouth.",
+    desc: "Thick cylindrical tenderloin medallion—the most tender cut on the animal with unmatched buttery texture.",
     calories: "185 kcal",
     category: "steak"
   },
   "Filet Mignon Steaks": {
-    image: "/images/single_filet.png",
+    image: "/images/cuts/cut_filet_mignon.jpg",
     price: "$32.99/lb Retail Value",
-    desc: "The absolute most tender steak on the animal. Unmatched buttery texture that melts in your mouth.",
+    desc: "Thick cylindrical tenderloin medallion—the most tender cut on the animal with unmatched buttery texture.",
     calories: "185 kcal",
     category: "steak"
   },
   "Filet Steaks": {
-    image: "/images/single_filet.png",
+    image: "/images/cuts/cut_filet_mignon.jpg",
     price: "$32.99/lb Retail Value",
-    desc: "The absolute most tender steak on the animal. Unmatched buttery texture that melts in your mouth.",
+    desc: "Thick cylindrical tenderloin medallion—the most tender cut on the animal with unmatched buttery texture.",
     calories: "185 kcal",
     category: "steak"
   },
   "New York Strip Steak": {
-    image: "/images/single_nystrip.png",
+    image: "/images/cuts/cut_ny_strip.jpg",
     price: "$21.99/lb Retail Value",
-    desc: "A steakhouse classic. Features a robust beefy flavor with a signature firm, delicious bite.",
+    desc: "A steakhouse classic cut from the strip loin with a clean exterior fat cap and bold, robust beef flavor.",
     calories: "220 kcal",
     category: "steak"
   },
   "NY Strip Steaks": {
-    image: "/images/single_nystrip.png",
+    image: "/images/cuts/cut_ny_strip.jpg",
     price: "$21.99/lb Retail Value",
-    desc: "A steakhouse classic. Features a robust beefy flavor with a signature firm, delicious bite.",
+    desc: "A steakhouse classic cut from the strip loin with a clean exterior fat cap and bold, robust beef flavor.",
     calories: "220 kcal",
     category: "steak"
   },
   "Sirloin Steak": {
-    image: "/images/single_sirloin.png",
+    image: "/images/cuts/cut_sirloin.jpg",
     price: "$16.99/lb Retail Value",
-    desc: "A lean, muscular cut that balances deep, authentic beef flavor with excellent tenderness.",
+    desc: "A lean, cleanly trimmed top sirloin cut balancing deep pasture-raised beef flavor with everyday tenderness.",
     calories: "180 kcal",
     category: "steak"
   },
   "Sirloin Steaks": {
-    image: "/images/single_sirloin.png",
+    image: "/images/cuts/cut_sirloin.jpg",
     price: "$16.99/lb Retail Value",
-    desc: "A lean, muscular cut that balances deep, authentic beef flavor with excellent tenderness.",
+    desc: "A lean, cleanly trimmed top sirloin cut balancing deep pasture-raised beef flavor with everyday tenderness.",
     calories: "180 kcal",
     category: "steak"
   },
   "Flat Iron Steak": {
-    image: "/images/single_flat_iron.png",
+    image: "/images/cuts/cut_flat_iron.jpg",
     price: "$18.99/lb Retail Value",
-    desc: "Incredibly tender and finely textured with rich, sweet marbling throughout. A rancher's top pick.",
+    desc: "Incredibly tender and finely textured shoulder cut with rich, sweet marbling throughout. A rancher's top pick.",
     calories: "200 kcal",
     category: "steak"
   },
   "Flat Iron Steaks": {
-    image: "/images/single_flat_iron.png",
+    image: "/images/cuts/cut_flat_iron.jpg",
     price: "$18.99/lb Retail Value",
-    desc: "Incredibly tender and finely textured with rich, sweet marbling throughout. A rancher's top pick.",
+    desc: "Incredibly tender and finely textured shoulder cut with rich, sweet marbling throughout. A rancher's top pick.",
     calories: "200 kcal",
     category: "steak"
   },
   "Flank Steak": {
-    image: "/images/single_flank.png",
+    image: "/images/cuts/cut_flank.jpg",
     price: "$15.99/lb Retail Value",
-    desc: "Long, thin cut with a prominent grain. Ideal for marinating and quick high-heat searing.",
+    desc: "Flat, elongated lean cut with distinct parallel muscle fibers. Ideal for marinating, high-heat searing, and thin slicing.",
     calories: "165 kcal",
     category: "steak"
   },
   "Skirt Steak": {
-    image: "/images/single_skirt.png",
+    image: "/images/cuts/cut_skirt.jpg",
     price: "$15.99/lb Retail Value",
-    desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
+    desc: "Long, thin, heavily grained diaphragm cut with intense beefy richness. Unbeatable for sizzling fajitas and carne asada.",
     calories: "240 kcal",
     category: "steak"
   },
   "Skirt or Flank Steak": {
-    image: "/images/single_skirt.png",
+    image: "/images/cuts/cut_skirt.jpg",
     price: "$15.99/lb Retail Value",
-    desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
+    desc: "Outstanding beefy depth with pronounced grain. Excellent choice for high-heat skillet fajitas and quick searing.",
     calories: "210 kcal",
     category: "steak"
   },
   "Skirt Steak Packs": {
-    image: "/images/single_skirt.png",
+    image: "/images/cuts/cut_skirt.jpg",
     price: "$15.99/lb Retail Value",
-    desc: "Outstanding beefy depth. Excellent choice for high-heat skillet fajitas and quick stir-frys.",
+    desc: "Long, thin, heavily grained diaphragm cut with intense beefy richness. Unbeatable for sizzling fajitas and carne asada.",
     calories: "240 kcal",
     category: "steak"
   },
   "Tri Tip Steak": {
-    image: "/images/single_tri_tip.jpg",
+    image: "/images/cuts/cut_tri_tip.jpg",
     price: "$17.49/lb Retail Value",
-    desc: "A triangle-shaped roast cut from the bottom sirloin, bursting with classic sirloin beef flavor.",
+    desc: "Distinct triangular bottom-sirloin cut prized for reverse-searing or grilling and slicing thin across the grain.",
     calories: "190 kcal",
     category: "steak"
   },
   "Brisket": {
-    image: "/images/single_brisket.png",
+    image: "/images/cuts/cut_brisket.jpg",
     price: "$12.99/lb Retail Value",
-    desc: "Rich in collagen. Yields spectacular tenderness when smoked low-and-slow over hickory hardwood.",
+    desc: "Whole flat and point packer cut with a smooth white fat cap. Yields melt-in-your-mouth tenderness when smoked low and slow.",
     calories: "340 kcal",
     category: "slow-cook"
   },
   "Whole Brisket": {
-    image: "/images/single_brisket.png",
+    image: "/images/cuts/cut_brisket.jpg",
     price: "$12.99/lb Retail Value",
-    desc: "Rich in collagen. Yields spectacular tenderness when smoked low-and-slow over hickory hardwood.",
+    desc: "Whole flat and point packer cut with a smooth white fat cap. Yields melt-in-your-mouth tenderness when smoked low and slow.",
     calories: "340 kcal",
     category: "slow-cook"
   },
   "Cubed Steak": {
-    image: "/images/single_cubed.png",
+    image: "/images/cuts/cut_cubed.jpg",
     price: "$11.99/lb Retail Value",
-    desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
+    desc: "Mechanically tenderized cutlet with our butcher's signature crisscross pattern. Classic for pan-frying or country-fried steak.",
     calories: "170 kcal",
-    category: "slow-cook"
+    category: "steak"
   },
   "Cubed Steaks": {
-    image: "/images/single_cubed.png",
+    image: "/images/cuts/cut_cubed.jpg",
     price: "$11.99/lb Retail Value",
-    desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
+    desc: "Mechanically tenderized cutlet with our butcher's signature crisscross pattern. Classic for pan-frying or country-fried steak.",
     calories: "170 kcal",
-    category: "slow-cook"
+    category: "steak"
   },
   "Cubed Steak Packs": {
-    image: "/images/single_cubed.png",
+    image: "/images/cuts/cut_cubed.jpg",
     price: "$11.99/lb Retail Value",
-    desc: "Pre-tenderized by our master butcher. Highly popular for pan-frying or chicken-fried steak.",
+    desc: "Mechanically tenderized cutlet with our butcher's signature crisscross pattern. Classic for pan-frying or country-fried steak.",
     calories: "170 kcal",
-    category: "slow-cook"
+    category: "steak"
   },
   "Chuck Roast": {
-    image: "/images/single_roast.png",
+    image: "/images/cuts/cut_chuck_roast.jpg",
     price: "$10.99/lb Retail Value",
-    desc: "Deeply beefy, marbled cut from the shoulder block. Braises down into a tender classic pot roast.",
+    desc: "Well-marbled rectangular shoulder roast with rich natural seams. Braises down into a fork-tender classic pot roast.",
     calories: "280 kcal",
     category: "roast"
   },
   "Chuck Roasts": {
-    image: "/images/single_roast.png",
+    image: "/images/cuts/cut_chuck_roast.jpg",
     price: "$10.99/lb Retail Value",
-    desc: "Deeply beefy, marbled cut from the shoulder block. Braises down into a tender classic pot roast.",
+    desc: "Well-marbled rectangular shoulder roast with rich natural seams. Braises down into a fork-tender classic pot roast.",
     calories: "280 kcal",
     category: "roast"
   },
   "Rump Roast": {
-    image: "/images/beef_roast_1783821952603.jpg",
+    image: "/images/cuts/cut_rump_roast.jpg",
     price: "$11.49/lb Retail Value",
-    desc: "Lean and highly flavorful roast. Ideal for oven-roasting and slicing thin for roast beef sandwiches.",
+    desc: "Dense, lean triangular-round roast with a delicate outer fat rim. Ideal for Sunday oven roasting and thin deli slicing.",
     calories: "160 kcal",
     category: "roast"
   },
   "Sirloin Tip Roast": {
-    image: "/images/beef_roast_1783821952603.jpg",
+    image: "/images/cuts/cut_sirloin_tip_roast.jpg",
     price: "$12.49/lb Retail Value",
-    desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
+    desc: "Smooth, lean boneless oval roast cleanly trimmed by our butchers. Slow-roasts evenly and carves into tidy holiday slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Sirloin Tip Roasts": {
-    image: "/images/beef_roast_1783821952603.jpg",
+    image: "/images/cuts/cut_sirloin_tip_roast.jpg",
     price: "$12.49/lb Retail Value",
-    desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
+    desc: "Smooth, lean boneless oval roast cleanly trimmed by our butchers. Slow-roasts evenly and carves into tidy holiday slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Short Ribs": {
-    image: "/images/short_ribs_1783821964243.jpg",
+    image: "/images/cuts/cut_short_ribs.jpg",
     price: "$14.99/lb Retail Value",
-    desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
+    desc: "Thick, meaty bone-in English-cut beef ribs with deep marbling. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Short Ribs Packs": {
-    image: "/images/short_ribs_1783821964243.jpg",
+    image: "/images/cuts/cut_short_ribs.jpg",
     price: "$14.99/lb Retail Value",
-    desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
+    desc: "Thick, meaty bone-in English-cut beef ribs with deep marbling. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Fajita Meat": {
-    image: "/images/single_fajita.png",
+    image: "/images/cuts/cut_fajita_meat.jpg",
     price: "$12.99/lb Retail Value",
-    desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
+    desc: "Neat raw hand-sliced lean beef strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Fajita Meat Packs (1 lb)": {
-    image: "/images/single_fajita.png",
+    image: "/images/cuts/cut_fajita_meat.jpg",
     price: "$12.99/lb Retail Value",
-    desc: "Pre-sliced, lean steak strips ready to sizzle with peppers, onions, and traditional fajita spices.",
+    desc: "Neat raw hand-sliced lean beef strips ready to sizzle with peppers, onions, and traditional fajita spices.",
     calories: "170 kcal",
     category: "slow-cook"
   },
   "Stew Meat": {
-    image: "/images/single_stew.png",
+    image: "/images/cuts/cut_stew_meat.jpg",
     price: "$10.49/lb Retail Value",
-    desc: "Hand-cubed boneless beef chunks. Ready to be slow-simmered into hearty winter soups or cozy stews.",
+    desc: "Uniform hand-cubed boneless beef chuck chunks ready to slow-simmer into hearty winter soups or cozy stews.",
     calories: "210 kcal",
     category: "slow-cook"
   },
   "Stew Meat Packs (1 lb)": {
-    image: "/images/single_stew.png",
+    image: "/images/cuts/cut_stew_meat.jpg",
     price: "$10.49/lb Retail Value",
-    desc: "Hand-cubed boneless beef chunks. Ready to be slow-simmered into hearty winter soups or cozy stews.",
+    desc: "Uniform hand-cubed boneless beef chuck chunks ready to slow-simmer into hearty winter soups or cozy stews.",
     calories: "210 kcal",
     category: "slow-cook"
   },
   "Beef Tips": {
-    image: "/images/single_beef_tips.png",
+    image: "/images/cuts/cut_beef_tips.jpg",
     price: "$13.49/lb Retail Value",
-    desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
+    desc: "Tender hand-trimmed sirloin and tenderloin tips. Sear quickly in a hot skillet with foaming garlic herb butter.",
     calories: "190 kcal",
     category: "steak"
   },
   "Beef Tips Packs (1 lb)": {
-    image: "/images/single_beef_tips.png",
+    image: "/images/cuts/cut_beef_tips.jpg",
     price: "$13.49/lb Retail Value",
-    desc: "Tender sirloin and tenderloin tips. Cook quickly in a hot skillet with foaming butter.",
+    desc: "Tender hand-trimmed sirloin and tenderloin tips. Sear quickly in a hot skillet with foaming garlic herb butter.",
     calories: "190 kcal",
     category: "steak"
   },
   "Premium Ground Beef": {
-    image: "/images/single_ground.png",
+    image: "/images/cuts/cut_ground_85_15.jpg",
     price: "$8.99/lb Retail Value",
-    desc: "Signature blend of lean pasture-raised beef trimmings. Rich, juicy flavor that elevates burgers.",
-    calories: "287 kcal",
+    desc: "Freshly coarse-ground ruby-red pasture-raised beef blend. Rich, clean flavor that elevates burgers and chili.",
+    calories: "240 kcal",
     category: "ground"
   },
   "Ground Beef (80/20)": {
-    image: "/images/single_ground_new.png",
+    image: "/images/cuts/cut_ground_80_20.jpg",
     price: "$8.99/lb Retail Value",
-    desc: "Signature blend of 80% lean pasture beef trimmings. Rich, juicy flavor that elevates any ground recipe.",
+    desc: "Signature 80% lean pasture-raised beef blend with rich marbling for juicy cast-iron burgers and hearty meatballs.",
     calories: "287 kcal",
     category: "ground"
   },
   "Ground Beef (85/15)": {
-    image: "/images/single_ground_new.png",
+    image: "/images/cuts/cut_ground_85_15.jpg",
     price: "$8.99/lb Retail Value",
-    desc: "Signature blend of 85% lean pasture beef trimmings. Incredibly versatile and clean.",
+    desc: "Freshly ground ruby-red 85/15 grass-fed beef blend—incredibly lean, clean, and versatile for everyday family meals.",
     calories: "240 kcal",
     category: "ground"
   },
   "Picanha (Rump Cap)": {
-    image: "/images/single_picanha.png",
+    image: "/images/cuts/cut_picanha.jpg",
     price: "$19.99/lb Retail Value",
-    desc: "Brazilian steakhouse specialty. Boasts a thick, buttery fat cap that melts down beautifully.",
+    desc: "Brazilian steakhouse specialty cut from the rump cap, crowned with a thick buttery fat cap that renders beautifully.",
     calories: "260 kcal",
     category: "steak"
   }
 };
 
 export const DEFAULT_CUT_VISUAL = {
-  image: "/images/single_ribeye.png",
+  image: "/images/cuts/cut_ribeye.jpg",
   price: "$12.99/lb Retail Value",
   desc: "Locally raised, artisanally cut premium beef portion.",
   calories: "200 kcal",

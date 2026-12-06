@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BEEF_PACKAGES, findProductById } from "./data";
+import fs from "node:fs";
+import path from "node:path";
+import { BEEF_PACKAGES, CUT_VISUALS, findProductById } from "./data";
 import { priceCart, TRACKING_FEE_USD } from "./pricing";
 
 test("catalog exposes all 5 Christmas special beef packages with expected prices and weights", () => {
@@ -19,6 +21,28 @@ test("catalog exposes all 5 Christmas special beef packages with expected prices
     assert.ok(pkg.regularPrice > pkg.salePrice, `${pkg.id} should have a Christmas discount`);
     assert.ok(pkg.imageUrl.startsWith("/images/"), `${pkg.id} should use a local /images/ path`);
     assert.ok(pkg.contents.length >= 14, `${pkg.id} should list cut allocations`);
+  }
+});
+
+test("every included harvest cut across all beef shares uses a unique existing studio image", () => {
+  for (const pkg of BEEF_PACKAGES) {
+    const seenImages = new Set<string>();
+    for (const cut of pkg.contents) {
+      const visual = CUT_VISUALS[cut.name];
+      assert.ok(visual, `Missing CUT_VISUALS entry for "${cut.name}" in ${pkg.id}`);
+      assert.ok(
+        visual.image.startsWith("/images/cuts/cut_"),
+        `Expected regenerated studio cut image for "${cut.name}", got "${visual.image}"`
+      );
+      assert.ok(
+        !seenImages.has(visual.image),
+        `Duplicate cut image "${visual.image}" found for "${cut.name}" in ${pkg.id}`
+      );
+      seenImages.add(visual.image);
+
+      const diskPath = path.join(process.cwd(), "public", visual.image);
+      assert.ok(fs.existsSync(diskPath), `Image file missing on disk: ${diskPath}`);
+    }
   }
 });
 
