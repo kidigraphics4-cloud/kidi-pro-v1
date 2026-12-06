@@ -15,8 +15,7 @@
 
 import dotenv from "dotenv";
 import crypto from "crypto";
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
+import { DatabaseSync } from "node:sqlite";
 import path from "path";
 
 dotenv.config();
@@ -420,45 +419,40 @@ process.exit(failures === 0 ? 0 : 1);
 
 /** Remove test orders directly from the local SQLite file. */
 async function cleanupOrders(invoiceIds) {
-  const db = await open({
-    filename: path.join(process.cwd(), "ranch_database.sqlite"),
-    driver: sqlite3.Database,
-  });
+  const db = new DatabaseSync(path.join(process.cwd(), "ranch_database.sqlite"));
+  const delEvents = db.prepare("DELETE FROM order_events WHERE invoice_id = ?");
+  const delOrder = db.prepare("DELETE FROM orders WHERE invoice_id = ?");
   for (const id of invoiceIds) {
-    await db.run("DELETE FROM order_events WHERE invoice_id = ?", [id]);
-    await db.run("DELETE FROM orders WHERE invoice_id = ?", [id]);
+    delEvents.run(id);
+    delOrder.run(id);
   }
-  await db.close();
+  db.close();
   console.log(`Cleaned up test order(s): ${invoiceIds.join(", ")}`);
 }
 
 /** Remove a smoke-test account together with its sign-in history. */
 async function cleanupAccount(email) {
-  const db = await open({
-    filename: path.join(process.cwd(), "ranch_database.sqlite"),
-    driver: sqlite3.Database,
-  });
-  await db.run("DELETE FROM user_sessions WHERE email = ?", [email]);
-  const result = await db.run("DELETE FROM users WHERE email = ?", [email]);
-  await db.close();
-  return result.changes;
+  const db = new DatabaseSync(path.join(process.cwd(), "ranch_database.sqlite"));
+  db.prepare("DELETE FROM user_sessions WHERE email = ?").run(email);
+  const result = db.prepare("DELETE FROM users WHERE email = ?").run(email);
+  db.close();
+  return Number(result.changes);
 }
 
 /** Delete every order created by this smoke test. */
 async function cleanupSmokeOrders() {
-  const db = await open({
-    filename: path.join(process.cwd(), "ranch_database.sqlite"),
-    driver: sqlite3.Database,
-  });
-  const rows = await db.all("SELECT invoice_id FROM orders WHERE email = ?", ["smoke@example.com"]);
+  const db = new DatabaseSync(path.join(process.cwd(), "ranch_database.sqlite"));
+  const rows = db.prepare("SELECT invoice_id FROM orders WHERE email = ?").all("smoke@example.com");
+  const delEvents = db.prepare("DELETE FROM order_events WHERE invoice_id = ?");
+  const delOrder = db.prepare("DELETE FROM orders WHERE invoice_id = ?");
   for (const row of rows) {
-    await db.run("DELETE FROM order_events WHERE invoice_id = ?", [row.invoice_id]);
-    await db.run("DELETE FROM orders WHERE invoice_id = ?", [row.invoice_id]);
+    delEvents.run(row.invoice_id);
+    delOrder.run(row.invoice_id);
   }
-  await db.run("DELETE FROM user_sessions WHERE email = ?", [SMOKE_ACCOUNT_EMAIL]);
-  const accounts = await db.run("DELETE FROM users WHERE email = ?", [SMOKE_ACCOUNT_EMAIL]);
-  await db.close();
+  db.prepare("DELETE FROM user_sessions WHERE email = ?").run(SMOKE_ACCOUNT_EMAIL);
+  const accounts = db.prepare("DELETE FROM users WHERE email = ?").run(SMOKE_ACCOUNT_EMAIL);
+  db.close();
   console.log(
-    `Removed ${rows.length} smoke-test order(s) and ${accounts.changes} smoke-test account(s) from the local database.`
+    `Removed ${rows.length} smoke-test order(s) and ${Number(accounts.changes)} smoke-test account(s) from the local database.`
   );
 }

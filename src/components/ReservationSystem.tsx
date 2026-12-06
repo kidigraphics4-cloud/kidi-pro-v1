@@ -488,29 +488,29 @@ export default function ReservationSystem({
   return (
     <section 
       id="checkout" 
-      className={`py-20 border-b transition-colors duration-300 ${
+      className={`py-4 sm:py-8 border-b transition-colors duration-300 ${
         darkMode 
-          ? "bg-[#0A0A0A] text-[#F5F5F0] border-white/10" 
-          : "bg-[#F8F7F4] text-[#1A1A1A] border-[#1A1A1A]/10"
+          ? "bg-transparent text-[#F5F2EB] border-white/10" 
+          : "bg-transparent text-[#1C1B18] border-[#E2DDD3]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className={`font-mono text-[10px] uppercase tracking-[0.2em] mb-3 block font-bold transition-colors ${
-            darkMode ? "text-[#FF6347]" : "text-[#800020]"
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <span className={`font-mono text-xs uppercase tracking-[0.18em] mb-2.5 block font-semibold transition-colors ${
+            darkMode ? "text-[#E8D09B]" : "text-[#8B1E24]"
           }`}>
-            100% SECURE DIRECT CHECKOUT
+            100% Secure Direct Checkout
           </span>
-          <h2 className="font-sans text-4xl sm:text-5xl font-normal italic tracking-tight mb-4">
+          <h2 className="font-display text-4xl sm:text-5xl font-semibold tracking-tight mb-4">
             Grassfed Order Portal
           </h2>
-          <div className={`h-[1px] w-24 mx-auto mb-6 transition-colors ${
-            darkMode ? "bg-white/20" : "bg-[#1A1A1A]/20"
+          <div className={`h-[1px] w-24 mx-auto mb-5 transition-colors ${
+            darkMode ? "bg-white/20" : "bg-[#1C1B18]/20"
           }`}></div>
-          <p className={`font-sans text-xs sm:text-sm font-light leading-relaxed transition-colors ${
-            darkMode ? "text-[#F5F5F0]/70" : "text-[#1A1A1A]/70"
+          <p className={`font-sans text-sm font-normal leading-relaxed transition-colors ${
+            darkMode ? "text-[#F5F2EB]/70" : "text-[#57524A]"
           }`}>
             All our bulk orders are shipped directly from our Sulphur Rock pastures. Complete your shipping details and choose between our privacy-focused fiat-to-crypto credit card system or direct cryptocurrency payment.
           </p>

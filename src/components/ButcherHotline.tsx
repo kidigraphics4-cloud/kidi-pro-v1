@@ -124,7 +124,7 @@ export default function ButcherHotline({ darkMode = false }: HumaneStewardshipPr
               darkMode ? "border-white/10 bg-[#141414]" : "border-[#1A1A1A]/10 bg-white"
             }`}>
               <img 
-                src="/src/assets/images/angus_cattle_1783822126097.jpg" 
+                src="/images/angus_cattle_1783822126097.jpg" 
                 alt="Pasture Raised Cattle Sulphur Rock"
                 className="w-full h-full object-cover filter brightness-95 group-hover:scale-102 transition-transform duration-700"
                 referrerPolicy="no-referrer"

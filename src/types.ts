@@ -6,10 +6,15 @@ export interface PackageContentItem {
 export interface BeefPackage {
   id: string;
   name: string;
+  shareLabel?: string;
   description: string;
   regularPrice: number;
   salePrice: number;
-  weightLbs: number; // e.g., 124
+  weightLbs: number; // e.g., 250
+  pricePerLbLabel?: string; // e.g., "Approx. $5.92/lb"
+  taxNote?: string; // e.g., "+ Tax"
+  seasonalTag?: string; // e.g., "Christmas Special"
+  sizeTier?: "starter" | "family" | "reserve";
   grade: string; // e.g., "Choice Grade"
   agingDays: number; // e.g., 20
   feedType: string; // e.g., "100% Grass Fed & Finished" or "Corn & Grass Finished"

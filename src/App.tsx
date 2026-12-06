@@ -13,47 +13,52 @@ import { CartItem, User } from "./types";
 import BrandLogo from "./components/BrandLogo";
 import Footer from "./components/Footer";
 import { FAQ, ShippingPolicy, ReturnsRefunds, PrivacyPolicy, TermsOfService } from "./components/LegalPages";
-import { 
-  ShoppingCart, Menu, X, Landmark, Compass, Calculator, 
-  Sparkles, ShieldCheck, Sun, Moon, LogOut, User as UserIcon,
-  Clock, MapPin, ChevronRight, Beef, ArrowLeft
+import {
+  ShoppingCart,
+  X,
+  Sun,
+  Moon,
+  ArrowLeft,
+  Snowflake,
+  Calculator,
+  MessageSquare,
+  Check,
 } from "lucide-react";
 
 export default function App() {
   const [activeScreen, setActiveScreen] = useState<string>("items");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [activeNavKey, setActiveNavKey] = useState<string>("home");
   const [showExitConfirm, setShowExitConfirm] = useState<boolean>(false);
+  const [showSeasonalBanner, setShowSeasonalBanner] = useState<boolean>(true);
 
-  // State for Dark/Light theme mode toggle
+  // Dark / Light theme state
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem("ranch_dark_mode");
     return saved ? JSON.parse(saved) : false;
   });
-  
-  // State for E-commerce Cart
+
+  // E-commerce Cart
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     const saved = localStorage.getItem("ranch_cart");
     return saved ? JSON.parse(saved) : [];
   });
 
-  // State for User Authentication (Stored on device)
+  // User Authentication
   const [user, setUser] = useState<User | null>(() => {
     const saved = localStorage.getItem("ranch_logged_user");
     return saved ? JSON.parse(saved) : null;
   });
 
-  // State for Toast Notifications
+  // Toast Feedback
   const [toast, setToast] = useState<{ message: string; show: boolean } | null>(null);
 
   const showToast = (message: string) => {
     setToast({ message, show: true });
-    // Auto-hide toast
     setTimeout(() => {
-      setToast((prev) => prev ? { ...prev, show: false } : null);
+      setToast((prev) => (prev ? { ...prev, show: false } : null));
     }, 3000);
   };
 
-  // Persist Theme Preference
   useEffect(() => {
     localStorage.setItem("ranch_dark_mode", JSON.stringify(darkMode));
     if (darkMode) {
@@ -63,25 +68,22 @@ export default function App() {
     }
   }, [darkMode]);
 
-  // Persist Cart
   useEffect(() => {
     localStorage.setItem("ranch_cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // History Popstate
+  // History navigation handling
   useEffect(() => {
-    // When the app mounts, setup the exit_confirm trap
     if (!window.history.state || !window.history.state.screenId) {
-      window.history.replaceState({ screenId: 'exit_confirm' }, "", "");
-      window.history.pushState({ screenId: 'items' }, "", "#items");
+      window.history.replaceState({ screenId: "exit_confirm" }, "", "");
+      window.history.pushState({ screenId: "items" }, "", "#items");
     }
 
     const handlePopState = (event: PopStateEvent) => {
       if (event.state && event.state.screenId) {
-        if (event.state.screenId === 'exit_confirm') {
-          // They pressed back from 'items'. Trap it and show popup.
+        if (event.state.screenId === "exit_confirm") {
           setShowExitConfirm(true);
-          window.history.pushState({ screenId: 'items' }, "", "#items");
+          window.history.pushState({ screenId: "items" }, "", "#items");
         } else {
           setActiveScreen(event.state.screenId);
         }
@@ -94,21 +96,43 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  // Screen navigation helper
-  const handleNavigate = (screenId: string) => {
+  const handleNavigate = (screenId: string, navOverride?: string) => {
     setActiveScreen(screenId);
-    setMobileMenuOpen(false);
+    if (navOverride) {
+      setActiveNavKey(navOverride);
+    } else if (screenId === "items") {
+      setActiveNavKey("home");
+    } else {
+      setActiveNavKey(screenId);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (window.history.state?.screenId !== screenId) {
       window.history.pushState({ screenId }, "", `#${screenId}`);
     }
   };
-  
-  // Render back button helper
+
+  const handleGoToShares = () => {
+    setActiveNavKey("shares");
+    if (activeScreen !== "items") {
+      setActiveScreen("items");
+      if (window.history.state?.screenId !== "items") {
+        window.history.pushState({ screenId: "items" }, "", "#items");
+      }
+      setTimeout(() => {
+        const el = document.getElementById("shop");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      const el = document.getElementById("shop");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   const renderBackButton = () => {
     if (activeScreen === "items") return null;
     return (
-      <button 
+      <button
+        type="button"
         onClick={() => {
           if (window.history.state) {
             window.history.back();
@@ -116,19 +140,18 @@ export default function App() {
             handleNavigate("items");
           }
         }}
-        className={`flex items-center gap-2 px-4 py-2 mb-6 font-sans text-xs font-bold uppercase tracking-widest border transition-all duration-300 ${
-          darkMode 
-            ? "border-white/20 text-white hover:bg-white/10" 
-            : "border-[#800020]/20 text-[#800020] hover:bg-[#800020]/10"
+        className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] mb-6 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
+          darkMode
+            ? "border-[#EDEBDD]/15 text-[#EDEBDD] hover:bg-[#EDEBDD]/10"
+            : "border-[#1B1717]/15 bg-[#FAF9F2] text-[#1B1717] hover:bg-white"
         }`}
       >
-        <ArrowLeft className="w-4 h-4" />
-        Back
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+        <span>Back to Store</span>
       </button>
     );
   };
 
-  // Cart quantity handlers
   const handleAddToCart = (packageId: string) => {
     setCartItems((prev) => {
       const existing = prev.find((item) => item.packageId === packageId);
@@ -139,11 +162,12 @@ export default function App() {
       }
       return [...prev, { packageId, quantity: 1 }];
     });
-    
-    // Smoothly toast confirmation, and do NOT navigate out of screen!
-    const pkg = BEEF_PACKAGES.find(p => p.id === packageId);
+
+    const pkg = BEEF_PACKAGES.find((p) => p.id === packageId);
     if (pkg) {
-      showToast(`Added ${pkg.name.split(" (")[0]} to your cart!`);
+      showToast(`Added ${pkg.name.split(" (")[0]} to your cart`);
+    } else {
+      showToast("Added cut to your cart");
     }
   };
 
@@ -162,16 +186,12 @@ export default function App() {
     setCartItems([]);
   };
 
-  // Auth handlers
   const handleLogin = (userData: User) => {
     setUser(userData);
     localStorage.setItem("ranch_logged_user", JSON.stringify(userData));
-    // Remember which server-side session this device opened so logging out can
-    // close it (staff can then tell an ended session from an unclosed one).
     if (userData.sessionId) {
       localStorage.setItem("ranch_session_id", userData.sessionId);
     }
-    // Direct checkout or profile dashboard
     handleNavigate("checkout");
   };
 
@@ -181,7 +201,7 @@ export default function App() {
       fetch("/api/logout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId })
+        body: JSON.stringify({ sessionId }),
       }).catch((err) => console.error("Could not close the login session:", err));
       localStorage.removeItem("ranch_session_id");
     }
@@ -191,229 +211,211 @@ export default function App() {
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
-  // Nav configuration
-  const navItems = [
-    { id: "items", label: "Premium Shares", icon: Compass, subLabel: "Steaks, Roasts & Cuts" },
-    { id: "calculator", label: "Space Calculator", icon: Calculator, subLabel: "Freezer Space Planner" },
-    { id: "checkout", label: "Grassfield Order Portal", icon: ShoppingCart, subLabel: "Review & Checkout" },
-    { id: "education", label: "Butcher Advice", icon: Sparkles, subLabel: "Anatomy & AI Consult" },
-    { id: "tracking", label: "Order Tracking", icon: ShieldCheck, subLabel: "Refrigerated Transit" },
-    { id: "history", label: "Ranch Heritage", icon: Landmark, subLabel: "5th Generation Story" }
+  // Unified 5-link top navigation across Desktop, Tablet, and Mobile
+  const navLinks: {
+    key: string;
+    label: string;
+    compactLabel: string;
+    onClick: () => void;
+  }[] = [
+    {
+      key: "home",
+      label: "Home",
+      compactLabel: "Home",
+      onClick: () => handleNavigate("items", "home"),
+    },
+    {
+      key: "shares",
+      label: "Beef Shares",
+      compactLabel: "Beef Shares",
+      onClick: handleGoToShares,
+    },
+    {
+      key: "calculator",
+      label: "Freezer Space Planner",
+      compactLabel: "Freezer Planner",
+      onClick: () => handleNavigate("calculator", "calculator"),
+    },
+    {
+      key: "education",
+      label: "Butcher Advice",
+      compactLabel: "Butcher Advice",
+      onClick: () => handleNavigate("education", "education"),
+    },
+    {
+      key: "tracking",
+      label: "Order Tracking",
+      compactLabel: "Order Tracking",
+      onClick: () => handleNavigate("tracking", "tracking"),
+    },
   ];
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 font-sans antialiased flex flex-col md:flex-row ${
-      darkMode 
-        ? "bg-[#0A0A0A] text-white selection:bg-[#FF6347] selection:text-black" 
-        : "bg-[#F8F7F4] text-[#1A1A1A] selection:bg-[#800020] selection:text-white"
-    }`}>
-      
-      {/* --- RESPONSIVE MOBILE TOP BAR --- */}
-      <div className={`md:hidden sticky top-0 z-40 px-5 py-4 border-b flex items-center justify-between backdrop-blur-md transition-colors ${
-        darkMode ? "bg-[#0A0A0A]/95 border-white/10" : "bg-[#F8F7F4]/95 border-[#1A1A1A]/10"
-      }`}>
-        <BrandLogo darkMode={darkMode} variant="header" className="w-48 max-w-[190px]" />
-        <div className="flex items-center gap-3">
-          {/* Cart Trigger button */}
-          <button
-            onClick={() => handleNavigate("checkout")}
-            className={`relative p-2 border ${
-              darkMode ? "border-white/10 text-white" : "border-black/10 text-[#1A1A1A]"
-            }`}
-          >
-            <ShoppingCart className="w-4 h-4" />
-            {totalCartCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#6b705c] text-white text-[10px] font-mono font-bold flex items-center justify-center">
-                {totalCartCount}
-              </span>
-            )}
-          </button>
-          {/* Drawer trigger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 border ${
-              darkMode ? "border-white/10 text-white" : "border-black/10 text-[#1A1A1A]"
-            }`}
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-      </div>
-
-      {/* --- SIDEBAR CONTAINER (DESKTOP PERSISTENT & MOBILE DRAWER) --- */}
-      <aside className={`fixed md:sticky top-0 left-0 h-screen w-72 shrink-0 z-50 flex flex-col justify-between border-r p-6 overflow-y-auto transition-all duration-300 transform md:transform-none ${
-        mobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
-      } ${
-        darkMode 
-          ? "bg-[#0E0E0E] border-white/10 text-[#F5F5F0]" 
-          : "bg-[#f2efeb] border-[#1c1c1a]/10 text-[#1c1c1a]"
-      }`}>
-        
-        <div className="space-y-8 text-left">
-          {/* Header Branding */}
-          <div className="flex justify-between items-start">
-            <div className="w-full flex justify-center">
-              <BrandLogo darkMode={darkMode} variant="sidebar" className="w-full max-w-[210px]" />
+    <div
+      className={`min-h-screen transition-colors duration-300 font-sans antialiased flex flex-col ${
+        darkMode
+          ? "bg-[#1B1717] text-[#EDEBDD] selection:bg-[#810100] selection:text-[#EDEBDD]"
+          : "bg-[#EDEBDD] text-[#1B1717] selection:bg-[#810100] selection:text-[#EDEBDD]"
+      }`}
+    >
+      {/* Slim Dismissible Maroon Christmas Announcement Bar (scrolls naturally, <= 36px) */}
+      {showSeasonalBanner && (
+        <div className="bg-[#630000] text-[#EDEBDD] border-b border-[#EDEBDD]/15">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 min-w-0 truncate">
+              <Snowflake className="w-3.5 h-3.5 text-[#EDEBDD] shrink-0" aria-hidden="true" />
+              <p className="truncate font-medium">
+                <span className="hidden sm:inline">
+                  Merry Christmas · The Grassfedbeef Holiday Specials are live — save up to $680 plus free winter insulated shipping
+                </span>
+                <span className="sm:hidden">
+                  Christmas Specials · Save up to $680
+                </span>
+              </p>
             </div>
-            {/* Mobile close button inside drawer */}
-            <button 
-              onClick={() => setMobileMenuOpen(false)}
-              className="md:hidden p-1 opacity-60 hover:opacity-100 shrink-0 ml-2"
+            <button
+              type="button"
+              onClick={() => setShowSeasonalBanner(false)}
+              aria-label="Dismiss holiday banner"
+              className="p-1.5 -mr-1.5 text-[#EDEBDD]/75 hover:text-white transition-colors cursor-pointer shrink-0"
             >
-              <X className="w-5 h-5" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
+        </div>
+      )}
 
-          {/* User auth mini card */}
-          <div className={`p-3.5 border flex items-center justify-between ${
-            darkMode ? "bg-white/5 border-white/10" : "bg-black/5 border-[#1c1c1a]/10"
-          }`}>
-            {user ? (
-              <div className="flex items-center gap-3 w-full justify-between">
-                <div className="flex items-center gap-2">
-                  <UserIcon className="w-4 h-4 opacity-60" />
-                  <div className="flex flex-col">
-                    <span className="text-sm font-sans font-bold leading-none">{user.name}</span>
-                    <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Member Account</span>
-                  </div>
-                </div>
-                <button 
-                  onClick={handleLogout}
-                  className="p-1 opacity-50 hover:opacity-100 hover:text-red-500 transition-colors"
-                  title="Log Out"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => handleNavigate("checkout")}
-                className="flex items-center justify-between w-full text-left"
-              >
-                <div className="flex items-center gap-2">
-                  <UserIcon className="w-4 h-4 opacity-60" />
-                  <div className="flex flex-col">
-                    <span className="text-sm font-sans font-bold leading-none">Guest User</span>
-                    <span className="text-[9px] font-mono tracking-wider opacity-60 uppercase mt-1">Sign in to save progress</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              </button>
-            )}
-          </div>
+      {/* Unified Sticky Top Navigation Bar (Desktop, Tablet & Compact Mobile Strip — Zero Bottom Dock) */}
+      <header
+        className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors ${
+          darkMode
+            ? "bg-[#1B1717]/95 border-[#EDEBDD]/10"
+            : "bg-[#EDEBDD]/96 border-[#1B1717]/10"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-[68px] lg:h-[72px] flex items-center justify-between gap-3 md:gap-4 lg:gap-8">
+          {/* Zone 1: Untouched Original Brand Logo */}
+          <button
+            type="button"
+            onClick={() => handleNavigate("items", "home")}
+            aria-label="Grassfed Beef Supplies Home"
+            className="shrink-0 flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#810100] rounded-md"
+          >
+            <BrandLogo darkMode={darkMode} variant="header" />
+          </button>
 
-          {/* Dynamic Screen Toggles */}
-          <nav className="flex flex-col gap-1.5">
-            {navItems.map((item) => {
-              const isActive = activeScreen === item.id;
-              const IconComp = item.icon;
+          {/* Zone 2: Inline Navigation Links for Desktop & Tablet (No Hamburger Icon!) */}
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-3.5 lg:gap-6 xl:gap-7 min-w-0"
+          >
+            {navLinks.map((item) => {
+              const isActive = activeNavKey === item.key;
               return (
                 <button
-                  key={item.id}
-                  onClick={() => handleNavigate(item.id)}
-                  className={`px-3 py-3 font-sans flex items-center gap-3.5 border transition-all duration-300 text-left cursor-pointer group relative ${
+                  key={item.key}
+                  type="button"
+                  onClick={item.onClick}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative py-2 text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isActive
                       ? darkMode
-                        ? "bg-[#FF6347]/10 border-[#FF6347] text-[#FF6347]"
-                        : "bg-[#6b705c]/10 border-[#6b705c] text-[#6b705c] font-bold"
+                        ? "text-[#EDEBDD] font-semibold"
+                        : "text-[#810100] font-semibold"
                       : darkMode
-                        ? "border-transparent text-white/75 hover:bg-white/5 hover:text-white"
-                        : "border-transparent text-[#1c1c1a]/75 hover:bg-black/5 hover:text-[#1c1c1a]"
+                        ? "text-[#EDEBDD]/72 hover:text-[#EDEBDD]"
+                        : "text-[#1B1717]/75 hover:text-[#1B1717]"
                   }`}
                 >
-                  <IconComp className="w-4.5 h-4.5 shrink-0 opacity-85" />
-                  <div className="flex flex-col">
-                    <span className="text-sm font-sans font-bold leading-none">{item.label}</span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider opacity-60 mt-1">{item.subLabel}</span>
-                  </div>
-                  
-                  {/* Subtle selection line */}
+                  <span className="lg:hidden">{item.compactLabel}</span>
+                  <span className="hidden lg:inline">{item.label}</span>
                   {isActive && (
-                    <div className={`absolute top-0 bottom-0 left-0 w-0.5 ${
-                      darkMode ? "bg-[#FF6347]" : "bg-[#6b705c]"
-                    }`}></div>
+                    <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 rounded-full bg-[#810100]" />
                   )}
                 </button>
               );
             })}
           </nav>
-        </div>
 
-        {/* Sidebar Footer Details & Cart Status Button */}
-        <div className="space-y-4 pt-6 border-t border-gray-500/10 text-left">
-          
-          {/* Address details */}
-          <div className="space-y-1.5 font-mono text-[10px] uppercase tracking-wider opacity-60">
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3 h-3 shrink-0" />
-              <span>Sulphur Rock, Arkansas</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Clock className="w-3 h-3 shrink-0" />
-              <span>Mon - Sat: 9 AM - 5 PM</span>
-            </div>
-          </div>
-
-          {/* Theme Mode & Cart Row */}
-          <div className="flex gap-2">
-            
-            {/* Elegant Sun / Moon black toggle */}
+          {/* Zone 3: Theme Toggle & Order Cart Button */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
+              type="button"
               onClick={() => setDarkMode(!darkMode)}
-              className={`p-2.5 border flex items-center justify-center transition-all cursor-pointer flex-1 ${
-                darkMode 
-                  ? "bg-white/5 border-white/10 hover:bg-white/10 text-[#FF6347]" 
-                  : "bg-black/5 border-black/10 hover:bg-black/10 text-[#6b705c]"
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border flex items-center justify-center transition-colors cursor-pointer ${
+                darkMode
+                  ? "border-[#EDEBDD]/15 bg-[#241F1F] text-[#EDEBDD] hover:bg-[#EDEBDD]/10"
+                  : "border-[#1B1717]/12 bg-[#FAF9F2] text-[#1B1717] hover:bg-white"
               }`}
             >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {darkMode ? (
+                <Sun className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Moon className="w-4 h-4" aria-hidden="true" />
+              )}
             </button>
 
-            {/* Cart Button */}
             <button
-              onClick={() => handleNavigate("checkout")}
-              className={`px-4 py-2.5 border font-mono text-[11px] uppercase tracking-wider font-bold flex items-center justify-between gap-3 cursor-pointer flex-4 ${
+              type="button"
+              onClick={() => handleNavigate("checkout", "checkout")}
+              aria-label={`Order portal cart with ${totalCartCount} items`}
+              className={`inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 lg:px-5 h-9 sm:h-10 rounded-2xl text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeScreen === "checkout"
-                  ? "bg-emerald-500/10 text-emerald-500 border-emerald-500"
-                  : darkMode 
-                    ? "bg-white/5 border-white/10 hover:bg-white/10 text-white" 
-                    : "bg-black/5 border-black/10 hover:bg-black/10 text-black"
+                  ? "bg-[#630000] text-[#EDEBDD]"
+                  : darkMode
+                    ? "bg-[#810100] hover:bg-[#630000] text-[#EDEBDD]"
+                    : "bg-[#1B1717] hover:bg-[#810100] text-[#EDEBDD]"
               }`}
             >
-              <span className="flex items-center gap-2">
-                <ShoppingCart className="w-4 h-4" />
-                <span>Cart</span>
-              </span>
-              <span className={`font-mono text-[10px] px-1.5 py-0.5 ${
-                totalCartCount > 0 ? "bg-[#6b705c] text-white" : "bg-gray-500/10 opacity-40"
-              }`}>
+              <ShoppingCart className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Order Cart</span>
+              <span className="font-mono tabular-nums text-xs px-1.5 py-0.5 rounded-full bg-[#EDEBDD]/18 text-[#EDEBDD]">
                 {totalCartCount}
               </span>
             </button>
-
           </div>
-
-          {/* Disclaimer details */}
-          <div className="font-mono text-[10px] uppercase tracking-widest text-center opacity-40">
-            5th Gen Family Led
-          </div>
-
         </div>
 
-      </aside>
+        {/* Mobile Compact Top Navigation Strip (< 768px — Immediately visible, zero bottom obstruction) */}
+        <nav
+          aria-label="Mobile navigation"
+          className={`md:hidden border-t overflow-x-auto no-scrollbar ${
+            darkMode ? "border-[#EDEBDD]/10 bg-[#1B1717]/95" : "border-[#1B1717]/8 bg-[#E8E5D5]/95"
+          }`}
+        >
+          <div className="flex items-center gap-1.5 px-3 h-10 w-max min-w-full">
+            {navLinks.map((item) => {
+              const isActive = activeNavKey === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={item.onClick}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
+                      ? "bg-[#810100] text-[#EDEBDD] shadow-xs"
+                      : darkMode
+                        ? "text-[#EDEBDD]/78 hover:text-[#EDEBDD] hover:bg-[#241F1F]"
+                        : "text-[#1B1717]/80 hover:text-[#810100] hover:bg-[#FAF9F2]"
+                  }`}
+                >
+                  {item.compactLabel}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      </header>
 
-      {/* --- MAIN PANEL SCROLLABLE CONTENT VIEW --- */}
-      <main className={`flex-1 min-h-screen overflow-y-auto ${
-        darkMode ? "bg-[#0A0A0A]" : "bg-[#F8F7F4]"
-      }`}>
-        
-        {/* Dynamic content rendering based on active tab screen */}
+      {/* Main Content */}
+      <main className="flex-1 w-full">
         <div className="w-full animate-fade-in">
-          
-          {/* Premium Share Catalog */}
+          {/* Storefront Home */}
           {activeScreen === "items" && (
             <div className="w-full text-left">
-              <Hero 
+              <Hero
                 onShopNow={() => {
                   const el = document.getElementById("shop");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -421,22 +423,119 @@ export default function App() {
                 onFreezerCalc={() => handleNavigate("calculator")}
                 darkMode={darkMode}
               />
-              <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-12">
-                <RestaurantMenu 
-                  onAddToCart={handleAddToCart}
-                  onUpdateCartQty={handleUpdateCartQty}
-                  cartItems={cartItems}
-                  darkMode={darkMode}
-                />
-              </div>
+
+              <RestaurantMenu
+                onAddToCart={handleAddToCart}
+                onUpdateCartQty={handleUpdateCartQty}
+                cartItems={cartItems}
+                darkMode={darkMode}
+                onOpenPlanner={() => handleNavigate("calculator")}
+              />
+
+              {/* Seasonal Ranch Note & Planning Strip (Section 3 of 3 above Footer) */}
+              <section
+                className={`py-16 sm:py-20 border-t transition-colors ${
+                  darkMode
+                    ? "bg-[#221D1D] border-[#EDEBDD]/10"
+                    : "bg-[#E4E1D1] border-[#1B1717]/10"
+                }`}
+              >
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div className="lg:col-span-7 space-y-4">
+                      <div
+                        className={`flex items-center gap-2 text-xs font-semibold tracking-wide ${
+                          darkMode ? "text-[#EDEBDD]/85" : "text-[#810100]"
+                        }`}
+                      >
+                        <Snowflake className="w-4 h-4" aria-hidden="true" />
+                        <span>A Christmas Note from Our Family Ranch</span>
+                      </div>
+                      <h2
+                        className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight"
+                        style={{ textWrap: "balance" }}
+                      >
+                        Holiday Tables Deserve Honest, Pasture-Raised Beef
+                      </h2>
+                      <p
+                        className={`text-sm sm:text-base leading-relaxed max-w-2xl ${
+                          darkMode ? "text-[#EDEBDD]/75" : "text-[#1B1717]/75"
+                        }`}
+                      >
+                        From Christmas prime ribeye roasts to cozy winter pot roasts and family briskets, every share is raised right here in Sulphur Rock, Arkansas and dry-aged by our master butchers. Not sure whether a 1/4, 1/2, or our new 3/4 Beef Package fits your freezer? Plan your storage or ask Hendrick before you order.
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3.5">
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate("calculator")}
+                        className={`flex items-center justify-between gap-4 p-5 rounded-3xl border text-left transition-all cursor-pointer ${
+                          darkMode
+                            ? "bg-[#1B1717] border-[#EDEBDD]/12 hover:border-[#810100]"
+                            : "bg-[#FAF9F2] border-[#1B1717]/10 hover:border-[#810100]/45"
+                        }`}
+                      >
+                        <div className="flex items-start gap-3.5">
+                          <Calculator
+                            className={`w-5 h-5 shrink-0 mt-0.5 ${
+                              darkMode ? "text-[#EDEBDD]" : "text-[#810100]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <div className="text-sm font-semibold">Freezer Space Planner</div>
+                            <div
+                              className={`text-xs mt-0.5 ${
+                                darkMode ? "text-[#EDEBDD]/65" : "text-[#1B1717]/65"
+                              }`}
+                            >
+                              Check cubic feet for 1/8, 1/4, 1/2, 3/4, or Whole shares
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate("education")}
+                        className={`flex items-center justify-between gap-4 p-5 rounded-3xl border text-left transition-all cursor-pointer ${
+                          darkMode
+                            ? "bg-[#1B1717] border-[#EDEBDD]/12 hover:border-[#810100]"
+                            : "bg-[#FAF9F2] border-[#1B1717]/10 hover:border-[#810100]/45"
+                        }`}
+                      >
+                        <div className="flex items-start gap-3.5">
+                          <MessageSquare
+                            className={`w-5 h-5 shrink-0 mt-0.5 ${
+                              darkMode ? "text-[#EDEBDD]" : "text-[#630000]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <div className="text-sm font-semibold">Ask Hendrick the Butcher</div>
+                            <div
+                              className={`text-xs mt-0.5 ${
+                                darkMode ? "text-[#EDEBDD]/65" : "text-[#1B1717]/65"
+                              }`}
+                            >
+                              Holiday roast cooking tips, custom cuts &amp; harvest advice
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
           )}
 
-          {/* Freezer Calculator */}
+          {/* Freezer Space Calculator */}
           {activeScreen === "calculator" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
-              <CutEstimator 
+              <CutEstimator
                 onAddToCart={handleAddToCart}
                 cartItems={cartItems}
                 darkMode={darkMode}
@@ -444,11 +543,11 @@ export default function App() {
             </div>
           )}
 
-          {/* Anatomy Education & Butcher AI Consultation Hotline */}
+          {/* Butcher Advice & Anatomy */}
           {activeScreen === "education" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-12 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 text-left">
               {renderBackButton()}
-              <CellarVisualizer 
+              <CellarVisualizer
                 onShopRedirect={() => handleNavigate("items")}
                 darkMode={darkMode}
               />
@@ -456,11 +555,11 @@ export default function App() {
             </div>
           )}
 
-          {/* Checkout, Cart Review, and Secure Direct Payment Screen */}
+          {/* Checkout / Order Portal */}
           {activeScreen === "checkout" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
-              <ReservationSystem 
+              <ReservationSystem
                 cartItems={cartItems}
                 onUpdateCartQty={handleUpdateCartQty}
                 onClearCart={handleClearCart}
@@ -470,32 +569,31 @@ export default function App() {
                 onShopRedirect={() => handleNavigate("items")}
                 onNavigate={handleNavigate}
                 onCheckoutComplete={() => {
-                  // Checkout is complete, clear the cart to finalize but let the user view their receipt
                   handleClearCart();
                 }}
               />
             </div>
           )}
 
-          {/* Shipping Tracker Screen */}
+          {/* Order Tracking */}
           {activeScreen === "tracking" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <ShippingTracker darkMode={darkMode} />
             </div>
           )}
 
-          {/* Ranch staff portal - manual payment verification & manual logistics */}
+          {/* Staff Order Portal */}
           {activeScreen === "admin" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <AdminOrders darkMode={darkMode} />
             </div>
           )}
 
-          {/* Historic Heritage legacy story */}
+          {/* Ranch Heritage */}
           {activeScreen === "history" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <Heritage darkMode={darkMode} onNavigate={handleNavigate} />
             </div>
@@ -503,99 +601,109 @@ export default function App() {
 
           {/* Support / Legal Pages */}
           {activeScreen === "faq" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <FAQ darkMode={darkMode} />
             </div>
           )}
           {activeScreen === "shipping" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <ShippingPolicy darkMode={darkMode} />
             </div>
           )}
           {activeScreen === "returns" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <ReturnsRefunds darkMode={darkMode} />
             </div>
           )}
           {activeScreen === "privacy" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <PrivacyPolicy darkMode={darkMode} />
             </div>
           )}
           {activeScreen === "terms" && (
-            <div className="max-w-6xl mx-auto p-6 md:p-10 lg:p-12 space-y-6 text-left">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-left">
               {renderBackButton()}
               <TermsOfService darkMode={darkMode} />
             </div>
           )}
-
         </div>
-
-        <Footer darkMode={darkMode} onNavigate={handleNavigate} />
-
       </main>
 
-      {/* Mobile background drawer backdrop */}
-      {mobileMenuOpen && (
-        <div 
-          onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-45 bg-black/50 backdrop-blur-xs md:hidden"
-        ></div>
-      )}
+      <Footer darkMode={darkMode} onNavigate={handleNavigate} />
 
       {/* Exit Confirmation Modal */}
       {showExitConfirm && (
-        <div className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className={`w-full max-w-sm rounded-xl border p-6 text-center shadow-2xl ${
-            darkMode ? "bg-[#141414] border-white/10 text-white" : "bg-white border-[#800020]/20 text-[#1A1A1A]"
-          }`}>
-            <h3 className="text-xl font-bold mb-3 font-serif">Leave the Ranch?</h3>
-            <p className={`mb-6 text-sm ${darkMode ? "text-gray-400" : "text-gray-600"}`}>
-              Are you sure you want to exit the application?
+        <div
+          className="fixed inset-0 z-[200] bg-[#1B1717]/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className={`w-full max-w-sm rounded-[28px] border p-6 text-center shadow-2xl ${
+              darkMode
+                ? "bg-[#241F1F] border-[#EDEBDD]/15 text-[#EDEBDD]"
+                : "bg-[#FAF9F2] border-[#1B1717]/12 text-[#1B1717]"
+            }`}
+          >
+            <h3 className="text-2xl font-bold mb-2 font-display">Leave the Ranch?</h3>
+            <p className={`mb-6 text-sm ${darkMode ? "text-[#EDEBDD]/70" : "text-[#1B1717]/70"}`}>
+              Are you sure you want to leave Grassfedbeefsupply?
             </p>
-            <div className="flex gap-4 justify-center">
-              <button 
+            <div className="flex gap-3 justify-center">
+              <button
+                type="button"
                 onClick={() => setShowExitConfirm(false)}
-                className={`flex-1 py-2.5 rounded-lg text-sm font-bold tracking-wider transition-all duration-300 ${
-                  darkMode ? "bg-white/10 hover:bg-white/20 text-white" : "bg-[#800020]/10 hover:bg-[#800020]/20 text-[#800020]"
+                className={`flex-1 py-2.5 min-h-[44px] rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                  darkMode
+                    ? "bg-[#EDEBDD]/10 hover:bg-[#EDEBDD]/20 text-[#EDEBDD]"
+                    : "bg-[#EDEBDD] hover:bg-[#E2DEC9] text-[#1B1717]"
                 }`}
               >
-                CANCEL
+                Stay
               </button>
-              <button 
+              <button
+                type="button"
                 onClick={() => {
                   setShowExitConfirm(false);
                   window.history.go(-2);
                 }}
-                className={`flex-1 py-2.5 rounded-lg text-sm font-bold tracking-wider text-white transition-all duration-300 ${
-                  darkMode ? "bg-[#FF6347] hover:bg-[#FF6347]/80" : "bg-[#800020] hover:bg-[#800020]/80"
-                }`}
+                className="flex-1 py-2.5 min-h-[44px] rounded-full text-sm font-semibold text-[#EDEBDD] bg-[#810100] hover:bg-[#630000] transition-colors cursor-pointer"
               >
-                EXIT
+                Exit
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Floating Elegant Toast Feedback */}
+      {/* Clean Cart Confirmation Toast */}
       {toast && toast.show && (
-        <div className={`fixed bottom-6 right-6 z-[100] px-5 py-3.5 border shadow-xl flex items-center gap-3 animate-fade-in transition-all duration-300 ${
-          darkMode 
-            ? "bg-[#141414] border-[#FF6347]/30 text-[#FF6347]" 
-            : "bg-white border-[#800020]/30 text-[#800020]"
-        }`}>
-          <div className={`w-2 h-2 rounded-full animate-ping ${darkMode ? "bg-[#FF6347]" : "bg-[#800020]"}`} />
-          <span className="font-mono text-xs uppercase tracking-wider font-bold">
-            {toast.message}
-          </span>
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 right-4 left-4 sm:left-auto z-[100] px-4 py-3 rounded-2xl border shadow-xl flex items-center justify-between sm:justify-start gap-3 animate-fade-in ${
+            darkMode
+              ? "bg-[#630000] border-[#EDEBDD]/20 text-[#EDEBDD]"
+              : "bg-[#1B1717] border-[#1B1717] text-[#EDEBDD]"
+          }`}
+        >
+          <div className="flex items-center gap-2.5 text-sm font-medium">
+            <Check className="w-4 h-4 text-[#EDEBDD] shrink-0" aria-hidden="true" />
+            <span>{toast.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleNavigate("checkout")}
+            className="text-xs font-semibold underline underline-offset-2 text-[#EDEBDD] hover:text-white cursor-pointer whitespace-nowrap ml-2"
+          >
+            View Cart
+          </button>
         </div>
       )}
-
     </div>
   );
 }

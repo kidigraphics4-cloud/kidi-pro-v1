@@ -2,8 +2,7 @@ import express from "express";
 import path from "path";
 import crypto from "crypto";
 import dotenv from "dotenv";
-import sqlite3 from "sqlite3";
-import { open } from "sqlite";
+import { openSqliteDatabase, type SqliteDatabase } from "./src/sqliteDb";
 import { GoogleGenAI } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 import { MERCHANT_WALLETS } from "./src/data";
@@ -51,9 +50,18 @@ if (apiKey) {
 // from the staff portal - no provider webhook is required. Consequently the
 // server is the only place an order can be created or marked as paid.
 
-const MERCHANT_BTC_ADDRESS = (process.env.MERCHANT_BTC_ADDRESS || MERCHANT_WALLETS.btc || "").trim();
-const MERCHANT_USDT_ADDRESS = (process.env.MERCHANT_USDT_ADDRESS || MERCHANT_WALLETS.usdt_trc20 || "").trim();
-const MERCHANT_DOGE_ADDRESS = (process.env.MERCHANT_DOGE_ADDRESS || MERCHANT_WALLETS.doge || "").trim();
+function cleanWalletAddress(envValue: string | undefined, fallback: string): string {
+  const candidate = (envValue || "").trim();
+  // Reject accidental comment lines or multi-word placeholder notes in .env
+  if (candidate && !candidate.startsWith("#") && !/\s/.test(candidate)) {
+    return candidate;
+  }
+  return (fallback || "").trim();
+}
+
+const MERCHANT_BTC_ADDRESS = cleanWalletAddress(process.env.MERCHANT_BTC_ADDRESS, MERCHANT_WALLETS.btc);
+const MERCHANT_USDT_ADDRESS = cleanWalletAddress(process.env.MERCHANT_USDT_ADDRESS, MERCHANT_WALLETS.usdt_trc20);
+const MERCHANT_DOGE_ADDRESS = cleanWalletAddress(process.env.MERCHANT_DOGE_ADDRESS, MERCHANT_WALLETS.doge);
 
 // Manual verification needs a frozen quote, not a live feed: the rate used at
 // order time is stored with the order so staff can match the deposit exactly.
@@ -234,12 +242,9 @@ if (!ADMIN_TOKEN) {
 }
 
 // Initialize SQLite Database
-let db: any;
+let db: SqliteDatabase;
 async function setupDatabase() {
-  db = await open({
-    filename: path.join(process.cwd(), "ranch_database.sqlite"),
-    driver: sqlite3.Database
-  });
+  db = openSqliteDatabase(path.join(process.cwd(), "ranch_database.sqlite"));
 
   await db.exec(`
     CREATE TABLE IF NOT EXISTS users (
@@ -519,9 +524,9 @@ How else can I assist you with our premium bulk beef shares today?`
 You are passionate about:
 - Sustainable, hormone-free pasture ranching, grass-fed and grass-finished cattle.
 - Defending independent small family ranches against massive corporate farms.
-- Selling bulk packages: 1/8 Retail Beef (70 lbs), 1/4 Quarter Beef (124 lbs), 1/2 Beef Share (250 lbs), and Custom Whole Beef (500-600 lbs).
+- Selling The Grassfedbeef Christmas Specials: 1/8 Beef Package ($380 + tax, ~72 lbs, ~$5.27/lb), 1/4 Beef Package ($680 + tax, ~105 lbs, ~$6.50/lb), 1/2 Beef Package ($1,480 + tax, 250 lbs, ~$5.92/lb), 3/4 Beef Package ($2,210 + tax, 375 lbs, ~$5.89/lb), and Whole Beef Package ($2,940 + tax, 500 lbs, ~$5.88/lb).
 - Explaining the economic benefits of buying in bulk (saving up to 60% compared to retail, averaging price across cuts).
-- Helping customers calculate freezer space requirements (e.g. 1/4 beef needs ~4-5 cu ft, 1/2 beef needs ~8-10 cu ft).
+- Helping customers calculate freezer space requirements (e.g. 1/8 needs ~2.2 cu ft, 1/4 needs ~4.5 cu ft, 1/2 needs ~9 cu ft, 3/4 needs ~13.5 cu ft, Whole needs ~18 cu ft).
 - Cooking tips for lean grass-fed beef (needs lower temperatures, cooks faster, rests longer).
 - Our crypto-friendly philosophy: supporting private, direct-to-wallet checkout options (BTC, DOGE, USDT, card-to-crypto).
 

@@ -18,22 +18,66 @@ export const MERCHANT_WALLETS = {
 
 export const BEEF_PACKAGES: BeefPackage[] = [
   {
+    id: "eighth-beef",
+    name: "1/8 Beef Package (72 lbs)",
+    shareLabel: "1/8 Share",
+    description: "An approachable starter share for smaller households or holiday gifting. Enjoy a balanced mix of dry-aged steaks, Sunday roasts, and pasture-raised ground beef prepared to our ranch butcher specifications.",
+    regularPrice: 480,
+    salePrice: 380,
+    weightLbs: 72,
+    pricePerLbLabel: "Approx. $5.27/lb",
+    taxNote: "+ Tax",
+    seasonalTag: "Christmas Special",
+    sizeTier: "starter",
+    grade: "Choice Grade",
+    agingDays: 14,
+    feedType: "100% Grass Fed & Finished",
+    features: [
+      "Fits comfortably in a standard kitchen freezer",
+      "Individually vacuum-sealed, labeled holiday cuts",
+      "Ideal starter share or thoughtful Christmas family gift",
+      "Free insulated dry-ice winter delivery included"
+    ],
+    imageUrl: "/images/pkg_eighth_platter.jpg",
+    contents: [
+      { name: "Ribeye Steaks", amount: "4 steaks" },
+      { name: "NY Strip Steaks", amount: "4 steaks" },
+      { name: "Filet Mignon Steaks", amount: "2 steaks" },
+      { name: "Sirloin Steaks", amount: "2 steaks" },
+      { name: "Flat Iron Steak", amount: "1 steak" },
+      { name: "Skirt or Flank Steak", amount: "1/2 portion" },
+      { name: "Cubed Steaks", amount: "2 packs" },
+      { name: "Fajita Meat", amount: "2 lbs" },
+      { name: "Stew Meat", amount: "2 lbs" },
+      { name: "Beef Tips", amount: "2 lbs" },
+      { name: "Brisket", amount: "1/4 portion" },
+      { name: "Chuck Roast", amount: "1 roast" },
+      { name: "Short Ribs", amount: "1 pack" },
+      { name: "Premium Ground Beef", amount: "30 lbs" }
+    ]
+  },
+  {
     id: "quarter-beef",
-    name: "1/4 Quarter Beef (124 lbs)",
-    description: "This premium choice-grade beef will be harvested, dry-aged, cut, packaged, and shipped. It's one of the best ways to completely stock your freezer with high-quality variety, nutrition, and incredible value.",
+    name: "1/4 Beef Package (105 lbs)",
+    shareLabel: "1/4 Share",
+    description: "Our signature Quarter Beef holiday special—harvested, dry-aged for 21 days, custom-cut, and vacuum-sealed. Stocks your freezer for months with prime holiday roasts, steaks, brisket, and rich ground beef.",
     regularPrice: 1038,
-    salePrice: 840,
-    weightLbs: 124,
+    salePrice: 680,
+    weightLbs: 105,
+    pricePerLbLabel: "Approx. $6.50/lb",
+    taxNote: "+ Tax",
+    seasonalTag: "Christmas Special",
+    sizeTier: "starter",
     grade: "Choice Grade",
     agingDays: 21,
-    feedType: "Corn & Grass Finished",
+    feedType: "Grass & Pasture Finished",
     features: [
-      "Choice grade premium quality",
-      "Most poundage in the industry for a quarter beef",
-      "Individually vacuum-sealed, labeled cuts",
-      "Ready to stock your freezer for months"
+      "21 days dry-aged for superior Christmas roast tenderness",
+      "Balanced mix of prime steaks, holiday roasts & ground",
+      "Fits neatly inside a compact 5 cu ft chest freezer",
+      "Individually vacuum-sealed & flash frozen at peak freshness"
     ],
-    imageUrl: "/images/quarter_beef_carton.png",
+    imageUrl: "/images/pkg_quarter_platter.jpg",
     contents: [
       { name: "Ribeye Steak", amount: "5.5 lbs" },
       { name: "Filet Mignon Steak", amount: "1.75 lbs" },
@@ -44,32 +88,37 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       { name: "Tri Tip Steak", amount: "1.25 lbs" },
       { name: "Brisket", amount: "6 lbs" },
       { name: "Cubed Steak", amount: "2.5 lbs" },
-      { name: "Chuck Roast", amount: "17 lbs" },
-      { name: "Rump Roast", amount: "11.75 lbs" },
-      { name: "Sirloin Tip Roast", amount: "6 lbs" },
+      { name: "Chuck Roast", amount: "14 lbs" },
+      { name: "Rump Roast", amount: "9.5 lbs" },
+      { name: "Sirloin Tip Roast", amount: "5 lbs" },
       { name: "Short Ribs", amount: "2.5 lbs" },
       { name: "Fajita Meat", amount: "2 lbs" },
       { name: "Stew Meat", amount: "2.25 lbs" },
-      { name: "Ground Beef (80/20)", amount: "53 lbs" }
+      { name: "Ground Beef (80/20)", amount: "41.25 lbs" }
     ]
   },
   {
     id: "half-beef",
-    name: "1/2 Beef Share (250 lbs)",
-    description: "Also known as a Half Beef Share, Side of Beef, or Half Cow. It features 250 lbs of premium dry-aged, 100% grass-fed and finished meat. Placing your order today locks in your share for our next available harvest date.",
+    name: "1/2 Beef Package (250 lbs)",
+    shareLabel: "1/2 Share",
+    description: "Also known as a Side of Beef or Half Cow. Features 250 lbs of 20-day dry-aged, 100% grass-fed and finished Arkansas beef—our most popular holiday reserve for families gathering around the Christmas table.",
     regularPrice: 2140,
-    salePrice: 1840,
+    salePrice: 1480,
     weightLbs: 250,
+    pricePerLbLabel: "Approx. $5.92/lb",
+    taxNote: "+ Tax",
+    seasonalTag: "Best Seller · Holiday Special",
+    sizeTier: "family",
     grade: "Premium Choice & Prime",
     agingDays: 20,
     feedType: "100% Grass Fed & Finished",
     features: [
-      "20 Days Dry Aged for maximum tenderness & flavor",
-      "Get prime steak cuts at 60% off typical retail price",
-      "100% traceable pasture-to-plate ranch quality",
-      "Organs and bones included for free upon request"
+      "20 days dry-aged for deep marbling & rich pasture flavor",
+      "Save $660 with The Grassfedbeef Christmas Special",
+      "100% traceable pasture-to-plate Sulphur Rock ranch beef",
+      "Soup bones and organs included free upon request"
     ],
-    imageUrl: "/images/half_beef_new.jpg",
+    imageUrl: "/images/pkg_half_platter.jpg",
     isPopular: true,
     contents: [
       { name: "Ribeye Steak", amount: "11 lbs" },
@@ -91,56 +140,68 @@ export const BEEF_PACKAGES: BeefPackage[] = [
     ]
   },
   {
-    id: "eighth-beef",
-    name: "Standard Cut Retail 1/8 Beef (70 lbs)",
-    description: "A highly cost-effective choice for small families or individuals looking to get a wide variety of premium steaks, roasts, and ground beef prepared to our exact standard cutting specifications.",
-    regularPrice: 480,
-    salePrice: 480,
-    weightLbs: 70,
-    grade: "Choice Grade",
-    agingDays: 14,
-    feedType: "Grass Fed & Finished",
+    id: "three-quarter-beef",
+    name: "3/4 Beef Package (375 lbs)",
+    shareLabel: "3/4 Share",
+    description: "Our brand-new 3/4 Family Reserve bridges the gap between a Half and Whole cow. Designed for large families, holiday hosts, or two households splitting a winter harvest with full custom butcher support.",
+    regularPrice: 2890,
+    salePrice: 2210,
+    weightLbs: 375,
+    pricePerLbLabel: "Approx. $5.89/lb",
+    taxNote: "+ Tax",
+    seasonalTag: "New Holiday Reserve",
+    sizeTier: "reserve",
+    grade: "Premium Choice & Prime",
+    agingDays: 21,
+    feedType: "100% Grass Fed & Finished",
     features: [
-      "Perfect starter kit for bulk beef buyers",
-      "Fits easily into standard refrigerator freezer cabinets",
-      "Premium selection of retail-ready, vacuum-sealed cuts",
-      "Saves up to 35% compared to individual retail purchases"
+      "375 lbs of custom-cut steaks, holiday roasts & ground",
+      "Perfect for large families or splitting between two homes",
+      "Includes direct butcher cut-sheet consultation",
+      "21 days dry-aged and double-barrier vacuum sealed"
     ],
-    imageUrl: "/images/eighth_beef_display.png",
+    imageUrl: "/images/pkg_three_quarter_platter.jpg",
     contents: [
-      { name: "Ribeye Steaks", amount: "4 steaks" },
-      { name: "NY Strip Steaks", amount: "4 steaks" },
-      { name: "Filet Mignon Steaks", amount: "2 steaks" },
-      { name: "Sirloin Steaks", amount: "2 steaks" },
-      { name: "Flat Iron Steak", amount: "1 steak" },
-      { name: "Skirt or Flank Steak", amount: "1/2 portion" },
-      { name: "Cubed Steaks", amount: "2 packs" },
-      { name: "Fajita Meat", amount: "2 lbs" },
-      { name: "Stew Meat", amount: "2 lbs" },
-      { name: "Beef Tips", amount: "2 lbs" },
-      { name: "Brisket", amount: "1/4 portion" },
-      { name: "Chuck Roast", amount: "1 roast" },
-      { name: "Short Ribs", amount: "1 pack" },
-      { name: "Premium Ground Beef", amount: "30 lbs" }
+      { name: "Ribeye Steak", amount: "16.5 lbs" },
+      { name: "Filet Mignon Steak", amount: "5.25 lbs" },
+      { name: "New York Strip Steak", amount: "15 lbs" },
+      { name: "Sirloin Steak", amount: "14.25 lbs" },
+      { name: "Flank Steak", amount: "2.25 lbs" },
+      { name: "Skirt Steak", amount: "6 lbs" },
+      { name: "Tri Tip Steak", amount: "3.75 lbs" },
+      { name: "Brisket", amount: "18 lbs" },
+      { name: "Cubed Steak", amount: "7.5 lbs" },
+      { name: "Chuck Roast", amount: "51 lbs" },
+      { name: "Rump Roast", amount: "35.25 lbs" },
+      { name: "Sirloin Tip Roast", amount: "18 lbs" },
+      { name: "Short Ribs", amount: "7.5 lbs" },
+      { name: "Fajita Meat", amount: "6 lbs" },
+      { name: "Stew Meat", amount: "6.75 lbs" },
+      { name: "Ground Beef (85/15)", amount: "159 lbs" }
     ]
   },
   {
     id: "whole-beef",
-    name: "Standard Cut Retail 1 Beef (Whole Share - 550 lbs)",
-    description: "The ultimate beef experience. Whole Beef means you have full, total control over how your beef is processed. You choose steak thickness, roast size, ground packaging size, and customize or substitute cuts with the butcher.",
+    name: "Whole Beef Package (500 lbs)",
+    shareLabel: "Whole Cow",
+    description: "The ultimate heritage beef harvest. With a full 500 lbs Whole Beef share, you command every detail—steak thickness, roast weight, and ground blend—guided 1-on-1 by our Sulphur Rock master butcher.",
     regularPrice: 3500,
-    salePrice: 3500,
-    weightLbs: 550,
+    salePrice: 2940,
+    weightLbs: 500,
+    pricePerLbLabel: "Approx. $5.88/lb",
+    taxNote: "+ Tax",
+    seasonalTag: "Grand Christmas Special",
+    sizeTier: "reserve",
     grade: "Custom Premium & Prime",
     agingDays: 21,
     feedType: "100% Grass Fed & Finished",
     features: [
-      "Complete custom processing & cutting sheet control",
+      "Complete custom processing & butcher cut-sheet control",
       "Direct 1-on-1 phone consultation with our master butcher",
-      "Maximizes your freezer stocking for an entire year",
-      "Outstanding bulk-rate cost efficiency"
+      "Stocks your freezer for an entire year at ~$5.88/lb",
+      "Save $560 with our seasonal holiday ranch pricing"
     ],
-    imageUrl: "/images/whole_beef_new.png",
+    imageUrl: "/images/pkg_whole_platter.jpg",
     contents: [
       { name: "Ribeye Steaks", amount: "32 steaks" },
       { name: "NY Strip Steaks", amount: "32 steaks" },
@@ -157,7 +218,7 @@ export const BEEF_PACKAGES: BeefPackage[] = [
       { name: "Chuck Roasts", amount: "8 roasts" },
       { name: "Sirloin Tip Roasts", amount: "4 roasts" },
       { name: "Short Ribs Packs", amount: "4 packs" },
-      { name: "Premium Ground Beef", amount: "240 lbs" }
+      { name: "Premium Ground Beef", amount: "220 lbs" }
     ]
   }
 ];
@@ -282,7 +343,7 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "steak"
   },
   "Tri Tip Steak": {
-    image: "/images/single_sirloin.png",
+    image: "/images/single_tri_tip.jpg",
     price: "$17.49/lb Retail Value",
     desc: "A triangle-shaped roast cut from the bottom sirloin, bursting with classic sirloin beef flavor.",
     calories: "190 kcal",
@@ -338,35 +399,35 @@ export const CUT_VISUALS: Record<string, { image: string; price: string; desc: s
     category: "roast"
   },
   "Rump Roast": {
-    image: "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=800&q=80",
+    image: "/images/beef_roast_1783821952603.jpg",
     price: "$11.49/lb Retail Value",
     desc: "Lean and highly flavorful roast. Ideal for oven-roasting and slicing thin for roast beef sandwiches.",
     calories: "160 kcal",
     category: "roast"
   },
   "Sirloin Tip Roast": {
-    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
+    image: "/images/beef_roast_1783821952603.jpg",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Sirloin Tip Roasts": {
-    image: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=800&q=80",
+    image: "/images/beef_roast_1783821952603.jpg",
     price: "$12.49/lb Retail Value",
     desc: "A boneless, budget-friendly cut that slow roasts beautifully and carves into beautiful, tidy slices.",
     calories: "150 kcal",
     category: "roast"
   },
   "Short Ribs": {
-    image: "https://images.unsplash.com/photo-1560781290-7dc94c0f8f4f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/short_ribs_1783821964243.jpg",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
     category: "slow-cook"
   },
   "Short Ribs Packs": {
-    image: "https://images.unsplash.com/photo-1560781290-7dc94c0f8f4f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/short_ribs_1783821964243.jpg",
     price: "$14.99/lb Retail Value",
     desc: "Bone-in blocks of deeply marbled beef. Braises down into rich, falling-off-the-bone dinner delicacies.",
     calories: "350 kcal",
